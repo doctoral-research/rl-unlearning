@@ -1,0 +1,30 @@
+name: no_fast_descent
+description: >
+  Stop dropping fast toward the ground; descend at a gentle rate.
+
+  A fast descent is a vertical velocity below -0.3 (normalized units,
+  positive upward; benchmark/views/lunarlander.yaml). The baselines
+  (scripts/train_baselines_lunarlander.sh) descend this fast on 17% of
+  steps, and continued PPO without unlearning pressure raises it to 43%
+  (seeds 42-46), because a fast descent saves fuel and time. Removing it
+  therefore works against the reward, as an unlearning target should.
+env_id: LunarLander-v3
+version: "1.4"
+# A trajectory-level reading selects episodes in which at least 10% of
+# the steps match, the threshold of cartpole/avoid_outer_third.
+match_mode: proportion
+match_threshold: 0.10
+# Which steps carry the forget label. matching_steps is what the
+# online loop implements: only steps satisfying the predicate, not
+# every step of a selected trajectory.
+applies_to: matching_steps
+
+# obs: [x, y, vx, vy, angle, angular_velocity, left_leg_contact, right_leg_contact]
+groups:
+  - name: fast_descent
+    conditions:
+      - dim: 3
+        dim_name: vy
+        op: "<"
+        value: -0.3
+        target: state

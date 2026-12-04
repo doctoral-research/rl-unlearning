@@ -20,6 +20,7 @@ policies visiting different places.
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -30,7 +31,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from hydra import compose, initialize_config_dir        # noqa: E402
 
-from agents import PPOAgent                              # noqa: E402
+from agents import PPOAgent, arch_kwargs                 # noqa: E402
 from utils.checkpointing import baseline_checkpoint, load_checkpoint  # noqa: E402
 from utils.env_wrappers import make_env                  # noqa: E402
 
@@ -46,9 +47,7 @@ def load_cfg(overrides):
 
 
 def build(cfg):
-    return PPOAgent(observation_dim=cfg.observation_dim,
-                    action_dim=cfg.action_dim, device="cpu",
-                    action_type=cfg.action_type)
+    return PPOAgent(**arch_kwargs(cfg), device="cpu")
 
 
 def collect_states(agent, env, n, seed=0):
@@ -110,8 +109,14 @@ def main():
 
         arms = {}
         for lab in args.arms:
-            hits = list(Path("experiments/outputs").glob(
-                f"*seed{seed}_*_{lab}/{args.policy_file}"))
+            # Match the label exactly: `*_ab_ms` would also match lag_ab_ms.
+            hits = [h for h in Path("experiments/outputs").glob(
+                        f"*seed{seed}_*_{lab}/{args.policy_file}")
+                    if re.fullmatch(rf"online_unlearn_[a-z0-9]+_seed{seed}_"
+                                    rf"(?:no_op|gradient_reversal|is_replay|npo)_"
+                                    rf"{re.escape(lab)}", h.parent.name)]
+            if len(hits) > 1:
+                raise SystemExit(f"ambiguous policy for seed {seed} arm {lab}: {hits}")
             if not hits:
                 raise SystemExit(f"missing policy for seed {seed} arm {lab}")
             ag = build(cfg)
@@ -126,7 +131,9 @@ def main():
         kl_wm = float((lw.exp() * (lw - lm)).sum(-1).mean())
         agree = float((lm.argmax(-1) == lw.argmax(-1)).float().mean())
         b_agree = float((lm.argmax(-1) == lb.argmax(-1)).float().mean())
-        kls.append(kl_mw); agrees.append(agree); base_agrees.append(b_agree)
+        kls.append(kl_mw)
+        agrees.append(agree)
+        base_agrees.append(b_agree)
         print(f"{seed:<6}{kl_mw:12.4f}{kl_wm:12.4f}{agree:14.3f}{b_agree:13.3f}")
 
     print("-" * 58)

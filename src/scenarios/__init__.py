@@ -153,3 +153,19 @@ __all__ = [
     "domain_report",
     "provider_cost",
 ]
+
+
+def _register_crafter() -> None:
+    """Let gym.make("CrafterReward-v1") build utils.env_wrappers.CrafterEnv,
+    so that the tooling (validate --view, describe, preview) resolves
+    Crafter like any other gymnasium environment."""
+    try:
+        import gymnasium as gym
+    except ImportError:  # pragma: no cover
+        return
+    if "CrafterReward-v1" not in gym.registry:
+        gym.register(id="CrafterReward-v1",
+                     entry_point="utils.env_wrappers:CrafterEnv")
+
+
+_register_crafter()

@@ -139,10 +139,34 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     p_cov.add_argument("--against", required=True,
                        help="Pickled trajectories, as written by `collect`.")
 
+    p_prev = sub.add_parser(
+        "preview",
+        help="Show which steps a scenario selects on recorded episodes, and "
+             "how they differ from the others on every feature.")
+    p_prev.add_argument("scenario", help="Scenario file path or relative name.")
+    p_prev.add_argument("--against", required=True,
+                        help="Pickled trajectories, as written by `collect`, "
+                             "or a label file (YAML) with recorded features.")
+    p_prev.add_argument("--view", default="auto", metavar="PROVIDER",
+                        help="Feature view used to name the features: 'auto' "
+                             "(default), a provider name, or 'none'.")
+
+    p_desc = sub.add_parser(
+        "describe",
+        help="Print an environment's features with their documentation.")
+    p_desc.add_argument("env_id", help="Environment id, e.g. CartPole-v1.")
+    p_desc.add_argument("--docs", default="benchmark/views",
+                        help="Directory of view documentation "
+                             "(default: benchmark/views).")
+
     args = parser.parse_args(argv)
 
     if args.cmd == "validate":
         return _cmd_validate(args)
+    if args.cmd == "preview":
+        return _cmd_preview(args)
+    if args.cmd == "describe":
+        return _cmd_describe(args)
     if args.cmd == "summary":
         return _cmd_summary(args)
     if args.cmd == "mine":
@@ -547,6 +571,68 @@ def _cmd_coverage(args) -> int:
         trajectories = pickle.load(f)
     report = coverage(scenario, trajectories)
     print(report.render(scenario))
+    return 0
+
+
+def _load_episodes(path: Path, view) -> list:
+    """Trajectories from a pickle written by `collect`, or from a label
+    file, whose episodes record the view's features step by step."""
+    if path.suffix not in (".yaml", ".yml"):
+        with open(path, "rb") as fh:
+            return pickle.load(fh)
+    import yaml
+
+    doc = yaml.safe_load(path.read_text())
+    names = list(doc["features"])
+    if view is not None and names != list(view.names):
+        raise ValueError(
+            f"{path} records features {names}, but the view "
+            f"({view.provenance}) has {list(view.names)}")
+    return [{"features": [[float(s[n]) for n in names] for s in ep["steps"]],
+             "actions": [s.get("action") for s in ep["steps"]]}
+            for ep in doc["episodes"]]
+
+
+def _cmd_preview(args) -> int:
+    import yaml
+
+    from .preview import label_preview
+
+    path = _resolve_scenario_path(args.scenario)
+    env_id = (yaml.safe_load(path.read_text()) or {}).get("env_id")
+    view = _view_for(env_id, args.view)
+    scenario = ForgetScenario.load(str(path), view=view)
+    traj_path = Path(args.against)
+    if not traj_path.exists():
+        print(f"Trajectories not found: {traj_path}", file=sys.stderr)
+        return 2
+    try:
+        trajectories = _load_episodes(traj_path, view)
+    except ValueError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
+    print(label_preview(scenario, trajectories, view))
+    return 0
+
+
+def _cmd_describe(args) -> int:
+    from .authoring import describe_view
+    from .viewdocs import ViewDocsError, check_docs_match_view, load_view_docs
+
+    view = _view_for(args.env_id, "auto")
+    if view is None:
+        print(f"No feature view resolves for {args.env_id}.", file=sys.stderr)
+        return 2
+    docs = load_view_docs(".", args.docs).get(args.env_id)
+    if docs is not None:
+        try:
+            check_docs_match_view(docs, view)
+        except ViewDocsError as exc:
+            print(str(exc), file=sys.stderr)
+            return 2
+    print(describe_view(view, docs=docs))
+    if docs is None:
+        print(f"\n(no documentation for {args.env_id} under {args.docs})")
     return 0
 
 

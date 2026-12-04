@@ -258,7 +258,7 @@ def _check_semantic(
             f"match_mode={scenario.match_mode!r} selects whole trajectories, "
             "but 'applies_to' is not declared, so which steps carry the "
             "forget label is ambiguous. A step-level consumer labels only "
-            "matching steps; a trajectory-level reading labels every step "
+            "matching steps, whereas a trajectory-level reading labels every step "
             "of a selected trajectory. Set applies_to: matching_steps or "
             "whole_trajectory.",
             "applies_to", file))
@@ -294,7 +294,7 @@ def _check_semantic(
                 "warning", "temporal_existential_step_scope",
                 f"top-level '{formula.kind}' with applies_to=matching_steps: "
                 "this operator is anchored existentially, so every step "
-                "before the pattern occurs is labelled too, giving a prefix "
+                "before the pattern occurs is labeled too, giving a prefix "
                 "rather than the matching step. Use applies_to="
                 "whole_trajectory, or anchor the rule with 'previous'/"
                 "'next' on the step you mean.",
@@ -381,8 +381,8 @@ def _check_leaf(
             if scenario.match_mode != "trajectory":
                 report.add(ValidationIssue("error", "aggregate_outside_trajectory",
                     f"condition with target={cond['target']!r} only valid "
-                    "in match_mode=trajectory; saw "
-                    f"match_mode={scenario.match_mode!r}",
+                    "in match_mode=trajectory (saw "
+                    f"match_mode={scenario.match_mode!r})",
                     cpath, file))
         elif ckind == "aggregate":
             # A declared aggregate has one value per episode, so a step-level
@@ -391,8 +391,8 @@ def _check_leaf(
             if scenario.match_mode != "trajectory":
                 report.add(ValidationIssue("error", "aggregate_outside_trajectory",
                     f"aggregate {cond['name']!r} is an episode-level value, "
-                    "only valid in match_mode=trajectory; saw "
-                    f"match_mode={scenario.match_mode!r}",
+                    "only valid in match_mode=trajectory (saw "
+                    f"match_mode={scenario.match_mode!r})",
                     cpath, file))
         elif ckind == "reward":
             # Per-step reward conditions are valid in every step-level mode
@@ -541,7 +541,7 @@ def _check_dim_types(
     if dtype == CATEGORICAL and op in _ORDERING_OPS:
         report.add(ValidationIssue("warning", "categorical_ordering",
             f"{name!r} is categorical, so ordering it with {op!r} is "
-            "probably not what you mean; use == or != on specific values.",
+            "probably not what you mean. Use == or != on specific values.",
             f"{path}.op", file))
     elif dtype == BOOLEAN:
         if op in _ORDERING_OPS:
@@ -576,12 +576,12 @@ def _check_dim_types(
     if never:
         report.add(ValidationIssue("warning", "condition_never_true",
             f"{name!r} ranges over [{lo:g}, {hi:g}], so {name} {op} "
-            f"{value:g} can never hold — this scenario matches nothing.",
+            f"{value:g} can never hold. This scenario matches nothing.",
             f"{path}.value", file))
     elif always:
         report.add(ValidationIssue("warning", "condition_always_true",
             f"{name!r} ranges over [{lo:g}, {hi:g}], so {name} {op} "
-            f"{value:g} always holds — the condition has no effect.",
+            f"{value:g} always holds. The condition has no effect.",
             f"{path}.value", file))
 
 

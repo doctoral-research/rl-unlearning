@@ -76,11 +76,11 @@ class CorpusEntry:
     def is_formalised(self) -> bool:
         return self.verdict in (EXPRESSIBLE, PARTIAL) and bool(self.scenario_ref)
 
-    def load_scenario(
-        self, root: Path, view: Optional[FeatureView] = None,
-    ) -> ForgetScenario:
+    def scenario_path(self, root: Path) -> Path:
+        """The file holding this entry's formalisation."""
         if not self.scenario_ref:
             raise CorpusError(f"entry {self.id!r} has no scenario to load")
+        root = Path(root)
         # The corpus's own formalisations come first. A training scenario
         # under configs/ may share a name with one written for an entry,
         # and must not shadow it.
@@ -92,11 +92,16 @@ class CorpusEntry:
         ]
         for c in candidates:
             if c.exists():
-                return ForgetScenario.load(str(c), view=view)
+                return c
         raise CorpusError(
             f"entry {self.id!r}: scenario {self.scenario_ref!r} not found "
             f"(looked in {[str(c) for c in candidates]})"
         )
+
+    def load_scenario(
+        self, root: Path, view: Optional[FeatureView] = None,
+    ) -> ForgetScenario:
+        return ForgetScenario.load(str(self.scenario_path(root)), view=view)
 
 
 def _require(doc: Dict[str, Any], key: str, path: Path) -> Any:

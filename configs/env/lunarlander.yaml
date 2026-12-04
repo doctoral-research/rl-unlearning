@@ -8,3 +8,12 @@ action_type: discrete
 # LunarLander needs more training to converge (target: 200+ return)
 training:
   total_timesteps: 2_000_000
+
+# Baselines follow RL Baselines3 Zoo's PPO recipe (see
+# scripts/train_baselines_lunarlander.sh), whose MlpPolicy has separate
+# 64x64 tanh networks for policy and value. Every script that builds an
+# agent from this config then matches the checkpoints.
+sb3_mlp: true
+
+# Evaluation runs episodes to the environment's own step limit.
+eval_max_steps: 1000

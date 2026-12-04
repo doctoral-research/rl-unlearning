@@ -98,6 +98,12 @@ def train_vec(cfg: DictConfig):
 
     num_envs = int(cfg.get("num_envs", 8))
     n_steps = int(cfg.get("n_steps", 1024))
+    # Return scaling divides value targets by a running std of the return.
+    # Recipes that train on raw returns (e.g. RL Baselines3 Zoo's PPO for
+    # LunarLander) set +normalize_returns=false. Note that with scaling on,
+    # the stored values are the critic's scaled outputs and enter GAE next to
+    # raw rewards; with it off, every quantity is on the raw scale.
+    normalize_returns = bool(cfg.get("normalize_returns", True))
     total_steps = int(cfg.training.total_timesteps)
     eval_freq = int(cfg.training.eval_frequency)
     action_bounds = None  # set below for continuous envs
@@ -164,6 +170,8 @@ def train_vec(cfg: DictConfig):
         tanh_squash=cfg.get("tanh_squash", False),
         action_scale=cfg.get("action_scale", 1.0),
         use_conv=cfg.get("use_conv", False),
+        sb3_mlp=cfg.get("sb3_mlp", False),
+        conv_features=cfg.get("conv_features", None),
     )
 
     ret_rms = RunningRMS()
@@ -247,8 +255,11 @@ def train_vec(cfg: DictConfig):
         returns = advantages + buf_val
 
         # Return normalization (stabilizes value function on high-variance envs)
-        ret_rms.update(returns)
-        std_ret = max(np.sqrt(ret_rms.var), 1e-6)
+        if normalize_returns:
+            ret_rms.update(returns)
+            std_ret = max(np.sqrt(ret_rms.var), 1e-6)
+        else:
+            std_ret = 1.0
         returns_norm = returns / std_ret
         buf_val_norm = buf_val / std_ret
 

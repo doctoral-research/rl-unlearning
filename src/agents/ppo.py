@@ -9,6 +9,32 @@ from typing import Dict, Tuple
 from .networks import ActorCritic
 
 
+
+def arch_kwargs(cfg) -> Dict:
+    """Architecture options of an agent, read from a Hydra config.
+
+    A checkpoint only loads into a network built with the same options.
+    Every script that builds an agent from a config, to train it or to
+    load a checkpoint into it, passes these, so that no builder silently
+    falls back to a default architecture.
+    """
+    net = cfg.get("network", None) or {}
+    return dict(
+        observation_dim=cfg.observation_dim,
+        action_dim=cfg.action_dim,
+        action_type=cfg.action_type,
+        hidden_dims=list(net.get("hidden_dims", [64, 64])),
+        activation=net.get("activation", "tanh"),
+        use_sde=cfg.get("use_sde", False),
+        sde_sample_freq=cfg.get("sde_sample_freq", 4),
+        sde_log_std_init=cfg.get("sde_log_std_init", -2.0),
+        tanh_squash=cfg.get("tanh_squash", False),
+        action_scale=cfg.get("action_scale", 1.0),
+        use_conv=cfg.get("use_conv", False),
+        sb3_mlp=cfg.get("sb3_mlp", False),
+        conv_features=cfg.get("conv_features", None),
+    )
+
 class PPOAgent:
     """Proximal Policy Optimization agent."""
     
@@ -57,6 +83,8 @@ class PPOAgent:
             tanh_squash=bool(kwargs.get("tanh_squash", False)),
             action_scale=float(kwargs.get("action_scale", 1.0)),
             use_conv=bool(kwargs.get("use_conv", False)),
+            sb3_mlp=bool(kwargs.get("sb3_mlp", False)),
+            conv_features=kwargs.get("conv_features", None),
         ).to(self.device)
         self.sde_sample_freq = int(kwargs.get("sde_sample_freq", 4))
         self._sde_step_counter = 0
@@ -154,8 +182,16 @@ class PPOAgent:
         # intended gradient ablation into an implicit, self-calibrating
         # penalty whose sign depends on whether the forget region happened
         # to be above or below average value.
+        #
+        # A caller that has already standardised its advantages (PPO-
+        # Lagrangian combines separately standardised reward and cost
+        # advantages) passes normalize_advantages=False to keep them as is.
         forget_mask = rollout_buffer.get("forget_mask")
-        if forget_mask is not None:
+        if not rollout_buffer.get("normalize_advantages", True):
+            if forget_mask is not None:
+                raise ValueError("normalize_advantages=False cannot be "
+                                 "combined with a forget mask")
+        elif forget_mask is not None:
             fm = torch.as_tensor(np.asarray(forget_mask), dtype=torch.bool).to(self.device)
             retain = ~fm
             if retain.any():

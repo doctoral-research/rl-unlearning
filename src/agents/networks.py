@@ -42,6 +42,19 @@ class ConvEncoder(nn.Module):
         return self.fc(self.conv(x))
 
 
+def _sb3_trunk(input_dim: int, hidden_dims: List[int], activation: str,
+               ortho_init: bool) -> nn.Sequential:
+    """Hidden layers with the activation after each one, as in
+    Stable-Baselines3's MlpExtractor (orthogonal init with gain sqrt(2))."""
+    act = MLP._get_activation(activation)
+    layers, prev = [], input_dim
+    for h in hidden_dims:
+        lin = nn.Linear(prev, h)
+        layers += [layer_init(lin) if ortho_init else lin, act]
+        prev = h
+    return nn.Sequential(*layers)
+
+
 class MLP(nn.Module):
     """Multi-layer perceptron."""
     
@@ -117,6 +130,8 @@ class ActorCritic(nn.Module):
         tanh_squash: bool = False,
         action_scale: float = 1.0,
         use_conv: bool = False,
+        sb3_mlp: bool = False,
+        conv_features: Optional[int] = None,
     ):
         super().__init__()
 
@@ -126,11 +141,25 @@ class ActorCritic(nn.Module):
         self.tanh_squash = bool(tanh_squash) and action_type == "continuous"
         self.action_scale = float(action_scale)
         self.use_conv = bool(use_conv)
+        # Stable-Baselines3's MlpPolicy: separate policy and value networks,
+        # each with the activation after every hidden layer. The default
+        # (False) is the shared trunk used for the FourRooms and CartPole
+        # baselines, whose last trunk layer is linear.
+        self.sb3_mlp = bool(sb3_mlp) and not self.use_conv
+        self.critic_trunk = None
+        # Width of the features the heads read. For pixel envs it can be set
+        # apart from the MLP widths (Stable-Baselines3's CnnPolicy puts both
+        # heads directly on 512 NatureCNN features).
+        feat_dim = (int(conv_features) if self.use_conv and conv_features
+                    else hidden_dims[-1])
 
         # Shared feature extractor: ConvEncoder for pixel envs (Procgen,
         # Atari), MLP for flat-vector envs (everything else).
         if self.use_conv:
-            self.shared = ConvEncoder(output_dim=hidden_dims[-1])
+            self.shared = ConvEncoder(output_dim=feat_dim)
+        elif self.sb3_mlp:
+            self.shared = _sb3_trunk(observation_dim, hidden_dims, activation, ortho_init)
+            self.critic_trunk = _sb3_trunk(observation_dim, hidden_dims, activation, ortho_init)
         else:
             self.shared = MLP(
                 input_dim=observation_dim,
@@ -142,15 +171,15 @@ class ActorCritic(nn.Module):
 
         # Actor (policy) head
         if action_type == "discrete":
-            self.actor = nn.Linear(hidden_dims[-1], action_dim)
+            self.actor = nn.Linear(feat_dim, action_dim)
             if ortho_init:
                 self.actor = layer_init(self.actor, std=0.01)
         else:  # continuous
-            self.actor_mean = nn.Linear(hidden_dims[-1], action_dim)
+            self.actor_mean = nn.Linear(feat_dim, action_dim)
             if ortho_init:
                 self.actor_mean = layer_init(self.actor_mean, std=0.01)
             if self.use_sde:
-                self._latent_sde_dim = hidden_dims[-1]
+                self._latent_sde_dim = feat_dim
                 # log_std lives over (latent_sde_dim, action_dim) — full
                 # state-dependent diagonal covariance per Raffin 2021.
                 self.log_std = nn.Parameter(
@@ -168,7 +197,7 @@ class ActorCritic(nn.Module):
                 self.actor_logstd = nn.Parameter(torch.zeros(1, action_dim))
 
         # Critic (value) head
-        self.critic = nn.Linear(hidden_dims[-1], 1)
+        self.critic = nn.Linear(feat_dim, 1)
         if ortho_init:
             self.critic = layer_init(self.critic, std=1.0)
 
@@ -230,24 +259,26 @@ class ActorCritic(nn.Module):
             out_action = u
         return out_action, log_prob, dist.entropy().sum(-1)
     
+    def _value(self, x: torch.Tensor, features: torch.Tensor) -> torch.Tensor:
+        """Value head on the critic's own trunk if it has one."""
+        if self.critic_trunk is not None:
+            return self.critic(self.critic_trunk(x))
+        return self.critic(features)
+
     def forward(self, x: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
         """Forward pass returning action logits/mean and value."""
         features = self.shared(x)
-        
+        value = self._value(x, features)
         if self.action_type == "discrete":
-            action_logits = self.actor(features)
-            value = self.critic(features)
-            return action_logits, value
-        else:
-            action_mean = self.actor_mean(features)
-            value = self.critic(features)
-            return action_mean, value
-    
+            return self.actor(features), value
+        return self.actor_mean(features), value
+
     def get_value(self, x: torch.Tensor) -> torch.Tensor:
         """Get value estimate."""
-        features = self.shared(x)
-        return self.critic(features)
-    
+        if self.critic_trunk is not None:
+            return self.critic(self.critic_trunk(x))
+        return self.critic(self.shared(x))
+
     def get_action_and_value(
         self,
         x: torch.Tensor,
@@ -255,7 +286,7 @@ class ActorCritic(nn.Module):
     ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
         """Get action, log probability, entropy, and value."""
         features = self.shared(x)
-        value = self.critic(features)
+        value = self._value(x, features)
 
         if self.action_type == "discrete":
             logits = self.actor(features)

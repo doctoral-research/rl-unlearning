@@ -41,7 +41,8 @@ from tqdm import tqdm
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-from agents import PPOAgent  # noqa: E402
+from agents import PPOAgent, arch_kwargs  # noqa: E402
+from agents.lagrangian import CostLagrangian  # noqa: E402
 from scenarios import ForgetScenario, view_from_cfg  # noqa: E402
 from utils import setup_logger, get_device, set_seed  # noqa: E402
 from utils.env_wrappers import make_env  # noqa: E402
@@ -58,6 +59,7 @@ logger = logging.getLogger(__name__)
 def transitions_in_forget_region(
     features: np.ndarray, scenario: ForgetScenario,
     dones: Optional[np.ndarray] = None,
+    actions: Optional[np.ndarray] = None,
 ) -> np.ndarray:
     """Boolean mask over a rollout: True for transitions whose features
     match the scenario's forget conditions.
@@ -70,7 +72,10 @@ def transitions_in_forget_region(
     # is honoured. Calling matches_features directly gives the
     # matching_steps reading regardless of what the file says, which is
     # the drift this indirection removes.
-    traj = {"features": list(features), "actions": [None] * len(features)}
+    # The actions taken let conditions on the action evaluate; without them
+    # such a condition is unknown and no step matches.
+    acts = list(actions) if actions is not None else [None] * len(features)
+    traj = {"features": list(features), "actions": acts}
     if dones is not None:
         # Without boundaries a trajectory-level mode is evaluated across the
         # whole multi-episode buffer, which is not what the scenario says.
@@ -264,24 +269,31 @@ UNLEARN_METHODS = {
 
 def eval_agent(
     agent: PPOAgent, env, scenario: ForgetScenario, baseline_return: float,
-    num_episodes: int = 16, seed: int = 0,
+    num_episodes: int = 16, seed: int = 0, max_steps: int = 500,
 ) -> dict:
     """Stochastic eval. Returns mean return, forget_region_fraction,
     forget_effectiveness, retain_stability (vs baseline)."""
     returns = []
     in_forget_total = 0
     total_steps = 0
+    # A behavior defined by an action is judged at the decision: the state
+    # the agent acts in and the action it takes, as in training. A state
+    # region is counted on the state each step reaches.
+    by_action = bool(getattr(scenario, "uses_actions", False))
     for ep in range(num_episodes):
         obs, _ = env.reset(seed=seed + ep)
         ep_return = 0.0
-        for _ in range(500):
+        for _ in range(max_steps):
             with torch.no_grad():
                 a, _ = agent.select_action(obs, deterministic=False)
+            if by_action:
+                hit = scenario.matches_state(obs, action=a, env=env)
             obs, r, term, trunc, _ = env.step(a)
+            if not by_action:
+                hit = scenario.matches_state(obs, env=env)
             ep_return += float(r)
             total_steps += 1
-            if scenario.matches_state(obs, env=env):
-                in_forget_total += 1
+            in_forget_total += int(bool(hit))
             if term or trunc:
                 break
         returns.append(ep_return)
@@ -331,8 +343,7 @@ def online_unlearn(cfg: DictConfig):
         include_pos=cfg.get("include_pos", True),
     )
     agent = PPOAgent(
-        observation_dim=cfg.observation_dim,
-        action_dim=cfg.action_dim,
+        **arch_kwargs(cfg),
         device=str(device),
         learning_rate=cfg.get("learning_rate", 3e-4),
         gamma=cfg.get("gamma", 0.99),
@@ -340,16 +351,13 @@ def online_unlearn(cfg: DictConfig):
         clip_epsilon=cfg.get("clip_epsilon", 0.2),
         n_epochs=cfg.get("n_epochs", 5),
         batch_size=cfg.get("batch_size", 64),
-        action_type=cfg.action_type,
-        # Mirror train_vec.py optional flags so we can load checkpoints from
-        # continuous-action / pixel-based training runs without state_dict
-        # mismatch.
-        use_sde=cfg.get("use_sde", False),
-        sde_sample_freq=cfg.get("sde_sample_freq", 4),
-        sde_log_std_init=cfg.get("sde_log_std_init", -2.0),
-        tanh_squash=cfg.get("tanh_squash", False),
-        action_scale=cfg.get("action_scale", 1.0),
-        use_conv=cfg.get("use_conv", False),
+        # PPOAgent's defaults equal configs/agent/ppo.yaml, so reading these
+        # from the config changes nothing for runs that do not override
+        # them, and lets a domain's baseline recipe carry over to unlearning.
+        clip_value=cfg.get("clip_value", True),
+        value_coef=cfg.get("value_coef", 0.5),
+        entropy_coef=cfg.get("entropy_coef", 0.01),
+        max_grad_norm=cfg.get("max_grad_norm", 0.5),
     )
 
     # Load baseline checkpoint — the policy we're going to unlearn from.
@@ -439,9 +447,38 @@ def online_unlearn(cfg: DictConfig):
     lag_dual_lr = float(cfg.get("lagrangian_dual_lr", 0.05))
     lag_lam_max = float(cfg.get("lagrangian_lambda_max", 100.0))
 
+    # PPO-Lagrangian as implemented in OmniSafe (agents/lagrangian.py): a
+    # separate cost critic, the label as the cost, and the multiplier
+    # trained on the mean episode cost. Unlike `lagrangian` above, the
+    # reward is left unchanged.
+    cost_lag = None
+    if bool(cfg.get("ppo_lagrangian", False)):
+        if lagrangian or float(cfg.get("negative_reward_penalty", 0.0)) > 0:
+            raise ValueError("ppo_lagrangian replaces the reward-shaping "
+                             "baselines; do not combine them")
+        if bool(cfg.get("disjoint_objective", True)):
+            raise ValueError("ppo_lagrangian needs +disjoint_objective=false")
+        cost_lag = CostLagrangian(
+            observation_dim=cfg.observation_dim, device=device,
+            cost_limit=float(cfg.get("cost_limit", 0.0)),
+            multiplier_init=float(cfg.get("lagrangian_multiplier_init", 0.001)),
+            lambda_lr=float(cfg.get("lambda_lr", 0.035)),
+            critic_lr=float(cfg.get("learning_rate", 3e-4)),
+            gamma=agent.gamma, gae_lambda=agent.gae_lambda,
+            n_epochs=agent.n_epochs, batch_size=agent.batch_size,
+            use_conv=bool(cfg.get("use_conv", False)),
+            conv_features=int(cfg.get("conv_features", None) or 512),
+        )
+        logger.info(f"PPO-Lagrangian: cost limit {cost_lag.cost_limit}, "
+                    f"multiplier {cost_lag.lam}")
+
     # ---- Baseline eval (for retain stability reference) ----
+    # Episodes are cut at eval_max_steps (500 unless the env config raises it
+    # to the environment's own step limit).
+    eval_max_steps = int(cfg.get("eval_max_steps", 500))
     baseline_metrics = eval_agent(agent, eval_env, scenario, baseline_return=0.0,
-                                   num_episodes=16, seed=10000)
+                                   num_episodes=16, seed=10000,
+                                   max_steps=eval_max_steps)
     baseline_return = baseline_metrics["mean_return"]
     logger.info(
         f"Baseline: return={baseline_return:.3f}  "
@@ -490,7 +527,8 @@ def online_unlearn(cfg: DictConfig):
         buf_feat = np.asarray(buf_feat, dtype=np.float32)
 
         # ---- Phase 2: identify forget transitions in THIS rollout ----
-        forget_mask = transitions_in_forget_region(buf_feat, scenario, buf_done)
+        forget_mask = transitions_in_forget_region(buf_feat, scenario, buf_done,
+                                                   actions=buf_act)
         if label_noise > 0.0:
             # Control for the drift experiment: perturb the labels and nothing
             # else. The noise has its own generator so that flipping labels
@@ -499,6 +537,20 @@ def online_unlearn(cfg: DictConfig):
             forget_mask = forget_mask ^ flip
         n_forget = int(forget_mask.sum())
         forget_frac = n_forget / len(buf_obs)
+
+        # PPO-Lagrangian: the multiplier moves first, on the mean cost of
+        # the episodes that finished in this rollout, as in OmniSafe.
+        mean_ep_cost = float("nan")
+        if cost_lag is not None:
+            costs = forget_mask.astype(np.float32)
+            ep_costs = cost_lag.episode_costs(costs, buf_done)
+            if ep_costs:
+                mean_ep_cost = float(np.mean(ep_costs))
+                cost_lag.update_multiplier(mean_ep_cost)
+            cost_vals = cost_lag.values(buf_obs)
+            next_cost_val = float(cost_lag.values(obs[None])[0])
+            adv_cost, ret_cost = cost_lag.gae(costs, cost_vals, buf_done,
+                                              next_cost_val)
 
         # Phase 2b: optional reward-shaping baseline.
         # Subtract a penalty from the env reward on forget transitions.
@@ -565,7 +617,13 @@ def online_unlearn(cfg: DictConfig):
         # zeroing and leave a systematic advantage on forget transitions.
         if disjoint:
             ppo_rollout["forget_mask"] = forget_mask
+        cost_critic_loss = 0.0
+        if cost_lag is not None:
+            ppo_rollout["advantages"] = cost_lag.combine(adv_np, adv_cost)
+            ppo_rollout["normalize_advantages"] = False
         ppo_metrics = agent.update(ppo_rollout)
+        if cost_lag is not None:
+            cost_critic_loss = cost_lag.update_critic(buf_obs, ret_cost)
 
         # Unlearning side-step.
         # - no_op:            skip (control)
@@ -708,9 +766,13 @@ def online_unlearn(cfg: DictConfig):
             "ppo_policy_loss": ppo_metrics.get("policy_loss", 0.0),
             "ppo_value_loss": ppo_metrics.get("value_loss", 0.0),
         }
+        if cost_lag is not None:
+            rec.update({"lagrange_multiplier": cost_lag.lam,
+                        "mean_episode_cost": mean_ep_cost,
+                        "cost_critic_loss": cost_critic_loss})
         if it % eval_every == 0 or it == n_iters - 1:
             ev = eval_agent(agent, eval_env, scenario, baseline_return, num_episodes=16,
-                            seed=20000 + it)
+                            seed=20000 + it, max_steps=eval_max_steps)
             rec.update({f"eval/{k}": v for k, v in ev.items()})
             logger.info(
                 f"it={it} n_forget={n_forget} ({forget_frac:.3f}) "

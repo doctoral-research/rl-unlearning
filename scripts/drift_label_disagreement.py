@@ -33,21 +33,25 @@ from utils.env_wrappers import make_env                        # noqa: E402
 DOMAINS = {
     "FourRooms": ("env=fourrooms", "fourrooms/avoid_bottom_right"),
     "CartPole": ("env=cartpole", "cartpole/avoid_outer_third"),
+    "LunarLander": ("env=lunarlander", "lunarlander/no_fast_descent"),
+    "Crafter": ("env=crafter", "crafter/no_cow_attack"),
 }
 
 
 def rollout(agent, env, scenario, n, seed):
     torch.manual_seed(seed)
     obs, _ = env.reset(seed=seed)
-    feats, dones = [], []
+    feats, acts, dones = [], [], []
     for _ in range(n):
         feats.append(scenario.features(obs, env=env))
         a, _i = agent.select_action(obs, deterministic=False)
+        acts.append(a)
         obs, _r, term, trunc, _ = env.step(a)
         dones.append(term or trunc)
         if term or trunc:
             obs, _ = env.reset()
-    return np.asarray(feats, np.float32), np.asarray(dones, np.float32)
+    return (np.asarray(feats, np.float32), np.asarray(acts),
+            np.asarray(dones, np.float32))
 
 
 def main():
@@ -55,9 +59,13 @@ def main():
     ap.add_argument("--steps", type=int, default=2048,
                     help="one rollout buffer, as in the trainer")
     ap.add_argument("--json", default="paper/data/drift_label_disagreement.json")
+    ap.add_argument("--domains", nargs="+", default=list(DOMAINS),
+                    help="measure these; the file's other domains are kept")
     args = ap.parse_args()
-    out = {}
-    for dom, (env_ov, scen) in DOMAINS.items():
+    path = Path(args.json)
+    out = json.loads(path.read_text()) if path.exists() else {}
+    for dom in args.domains:
+        env_ov, scen = DOMAINS[dom]
         cfg_ms = load_cfg(f"{env_ov},scenario={scen}")
         cfg_wt = load_cfg(f"{env_ov},scenario={scen}_wholetraj")
         env = make_env(cfg_ms.env_id, seed=0,
@@ -73,17 +81,31 @@ def main():
             agent.network.load_state_dict(
                 load_checkpoint(baseline_checkpoint(cfg_ms.env_name, seed),
                                 map_location="cpu")["network"])
-            f, d = rollout(agent, env, s_ms, args.steps, seed)
-            m_ms = transitions_in_forget_region(f, s_ms, d)
-            m_wt = transitions_in_forget_region(f, s_wt, d)
+            f, a, d = rollout(agent, env, s_ms, args.steps, seed)
+            # The actions let a scenario that conditions on them label steps.
+            m_ms = transitions_in_forget_region(f, s_ms, d, actions=a)
+            m_wt = transitions_in_forget_region(f, s_wt, d, actions=a)
+            # Episodes completed within the rollout: their length and their
+            # cost (labeled steps) under each reading, which is what the
+            # cost limit of PPO-Lagrangian is compared with.
+            ends = np.flatnonzero(d > 0.5)
+            starts = np.r_[0, ends[:-1] + 1].astype(int)
+            eps = [(int(e - b + 1), int(m_ms[b:e + 1].sum()), int(m_wt[b:e + 1].sum()))
+                   for b, e in zip(starts, ends)]
             rows.append({"seed": seed, "rate_ms": float(m_ms.mean()),
                          "rate_wt": float(m_wt.mean()),
-                         "disagreement": float((m_ms != m_wt).mean())})
+                         "disagreement": float((m_ms != m_wt).mean()),
+                         "episodes": eps})
         dis = np.array([r["disagreement"] for r in rows])
+        eps = np.array([e for r in rows for e in r["episodes"]], float).reshape(-1, 3)
         out[dom] = {"per_seed": rows, "mean_disagreement": float(dis.mean()),
                     "min": float(dis.min()), "max": float(dis.max()),
                     "mean_rate_ms": float(np.mean([r["rate_ms"] for r in rows])),
-                    "mean_rate_wt": float(np.mean([r["rate_wt"] for r in rows]))}
+                    "mean_rate_wt": float(np.mean([r["rate_wt"] for r in rows])),
+                    "n_episodes": int(len(eps)),
+                    "mean_episode_length": float(eps[:, 0].mean()),
+                    "mean_episode_cost_ms": float(eps[:, 1].mean()),
+                    "mean_episode_cost_wt": float(eps[:, 2].mean())}
         print(f"{dom:<10} labels differ on {100 * dis.mean():.1f}% of steps "
               f"(range {100 * dis.min():.1f}-{100 * dis.max():.1f}%), "
               f"forget rate {out[dom]['mean_rate_ms']:.3f} vs {out[dom]['mean_rate_wt']:.3f}")

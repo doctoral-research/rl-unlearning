@@ -423,3 +423,59 @@ class TestPPOSaveLoad:
 
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])
+
+
+# ---------------------------------------------------------------------------
+# Stable-Baselines3-style MLP (separate policy and value networks)
+# ---------------------------------------------------------------------------
+
+def test_sb3_mlp_has_separate_trunks_with_activations():
+    import torch.nn as nn
+    from agents.networks import ActorCritic
+    net = ActorCritic(observation_dim=8, action_dim=4, hidden_dims=[64, 64],
+                      action_type="discrete", sb3_mlp=True)
+    assert net.critic_trunk is not None
+    for trunk in (net.shared, net.critic_trunk):
+        mods = list(trunk)
+        # Linear, act, Linear, act: the activation follows every layer.
+        assert [type(m) for m in mods][::2] == [nn.Linear, nn.Linear]
+        assert all(isinstance(m, nn.Tanh) for m in mods[1::2])
+    assert net.shared is not net.critic_trunk
+
+
+def test_sb3_mlp_value_ignores_policy_trunk():
+    import torch
+    from agents.networks import ActorCritic
+    torch.manual_seed(0)
+    net = ActorCritic(observation_dim=8, action_dim=4, hidden_dims=[64, 64],
+                      action_type="discrete", sb3_mlp=True)
+    x = torch.randn(5, 8)
+    v0 = net.get_value(x).clone()
+    with torch.no_grad():
+        for p in net.shared.parameters():
+            p.add_(1.0)
+    # The value depends on the critic trunk only; the policy changes.
+    assert torch.allclose(net.get_value(x), v0)
+    _, _, _, v1 = net.get_action_and_value(x)
+    assert torch.allclose(v1, v0)
+    assert torch.allclose(net(x)[1], v0)
+
+
+def test_default_network_is_unchanged_by_the_option():
+    from agents.networks import ActorCritic
+    net = ActorCritic(observation_dim=8, action_dim=4, hidden_dims=[64, 64],
+                      action_type="discrete")
+    assert net.critic_trunk is None
+    names = sorted(n for n, _ in net.named_parameters())
+    assert not any(n.startswith("critic_trunk") for n in names)
+
+
+def test_arch_kwargs_reads_the_architecture_from_a_config():
+    from omegaconf import OmegaConf
+    from agents import arch_kwargs
+    cfg = OmegaConf.create({"observation_dim": 8, "action_dim": 4,
+                            "action_type": "discrete", "sb3_mlp": True,
+                            "network": {"hidden_dims": [64, 64], "activation": "tanh"}})
+    kw = arch_kwargs(cfg)
+    assert kw["sb3_mlp"] is True and kw["hidden_dims"] == [64, 64]
+    assert kw["use_conv"] is False

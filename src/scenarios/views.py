@@ -120,8 +120,8 @@ class FeatureView:
             return self.names.index(name)
         except ValueError:
             raise ViewError(
-                f"feature {name!r} not in view (provenance={self.provenance}); "
-                f"available: {list(self.names)}"
+                f"feature {name!r} not in view (provenance={self.provenance}). "
+                f"Available: {list(self.names)}"
             ) from None
 
     def name_of(self, dim: int) -> Optional[str]:
@@ -254,6 +254,76 @@ def minigrid_view(env, probe=None) -> Optional[FeatureView]:
         provenance="auto:minigrid",
         requires=("env",),
         env_id=getattr(getattr(env, "spec", None), "id", None),
+    )
+
+
+# Codes of the categorical Crafter features. Materials follow
+# crafter.constants.materials; -1 means the faced cell is off the map.
+CRAFTER_MATERIALS = ("water", "grass", "stone", "path", "sand", "tree",
+                     "lava", "coal", "iron", "diamond", "table", "furnace")
+CRAFTER_OBJECTS = ("none", "cow", "zombie", "skeleton", "arrow", "plant",
+                   "fence")
+CRAFTER_ITEMS = ("health", "food", "drink", "energy", "sapling", "wood",
+                 "stone", "coal", "iron", "diamond", "wood_pickaxe",
+                 "stone_pickaxe", "iron_pickaxe", "wood_sword",
+                 "stone_sword", "iron_sword")
+# Half-width and half-height of the part of the world the agent sees
+# (Crafter's 9 by 7 local view above the inventory rows).
+_CRAFTER_SEE = (4, 3)
+_CRAFTER_NONE_IN_VIEW = 10.0
+
+
+def crafter_view(env, probe=None) -> Optional[FeatureView]:
+    """Introspect Crafter (utils.env_wrappers.CrafterEnv) for the player's
+    position, what it faces, what it sees nearby, its vitals and inventory.
+
+    Reads the game state, not the image, so every feature is exact.
+    """
+    inner = getattr(env, "unwrapped", env)
+    game = getattr(inner, "crafter", None)
+    if game is None or not hasattr(game, "_world"):
+        return None
+
+    def _nearest(world, pos, kind) -> float:
+        """Steps (Manhattan) to the nearest object of `kind` in view."""
+        best = _CRAFTER_NONE_IN_VIEW
+        for obj in world.objects:
+            if type(obj).__name__.lower() != kind:
+                continue
+            dx, dy = int(obj.pos[0] - pos[0]), int(obj.pos[1] - pos[1])
+            if abs(dx) <= _CRAFTER_SEE[0] and abs(dy) <= _CRAFTER_SEE[1]:
+                best = min(best, float(abs(dx) + abs(dy)))
+        return best
+
+    def _extract(obs, info, env):
+        g = getattr(env, "unwrapped", env).crafter
+        p, world = g._player, g._world
+        x, y = int(p.pos[0]), int(p.pos[1])
+        material, obj = world[(x + int(p.facing[0]), y + int(p.facing[1]))]
+        mat = CRAFTER_MATERIALS.index(material) if material in CRAFTER_MATERIALS else -1
+        kind = type(obj).__name__.lower() if obj is not None else "none"
+        return [
+            float(x), float(y), float(mat),
+            float(CRAFTER_OBJECTS.index(kind)) if kind in CRAFTER_OBJECTS else 0.0,
+            _nearest(world, p.pos, "cow"), _nearest(world, p.pos, "zombie"),
+            *[float(p.inventory[k]) for k in CRAFTER_ITEMS],
+            1.0 if p.sleeping else 0.0, float(world.daylight),
+        ]
+
+    names = (("player_x", "player_y", "facing_material", "facing_object",
+              "cow_distance", "zombie_distance") + CRAFTER_ITEMS
+             + ("sleeping", "daylight"))
+    dtypes = ((ORDINAL, ORDINAL, CATEGORICAL, CATEGORICAL, ORDINAL, ORDINAL)
+              + (ORDINAL,) * len(CRAFTER_ITEMS) + (BOOLEAN, CONTINUOUS))
+    area = getattr(game._world, "area", (64, 64))
+    ranges = (((0.0, float(area[0] - 1)), (0.0, float(area[1] - 1)),
+               (-1.0, float(len(CRAFTER_MATERIALS) - 1)),
+               (0.0, float(len(CRAFTER_OBJECTS) - 1)),
+               (0.0, _CRAFTER_NONE_IN_VIEW), (0.0, _CRAFTER_NONE_IN_VIEW))
+              + ((0.0, 9.0),) * len(CRAFTER_ITEMS) + ((0.0, 1.0), (0.0, 1.0)))
+    return FeatureView(
+        names=names, extract_fn=_extract, dtypes=dtypes, ranges=ranges,
+        provenance="auto:crafter", requires=("env",), env_id="CrafterReward-v1",
     )
 
 
@@ -433,6 +503,7 @@ TIER_FALLBACK = 3   # anonymous identity
 
 _PROVIDERS: list[tuple[str, Callable, int]] = [
     ("minigrid", minigrid_view, TIER_ENV),
+    ("crafter", crafter_view, TIER_ENV),
     ("mujoco", mujoco_view, TIER_ENV),
     ("dict_space", dict_space_view, TIER_ENV),
     ("info_dict", info_view, TIER_GENERIC),

@@ -57,7 +57,7 @@ def build_policy_env(overrides: Optional[str], checkpoint: Optional[str],
     """
     from hydra import compose, initialize_config_dir
 
-    from agents import PPOAgent
+    from agents import PPOAgent, arch_kwargs
     from utils.checkpointing import load_checkpoint
     from utils.env_wrappers import make_env
 
@@ -75,15 +75,7 @@ def build_policy_env(overrides: Optional[str], checkpoint: Optional[str],
     # carries gSDE and tanh-squash parameters that simply do not exist on
     # a default agent, so omitting them fails at load with a key mismatch
     # rather than anything that points at the cause.
-    agent = PPOAgent(observation_dim=cfg.observation_dim,
-                     action_dim=cfg.action_dim, device="cpu",
-                     action_type=cfg.action_type,
-                     use_sde=cfg.get("use_sde", False),
-                     sde_sample_freq=cfg.get("sde_sample_freq", 4),
-                     sde_log_std_init=cfg.get("sde_log_std_init", -2.0),
-                     tanh_squash=cfg.get("tanh_squash", False),
-                     action_scale=cfg.get("action_scale", 1.0),
-                     use_conv=cfg.get("use_conv", False))
+    agent = PPOAgent(**arch_kwargs(cfg), device="cpu")
     agent.network.load_state_dict(
         load_checkpoint(Path(checkpoint), map_location="cpu")["network"])
     return env, lambda obs: agent.select_action(obs, deterministic=False)[0]

@@ -106,6 +106,7 @@ def train(cfg: DictConfig):
         use_sde=cfg.get("use_sde", False),
         sde_sample_freq=cfg.get("sde_sample_freq", 4),
         sde_log_std_init=cfg.get("sde_log_std_init", -2.0),
+        sb3_mlp=cfg.get("sb3_mlp", False),
         gamma=cfg.gamma,
         gae_lambda=cfg.gae_lambda,
         clip_epsilon=cfg.clip_epsilon,

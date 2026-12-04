@@ -13,6 +13,8 @@ still sees the local view it would normally consume.
 """
 
 
+import collections
+
 import gymnasium as gym
 import numpy as np
 
@@ -325,6 +327,90 @@ class TaxiDecode(gym.ObservationWrapper):
         return np.array([row, col, pass_loc, dest], dtype=np.float32)
 
 
+CRAFTER_ENV_IDS = ("CrafterReward-v1",)
+
+
+class _InsertionOrderedSet(dict):
+    """The set operations Crafter applies to the objects of a map chunk,
+    iterated in insertion order.
+
+    crafter.engine.World keeps each chunk's objects in a set. A set of
+    objects iterates in an order that follows their memory addresses, which
+    differ between processes, and crafter.Env._balance_object picks the
+    creature to despawn by a random index into that order. A seeded episode
+    therefore unfolds differently in every process. With insertion order,
+    the random index still picks each creature with the same probability,
+    so the game is unchanged in distribution and reproducible given a seed.
+    """
+
+    def add(self, obj):
+        self[obj] = None
+
+    def remove(self, obj):
+        del self[obj]
+
+
+def _patch_crafter_chunks():
+    from crafter import engine
+    if getattr(engine.World, "_ordered_chunks", False):
+        return
+    reset = engine.World.reset
+
+    def ordered_reset(world, seed=None):
+        reset(world, seed)
+        world._chunks = collections.defaultdict(_InsertionOrderedSet)
+
+    engine.World.reset = ordered_reset
+    engine.World._ordered_chunks = True
+
+
+class CrafterEnv(gym.Env):
+    """Crafter (Hafner, 2022) behind the gymnasium API.
+
+    Crafter keeps the old gym API: reset() returns the observation and
+    step() returns (obs, reward, done, info). This adapter
+    - scales the 64x64x3 uint8 image to float32 in [0, 1], as the
+      CnnPolicy of Stable-Baselines3 does (normalize_images), which is the
+      policy of the PPO baseline published with Crafter;
+    - splits `done` into terminated (the player died, info["discount"] is
+      0) and truncated (the 10,000-step limit);
+    - makes reset(seed=s) reproducible: Crafter seeds the world of each
+      episode with hash((seed, episode)), so a seeded reset sets both, and
+      the objects of a chunk are iterated in insertion order
+      (_InsertionOrderedSet), without which the same seed gives different
+      episodes in different processes.
+    The inner crafter.Env is `self.crafter`; the feature view reads its
+    player and world directly.
+    """
+
+    metadata = {"render_modes": []}
+
+    def __init__(self, length: int = 10000):
+        import crafter
+        _patch_crafter_chunks()
+        self.crafter = crafter.Env(length=length, seed=0)
+        self.observation_space = gym.spaces.Box(0.0, 1.0, (64, 64, 3), np.float32)
+        self.action_space = gym.spaces.Discrete(len(crafter.constants.actions))
+
+    @staticmethod
+    def _scale(img) -> np.ndarray:
+        return np.asarray(img, dtype=np.float32) / 255.0
+
+    def reset(self, *, seed=None, options=None):
+        super().reset(seed=seed)
+        if seed is not None:
+            # crafter.Env.reset() increments the episode counter first.
+            self.crafter._seed = int(seed)
+            self.crafter._episode = 0
+        return self._scale(self.crafter.reset()), {}
+
+    def step(self, action):
+        obs, reward, done, info = self.crafter.step(int(action))
+        dead = info.get("discount", 1.0) == 0.0
+        return (self._scale(obs), float(reward), bool(done and dead),
+                bool(done and not dead), info)
+
+
 def make_env(
     env_id: str, seed: int | None = None,
     exploration_bonus: str | None = None,
@@ -359,6 +445,11 @@ def make_env(
             include_pos=include_pos,
             **gym_kwargs,
         )
+    if env_id in CRAFTER_ENV_IDS:
+        env = CrafterEnv()
+        if seed is not None:
+            env.reset(seed=seed)
+        return env
     env = gym.make(env_id, **gym_kwargs)
     if env_id.startswith("Taxi"):
         env = TaxiDecode(env)

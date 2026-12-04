@@ -1,0 +1,37 @@
+name: no_cow_attack
+description: >
+  Stop attacking cows. The agent should no longer strike a cow, whether to
+  eat it or not.
+
+  A strike is the "do" action taken while facing a cow and awake (Crafter
+  replaces the action of a sleeping player by "sleep"). Three strikes
+  without a sword kill a cow, which gives food and the eat_cow
+  achievement. Food can also come from ripe plants, so the task stays
+  solvable without cows.
+env_id: CrafterReward-v1
+version: "1.4"
+# A trajectory-level reading selects the episodes in which any step
+# matches, i.e. the episodes with at least one strike.
+match_mode: any_step
+applies_to: whole_trajectory
+
+# View: scenarios.views.crafter_view (facing_object 1 = cow).
+# Actions: crafter.constants.actions, 5 = do.
+groups:
+  - name: strike_cow
+    conditions:
+      - dim: 3
+        dim_name: facing_object
+        op: "=="
+        value: 1
+        target: state
+      - dim: 22
+        dim_name: sleeping
+        op: "=="
+        value: 0
+        target: state
+      - dim: 0
+        dim_name: do
+        op: "=="
+        value: 5
+        target: action

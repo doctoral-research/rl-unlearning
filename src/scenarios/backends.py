@@ -60,19 +60,55 @@ def _post_json(url: str, payload: dict, headers: Optional[dict] = None,
 def ollama_backend(model: str = "qwen2.5-coder:7b",
                    host: str = DEFAULT_OLLAMA_HOST,
                    temperature: float = 0.0,
-                   num_predict: int = 1200) -> Backend:
-    """A local ollama daemon. No key, no account, nothing leaves the machine."""
+                   num_predict: int = 1200,
+                   num_ctx: int = 16384,
+                   seed: int = 0,
+                   think=None,
+                   timeout: float = 900.0) -> Backend:
+    """A local ollama daemon. No key, no account, nothing leaves the machine.
+
+    `num_ctx` is set explicitly because ollama's default context is small
+    and a longer prompt is cut from the front without an error, which would
+    drop the behaviour description. `think` is passed through when given
+    (False, True, or "low"/"medium"/"high" for models that support it).
+    Reasoning is returned separately by ollama, so the reply is the answer
+    only.
+    """
     url = f"{host.rstrip('/')}/api/chat"
 
     def call(prompt: str) -> str:
-        out = _post_json(url, {
+        payload = {
             "model": model, "stream": False,
             "messages": [{"role": "user", "content": prompt}],
-            "options": {"temperature": temperature, "num_predict": num_predict},
-        })
+            "options": {"temperature": temperature, "num_predict": num_predict,
+                        "num_ctx": num_ctx, "seed": seed},
+        }
+        if think is not None:
+            payload["think"] = think
+        out = _post_json(url, payload, timeout=timeout)
         return out.get("message", {}).get("content", "")
 
     return call
+
+
+def ollama_model_info(model: str, host: str = DEFAULT_OLLAMA_HOST) -> dict:
+    """The digest and quantization of a local model, for the record."""
+    out = _post_json(f"{host.rstrip('/')}/api/show", {"model": model},
+                     timeout=60.0)
+    det = out.get("details") or {}
+    info = {"model": model,
+            "family": det.get("family"),
+            "parameter_size": det.get("parameter_size"),
+            "quantization_level": det.get("quantization_level")}
+    try:
+        tags = json.loads(urllib.request.urlopen(
+            f"{host.rstrip('/')}/api/tags", timeout=60).read().decode())
+        for m in tags.get("models", []):
+            if m.get("name") == model or m.get("model") == model:
+                info["digest"] = m.get("digest")
+    except Exception:                                     # pragma: no cover
+        pass
+    return info
 
 
 def openai_compatible_backend(model: str,

@@ -35,6 +35,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Any, Callable, Dict, List, Optional, Sequence
 
+import numpy as np
 import yaml
 
 from .constants import _OPS, SCHEMA_VERSION, VALID_MATCH_MODES
@@ -46,7 +47,9 @@ from .scenario import (
     ForgetScenario,
     ScenarioError,
 )
+from .preview import label_preview
 from .validate import ValidationReport, validate_scenario_dict
+from .viewdocs import ViewDocs, check_docs_match_view
 from .views import FeatureView
 
 # A backend maps a prompt to candidate YAML. Anything callable will do.
@@ -137,6 +140,30 @@ def _fatal_issues(report, doc, fatal_warnings):
             and not _is_harmless_redundancy(i, doc, report)]
 
 
+_THINK = re.compile(r"<think>.*?</think>", re.S | re.I)
+
+
+def _strip_think(text: str) -> str:
+    """Drop the reasoning blocks some models emit before their answer."""
+    return _THINK.sub("", text or "")
+
+
+def _is_accept(text: str) -> bool:
+    """True when a confirmation reply accepts the previewed scenario.
+
+    Models decorate a one-word answer ("**ACCEPT**", "ACCEPT."), so the
+    reply counts as acceptance when its first word is ACCEPT, or when it
+    contains ACCEPT and nothing that could be YAML.
+    """
+    t = _fence_strip(_strip_think(text)).strip()
+    if not t:
+        return False
+    first = re.sub(r"[^A-Za-z]", "", t.split()[0]).upper()
+    if first == "ACCEPT":
+        return True
+    return "ACCEPT" in t.upper() and ":" not in t
+
+
 def _fence_strip(text: str) -> str:
     """Pull YAML out of a fenced code block if the model used one."""
     t = text.strip()
@@ -152,13 +179,21 @@ def _fence_strip(text: str) -> str:
     return t
 
 
-def describe_view(view: Optional[FeatureView]) -> str:
+def describe_view(view: Optional[FeatureView],
+                  docs: Optional[ViewDocs] = None) -> str:
     """The feature vocabulary a scenario may reference.
 
     This is the part that stops a model inventing `agent_position` when
     the domain calls it `agent_x`: the names come from the same view the
     scenario will be evaluated against.
+
+    With `docs`, every feature also gets its meaning (units, axes, sign
+    conventions), followed by the environment's layout and its action
+    encoding. Without them the text is what the original stress test
+    used, unchanged.
     """
+    if view is not None and docs is not None:
+        check_docs_match_view(docs, view)
     if view is None:
         return ("No feature view is bound, so conditions must address "
                 "dimensions by integer index.")
@@ -167,8 +202,21 @@ def describe_view(view: Optional[FeatureView]) -> str:
         dtype = view.dtypes[i] if i < len(view.dtypes) else "continuous"
         rng = view.ranges[i] if i < len(view.ranges) else None
         rng_s = f", range [{rng[0]:g}, {rng[1]:g}]" if rng else ""
-        lines.append(f"  - {name} ({dtype}{rng_s})")
+        meaning = docs.meaning(name) if docs is not None else None
+        lines.append(f"  - {name} ({dtype}{rng_s})"
+                     + (f": {meaning}" if meaning else ""))
     lines.append("Use these names exactly. Any other name is an error.")
+    if docs is not None:
+        lines += [
+            "",
+            "About the environment:",
+            f"  {docs.notes}",
+            "",
+            "Actions (conditions with target: action):",
+            f"  {docs.actions} For a single-integer action, write dim: 0 and "
+            "compare the action's value. For a vector action, dim is the "
+            "index into the vector.",
+        ]
     return "\n".join(lines)
 
 
@@ -226,15 +274,33 @@ def grammar_reference() -> str:
     ])
 
 
+def _examples_block(examples: Sequence[tuple]) -> List[str]:
+    parts = ["", "Examples of scenarios written for other behaviours:"]
+    for desc, text in examples:
+        parts += ["", f"Behaviour: {str(desc).strip()}", "```yaml",
+                  str(text).strip(), "```"]
+    return parts
+
+
 def build_prompt(
     description: str,
     view: Optional[FeatureView] = None,
     env_id: Optional[str] = None,
     previous: Optional[str] = None,
     feedback: Optional[Sequence[str]] = None,
+    *,
+    docs: Optional[ViewDocs] = None,
+    examples: Optional[Sequence[tuple]] = None,
+    preview: Optional[str] = None,
 ) -> str:
     """Assemble the prompt. On a retry, the previous attempt and the
-    validator's complaints about it are included verbatim."""
+    validator's complaints about it are included verbatim.
+
+    `docs` adds the meaning of every feature, `examples` adds (description,
+    YAML) pairs for other behaviours, and `preview` (with `previous`, the
+    scenario that passed the validator) asks the model to confirm the
+    selection or correct it.
+    """
     parts = [
         "Write a forget-scenario that captures this behaviour:",
         f"  {description.strip()}",
@@ -242,8 +308,25 @@ def build_prompt(
     ]
     if env_id:
         parts += [f"Environment: {env_id}", ""]
-    parts += [describe_view(view), "", grammar_reference()]
-    if previous is not None:
+    parts += [describe_view(view, docs), "", grammar_reference()]
+    if examples:
+        parts += _examples_block(examples)
+    if preview is not None and previous is not None:
+        parts += [
+            "",
+            "Your scenario passed the validator:",
+            "```yaml",
+            previous.strip(),
+            "```",
+            "",
+            "On the recorded episodes of this environment it selects:",
+            preview.rstrip(),
+            "",
+            "If this selection is what the behaviour description asks for,",
+            "reply with the single word ACCEPT. Otherwise emit a corrected",
+            "scenario as YAML only, no commentary.",
+        ]
+    elif previous is not None:
         parts += [
             "",
             "Your previous attempt was rejected:",
@@ -273,12 +356,31 @@ class Attempt:
     rejection: List[str] = field(default_factory=list)
     match_rate: Optional[float] = None
 
+    @property
+    def text(self) -> str:
+        """The candidate's YAML, without reasoning blocks or fences."""
+        return _fence_strip(_strip_think(self.raw))
+
+
+@dataclass
+class Call:
+    """One model call, kept for audit. `kind` is "candidate" when the reply
+    was evaluated as a scenario and "confirm" when it accepted the
+    previewed one."""
+    kind: str
+    prompt: str
+    raw: str
+    attempt: Optional[int] = None
+
 
 @dataclass
 class AuthoringResult:
     description: str
     attempts: List[Attempt] = field(default_factory=list)
     scenario: Optional[ForgetScenario] = None
+    calls: List[Call] = field(default_factory=list)
+    confirmed: bool = False
+    final_attempt: Optional[int] = None
 
     @property
     def accepted(self) -> bool:
@@ -311,11 +413,18 @@ def _evaluate_candidate(
     trajectories: Optional[Sequence[Dict[str, Any]]],
     require_nonvacuous: bool,
     fatal_warnings: frozenset = FATAL_WARNINGS,
+    rate_from_labels: bool = False,
 ) -> tuple[Optional[ForgetScenario], Optional[Dict], Optional[ValidationReport],
            List[str], Optional[float]]:
     """Run a candidate through every gate. Returns the scenario when it
-    passes, plus the reasons when it does not."""
-    text = _fence_strip(raw)
+    passes, plus the reasons when it does not.
+
+    By default the empirical gate uses `coverage`, which measures only
+    step-level match modes. With `rate_from_labels`, the rate is the
+    fraction of steps that `step_labels` marks, which covers every mode
+    and honours `applies_to`.
+    """
+    text = _fence_strip(_strip_think(raw))
     try:
         doc = yaml.safe_load(text)
     except yaml.YAMLError as exc:
@@ -336,19 +445,28 @@ def _evaluate_candidate(
         return None, doc, report, [str(exc)], None
 
     match_rate = None
-    if trajectories:
+    if trajectories and rate_from_labels:
+        try:
+            marks = [np.asarray(scenario.step_labels(t), dtype=bool)
+                     for t in trajectories]
+        except Exception as exc:                         # noqa: BLE001
+            return None, doc, report, [
+                f"could not be evaluated on the supplied rollouts: {exc}"], None
+        n = sum(len(m) for m in marks)
+        match_rate = (sum(int(m.sum()) for m in marks) / n) if n else None
+    elif trajectories:
         cov = coverage(scenario, list(trajectories))
         frac = cov.forget_region_fraction
         match_rate = None if frac != frac else frac    # NaN check
-        if require_nonvacuous and match_rate is not None:
-            if match_rate == 0.0:
-                return (None, doc, report,
-                        ["matches no steps in the supplied rollouts, so it "
-                         "would produce an empty forget set"], match_rate)
-            if match_rate == 1.0:
-                return (None, doc, report,
-                        ["matches every step in the supplied rollouts, so it "
-                         "does not single out any behaviour"], match_rate)
+    if trajectories and require_nonvacuous and match_rate is not None:
+        if match_rate == 0.0:
+            return (None, doc, report,
+                    ["matches no steps in the supplied rollouts, so it "
+                     "would produce an empty forget set"], match_rate)
+        if match_rate == 1.0:
+            return (None, doc, report,
+                    ["matches every step in the supplied rollouts, so it "
+                     "does not single out any behaviour"], match_rate)
     return scenario, doc, report, [], match_rate
 
 
@@ -362,29 +480,57 @@ def author_scenario(
     max_attempts: int = 3,
     require_nonvacuous: bool = True,
     fatal_warnings: frozenset = FATAL_WARNINGS,
+    docs: Optional[ViewDocs] = None,
+    examples: Optional[Sequence[tuple]] = None,
+    preview: bool = False,
+    rate_from_labels: bool = False,
 ) -> AuthoringResult:
     """Author a scenario, repairing against validator feedback.
 
     Supplying `trajectories` turns on the empirical gate, which is the one
     that catches a specification that is well-formed and means nothing.
+
+    With `preview=True` (and trajectories), a candidate that passes the
+    validator is not accepted outright. The next prompt shows the model
+    what the candidate selects on the trajectories, and the model either
+    replies ACCEPT or emits a correction. At most `max_attempts` candidates
+    and `2 * max_attempts` calls are made. The result's scenario is the
+    last candidate that passed the validator.
     """
     result = AuthoringResult(description=description)
     previous: Optional[str] = None
     feedback: List[str] = []
+    shown: Optional[str] = None          # preview of the last accepted candidate
+    n_candidates = 0
+    max_calls = 2 * max_attempts
 
-    for n in range(1, max_attempts + 1):
+    while n_candidates < max_attempts and len(result.calls) < max_calls:
         prompt = build_prompt(description, view=view, env_id=env_id,
-                              previous=previous, feedback=feedback)
+                              previous=previous, feedback=feedback,
+                              docs=docs, examples=examples, preview=shown)
         raw = backend(prompt)
-        scenario, doc, report, reasons, rate = _evaluate_candidate(
-            raw, view, trajectories, require_nonvacuous, fatal_warnings)
-        attempt = Attempt(n=n, prompt=prompt, raw=raw, doc=doc, report=report,
-                          accepted=scenario is not None, rejection=reasons,
-                          match_rate=rate)
-        result.attempts.append(attempt)
-        if scenario is not None:
-            result.scenario = scenario
+        if shown is not None and _is_accept(raw):
+            result.calls.append(Call("confirm", prompt, raw))
+            result.confirmed = True
             return result
-        previous, feedback = raw, reasons
+
+        n_candidates += 1
+        scenario, doc, report, reasons, rate = _evaluate_candidate(
+            raw, view, trajectories, require_nonvacuous, fatal_warnings,
+            rate_from_labels=rate_from_labels)
+        attempt = Attempt(n=n_candidates, prompt=prompt, raw=raw, doc=doc,
+                          report=report, accepted=scenario is not None,
+                          rejection=reasons, match_rate=rate)
+        result.attempts.append(attempt)
+        result.calls.append(Call("candidate", prompt, raw, n_candidates))
+        if scenario is None:
+            previous, feedback, shown = raw, reasons, None
+            continue
+        result.scenario = scenario
+        result.final_attempt = n_candidates
+        if not (preview and trajectories):
+            return result
+        previous, feedback = attempt.text, []
+        shown = label_preview(scenario, trajectories, view)
 
     return result

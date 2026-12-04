@@ -1,0 +1,21 @@
+# @package _global_
+env_name: crafter
+env_id: CrafterReward-v1
+# 64x64x3 image scaled to [0, 1] by utils.env_wrappers.CrafterEnv. The
+# conv encoder ignores observation_dim; it is the flattened size.
+observation_dim: 12288
+action_dim: 17
+action_type: discrete
+use_conv: true
+# Stable-Baselines3's CnnPolicy: NatureCNN with 512 features, shared by
+# the policy and value heads, which sit directly on the features.
+conv_features: 512
+# Scenario predicates resolve through the Crafter view (scenarios.views).
+scenario_view: crafter
+
+training:
+  total_timesteps: 1_000_000
+  eval_frequency: 100_000
+
+# Evaluation runs episodes to the environment's own step limit.
+eval_max_steps: 10000

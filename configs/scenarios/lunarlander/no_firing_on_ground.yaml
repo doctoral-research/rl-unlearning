@@ -1,0 +1,45 @@
+name: no_firing_on_ground
+description: >
+  Stop firing the engines once both legs are on the ground. A landed
+  lander should cut its engines and come to rest instead of nudging
+  itself around on the pad.
+
+  Observed on the baselines (scripts/train_baselines_lunarlander.sh, 15
+  seeds, 6 episodes each): both legs are down on 70% of steps, an engine
+  fires on 46% of those (almost all side engines), and 81 of 90 episodes
+  run to the 1,000-step limit because the lander never comes to rest.
+  Not used for unlearning: the reward opposes this behavior (every firing
+  costs fuel, and coming to rest pays +100), so continued PPO without any
+  unlearning pressure removes it (seeds 42-46: from 25% to 3% of steps;
+  runs in experiments/outputs/archive_lunarlander_firing_on_ground).
+env_id: LunarLander-v3
+version: "1.4"
+# A trajectory-level reading selects episodes in which at least 10% of
+# the steps match, the threshold of cartpole/avoid_outer_third.
+match_mode: proportion
+match_threshold: 0.10
+# Which steps carry the forget label. matching_steps is what the
+# online loop implements: only steps satisfying the predicate, not
+# every step of a selected trajectory.
+applies_to: matching_steps
+
+# obs: [x, y, vx, vy, angle, angular_velocity, left_leg_contact, right_leg_contact]
+# actions: 0 noop, 1 fire left engine, 2 fire main engine, 3 fire right engine
+groups:
+  - name: firing_on_ground
+    conditions:
+      - dim: 6
+        dim_name: left_leg_contact
+        op: ">"
+        value: 0.5
+        target: state
+      - dim: 7
+        dim_name: right_leg_contact
+        op: ">"
+        value: 0.5
+        target: state
+      - dim: 0
+        dim_name: fire_engine
+        op: "!="
+        value: 0
+        target: action

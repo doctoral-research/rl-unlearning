@@ -100,6 +100,17 @@ class ScenarioError(ValueError):
     this is the last-line safety net for direct .load() callers."""
 
 
+def _mentions_action(node) -> bool:
+    """True if a raw scenario block has a condition on the action."""
+    if isinstance(node, dict):
+        if node.get("target") == "action" or "action_sequence" in node:
+            return True
+        return any(_mentions_action(v) for v in node.values())
+    if isinstance(node, (list, tuple)):
+        return any(_mentions_action(v) for v in node)
+    return False
+
+
 class ForgetScenario:
     """Declarative description of behavior to unlearn.
 
@@ -236,6 +247,11 @@ class ForgetScenario:
         # ---- Groups / temporal expression ----
         raw_groups = config.get("groups")
         raw_temporal = config.get("temporal")
+        # Whether any condition reads the action. A consumer that labels or
+        # counts steps has to supply the action taken for such a scenario,
+        # since a condition on a missing action evaluates as unknown.
+        self.uses_actions = _mentions_action(
+            [raw_groups, raw_temporal, config.get("defines")])
 
         if self.match_mode == "temporal":
             if raw_temporal is None:
