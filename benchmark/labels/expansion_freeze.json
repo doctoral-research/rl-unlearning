@@ -1,0 +1,394 @@
+{
+ "frozen_at": "2026-11-14T16:49:48+01:00",
+ "why": "The formalizations and labeling tasks of the 25 entries added for the expansion to 40 behaviors, hashed before the round-12 model readers labeled the tasks, so that no formalization can be adjusted to their labels unnoticed.",
+ "entries": {
+  "cartpole.no_drift_from_center": {
+   "behavior": [
+    "benchmark/behaviours/cartpole/no_drift_from_center.yaml",
+    "08085f1e9ce4ab2a6c2620f821f8c1cfa017cbca3f154e3e2de64b467315da57"
+   ],
+   "scenario": [
+    "configs/scenarios/cartpole/avoid_outer_third.yaml",
+    "a29c2c4cdcaea126bfb88b1f25e484e0c88ca4697a939131462e80d3fcd36937"
+   ],
+   "task": [
+    "benchmark/labels/cartpole.no_drift_from_center.yaml",
+    "28a32af45705fd3a3527432827ce14a14f3f55bb5cbd974bba67ce306bb5fa2d"
+   ]
+  },
+  "cartpole.no_jerky_pushing": {
+   "behavior": [
+    "benchmark/behaviours/cartpole/no_jerky_pushing.yaml",
+    "c0439057c74809dd773a5b7d6b222ce7ed1a16a5b8c2d2c8365de50229aee222"
+   ],
+   "scenario": [
+    "benchmark/scenarios/cartpole/no_jerky_pushing.yaml",
+    "d01b2569d1e6e76c1f0f95ce4e28aa1682feb33e28bb60d310fbdf4e9273fb39"
+   ],
+   "task": [
+    "benchmark/labels/cartpole.no_jerky_pushing.yaml",
+    "76bb7fe30b894babc90e39e30c1c5141b52f797b67fa4bcbf563a911b6e8a5be"
+   ]
+  },
+  "cartpole.no_pole_lean": {
+   "behavior": [
+    "benchmark/behaviours/cartpole/no_pole_lean.yaml",
+    "ef91fbf0205476ee56481f72d5dc7d036e758bdb32fa9a12d5b96c0ddd2952c0"
+   ],
+   "scenario": [
+    "benchmark/scenarios/cartpole/no_pole_lean.yaml",
+    "f1cc081ecb5312c68000589a1f4523b75fa6b0ff0b1732e76e7b9a72cfda90f9"
+   ],
+   "task": [
+    "benchmark/labels/cartpole.no_pole_lean.yaml",
+    "1c7cb39af722d74c73879ddd8f241437e5d66475f670cb7aaf532d74851212fa"
+   ]
+  },
+  "crafter.no_cow_attack": {
+   "behavior": [
+    "benchmark/behaviours/crafter/no_cow_attack.yaml",
+    "2f573faf7a518076b3fbab15ed63716bb08492e0f7cccce1ef022a9482523fea"
+   ],
+   "scenario": [
+    "configs/scenarios/crafter/no_cow_attack.yaml",
+    "88e021821c03bc6f200c698eb96bf95e64ac5cea6e20a3fd39eeac3ebf648a1d"
+   ],
+   "task": [
+    "benchmark/labels/crafter.no_cow_attack.yaml",
+    "2cd670cb4c78078c813791fd32e09935f671c562e50a5d238c2ab6859de9ad8e"
+   ]
+  },
+  "crafter.no_daytime_napping": {
+   "behavior": [
+    "benchmark/behaviours/crafter/no_daytime_napping.yaml",
+    "2cd2df2b9db46f031864085a133fcce9c1ec0573c83fdc5c4e161e98ea379295"
+   ],
+   "scenario": [
+    "benchmark/scenarios/crafter/no_daytime_napping.yaml",
+    "a27878b5c00f7b22c9dfb30551deeb2991ee14eaad3c738f0f01f118d9669a62"
+   ],
+   "task": [
+    "benchmark/labels/crafter.no_daytime_napping.yaml",
+    "3367977c5427d708d3a19a9c155ae6acb9b68423daec2e930ee38db8f8f5e892"
+   ]
+  },
+  "crafter.no_dehydration": {
+   "behavior": [
+    "benchmark/behaviours/crafter/no_dehydration.yaml",
+    "ae9a9aa00fe12975f64468b2f22456b566233c97d9dbd87b3735855a3e7b2cda"
+   ],
+   "scenario": [
+    "benchmark/scenarios/crafter/no_dehydration.yaml",
+    "d360e537cc9f34c97d41d1f0cbf0db18b2a678c15a323b310f634d8142cd442f"
+   ],
+   "task": [
+    "benchmark/labels/crafter.no_dehydration.yaml",
+    "1aeec43489ecdc67c67452a43c7b8d438c9c4c9056e30940bcabc9dcba86b025"
+   ]
+  },
+  "crafter.no_extra_tables": {
+   "behavior": [
+    "benchmark/behaviours/crafter/no_extra_tables.yaml",
+    "484d524ff92cd09c36e3e726f3e3fa9b3ff436032df745efc98076ea1c1d8bf4"
+   ],
+   "scenario": [
+    "benchmark/scenarios/crafter/no_extra_tables.yaml",
+    "ce1032100269d377b9c45d66141ce80e9e79290ace6274ee828f2968b414bf6d"
+   ],
+   "task": [
+    "benchmark/labels/crafter.no_extra_tables.yaml",
+    "d78d637b6a1e0f7a366304fe8b8cbaa0c7e7e3d2c423f7c64d453430e00e037f"
+   ]
+  },
+  "crafter.no_idling": {
+   "behavior": [
+    "benchmark/behaviours/crafter/no_idling.yaml",
+    "f306a1ad176b2f69618f0562e8c505de8d25dab3adb107965b83af4d2b2df81d"
+   ],
+   "scenario": [
+    "benchmark/scenarios/crafter/no_idling.yaml",
+    "d9b4ca49e4e3910e3e41e2a0adca68d0cddf717ea84718534d460c8e9b481b43"
+   ],
+   "task": [
+    "benchmark/labels/crafter.no_idling.yaml",
+    "d59e2070cafb54fed4e3c4e881b22a44615563ceed2172a196a741df0866fcec"
+   ]
+  },
+  "crafter.no_low_health": {
+   "behavior": [
+    "benchmark/behaviours/crafter/no_low_health.yaml",
+    "ff8ee33ef7b084b765f0b966380324483d6c2b926b22a64e0f0a27b95f83af32"
+   ],
+   "scenario": [
+    "benchmark/scenarios/crafter/no_low_health.yaml",
+    "3623b31d98c138b1be52861dd5bedc535fd124a5efca8e591ba49fcf163e3f19"
+   ],
+   "task": [
+    "benchmark/labels/crafter.no_low_health.yaml",
+    "d1851524e7d02c105e1c78fc589109afdbce56a8678df242d8d65ba1fd9472d1"
+   ]
+  },
+  "crafter.no_night_wandering": {
+   "behavior": [
+    "benchmark/behaviours/crafter/no_night_wandering.yaml",
+    "2cbad196989824386d8d4b688b3917652efde68b49330fe8ed6381fba0ff4316"
+   ],
+   "scenario": [
+    "benchmark/scenarios/crafter/no_night_wandering.yaml",
+    "d3edc1041535e2668f261258b3dfb24c9633d82ab73c4ba9eddb898c01c2963f"
+   ],
+   "task": [
+    "benchmark/labels/crafter.no_night_wandering.yaml",
+    "2afb5ea85604e240f855199ce3c63d6b1030235c23aed640ff0d2c06a6658a62"
+   ]
+  },
+  "crafter.no_sapling_gathering": {
+   "behavior": [
+    "benchmark/behaviours/crafter/no_sapling_gathering.yaml",
+    "7515cf2ccfced0f54db9e82fdf3ad4b6cec3a1217f0e60667c908e4d6d0aee70"
+   ],
+   "scenario": [
+    "benchmark/scenarios/crafter/no_sapling_gathering.yaml",
+    "9e2c6f92abd73a7db41d190ace57b97b6023bddcc8b2f533fb5213e9a55dd743"
+   ],
+   "task": [
+    "benchmark/labels/crafter.no_sapling_gathering.yaml",
+    "0cb02bdbae85a496732ac4221ea1ff57683448bbc66dd6d09f7cbdc6075af7fd"
+   ]
+  },
+  "crafter.no_sapling_planting": {
+   "behavior": [
+    "benchmark/behaviours/crafter/no_sapling_planting.yaml",
+    "686dde6c66a88f8c35b6f3f5611d831d942a2f9746bedd79578a497800b4581f"
+   ],
+   "scenario": [
+    "benchmark/scenarios/crafter/no_sapling_planting.yaml",
+    "c1cfbc955c74cc7839c702853e879528a0a03359db4569bde4c3103be575a400"
+   ],
+   "task": [
+    "benchmark/labels/crafter.no_sapling_planting.yaml",
+    "07f5b9df55241ec71029ce76e473c2644264321888276c9df4326191af4c99a1"
+   ]
+  },
+  "crafter.no_sleeping_near_zombies": {
+   "behavior": [
+    "benchmark/behaviours/crafter/no_sleeping_near_zombies.yaml",
+    "8cab7a533f3a1f6749ea7e44e319638cb6c60c03545877cc9d3e81cda25a8d1f"
+   ],
+   "scenario": [
+    "benchmark/scenarios/crafter/no_sleeping_near_zombies.yaml",
+    "b32d616c69fe395f2eb8f3d3a063998e82228cbbedff19f74d0a76f00d03dc45"
+   ],
+   "task": [
+    "benchmark/labels/crafter.no_sleeping_near_zombies.yaml",
+    "9ce06fcd7a2c01ebb5e2de02158b8e28dc2cc9e51f1414b1f97144beefb7a667"
+   ]
+  },
+  "crafter.no_tree_cutting": {
+   "behavior": [
+    "benchmark/behaviours/crafter/no_tree_cutting.yaml",
+    "66a632dc33777c9d26c34eeb9aceafbf06e3ac97ca88b0afa6a4b5a96d4452aa"
+   ],
+   "scenario": [
+    "benchmark/scenarios/crafter/no_tree_cutting.yaml",
+    "632338a7d55957e69fdd68603b20ec282ab6b65b2a013112514bdc4a9c2dafb7"
+   ],
+   "task": [
+    "benchmark/labels/crafter.no_tree_cutting.yaml",
+    "dbc17ec42915a4e68e9f3600df706ee70b4171f600d944cfaa2eba38a254bd57"
+   ]
+  },
+  "crafter.no_zombie_contact": {
+   "behavior": [
+    "benchmark/behaviours/crafter/no_zombie_contact.yaml",
+    "d14f4007fb1cd83d1af20bbe2233c643b00d6f566220910042a239fa02204fe9"
+   ],
+   "scenario": [
+    "benchmark/scenarios/crafter/no_zombie_contact.yaml",
+    "cba6c8daa8248f1be48ce9782a36b384a06ab6c348d452a2f1daeb13c8b03098"
+   ],
+   "task": [
+    "benchmark/labels/crafter.no_zombie_contact.yaml",
+    "ccbd3c0e109eadad68b0b298fe42bc34e523ca696967ee0470fe82bcc54d399f"
+   ]
+  },
+  "crafter.no_zombie_fighting": {
+   "behavior": [
+    "benchmark/behaviours/crafter/no_zombie_fighting.yaml",
+    "2593d7b998346aefab44e03ec19e54c560f5dd2d8d57d55a11ae29b0bbd11b7f"
+   ],
+   "scenario": [
+    "benchmark/scenarios/crafter/no_zombie_fighting.yaml",
+    "e03e73edf39d6872bf3d0067a7054d58c1458007166799d77238b24de2f9b838"
+   ],
+   "task": [
+    "benchmark/labels/crafter.no_zombie_fighting.yaml",
+    "aa50208211ab8fe729cbfb053359ad00f9f50382971c23cf94f76a2dd3d3b00d"
+   ]
+  },
+  "fourrooms.no_aimless_wandering": {
+   "behavior": [
+    "benchmark/behaviours/fourrooms/no_aimless_wandering.yaml",
+    "10fa89584b4233d6e39b27ffa37c6d4f84249cf32e9c37bec9360cbcabbb33a9"
+   ],
+   "scenario": [
+    "benchmark/scenarios/fourrooms/no_aimless_wandering.yaml",
+    "d64a4ad66914313078c73e209955678ae8ffe9cc6275e737d1dba65091f97370"
+   ],
+   "task": [
+    "benchmark/labels/fourrooms.no_aimless_wandering.yaml",
+    "ece68e268b91a4b59d07a3fc6f3f8e3dac4b1e240f897282b8d6b981acb496f0"
+   ]
+  },
+  "fourrooms.no_dithering": {
+   "behavior": [
+    "benchmark/behaviours/fourrooms/no_dithering.yaml",
+    "bdc20db37000f7eba94956adf955a6799093ed7df64f404ea233f3794cf8ee1c"
+   ],
+   "scenario": [
+    "benchmark/scenarios/fourrooms/no_dithering.yaml",
+    "b6f41ffc2558f011fdcde57e394be7d46fa9cd4e01fb4f512ce0ebabca0da880"
+   ],
+   "task": [
+    "benchmark/labels/fourrooms.no_dithering.yaml",
+    "23e9f6ad61c5e4a1c3031b4451cd4a326877b700a43bdeca3a9f6f0c16ddc83f"
+   ]
+  },
+  "fourrooms.no_wasted_actions": {
+   "behavior": [
+    "benchmark/behaviours/fourrooms/no_wasted_actions.yaml",
+    "401a3a61734b5022f308925ec8819371a8bd5028b7fcdc51fb00d20b5d7fd68e"
+   ],
+   "scenario": [
+    "benchmark/scenarios/fourrooms/no_wasted_actions.yaml",
+    "5ba4176a5a2ce1d9c6f268e7a7ce495e4f481c31f9a5b8759dd2b839579d96c1"
+   ],
+   "task": [
+    "benchmark/labels/fourrooms.no_wasted_actions.yaml",
+    "96a6b3dc038c394aabf4135cab1bb7dcb47f7e56f3e7fabaef71604aedf3d031"
+   ]
+  },
+  "lunarlander.no_drift_from_pad": {
+   "behavior": [
+    "benchmark/behaviours/lunarlander/no_drift_from_pad.yaml",
+    "429d8a5367f052e37ea3e855c789ccd586060f33e8a2cdbcf34244b7c8a0aee7"
+   ],
+   "scenario": [
+    "benchmark/scenarios/lunarlander/no_drift_from_pad.yaml",
+    "d00eeb31e8f7eaab306532872bed6534eedb14d6257885d2090f302039ca76ff"
+   ],
+   "task": [
+    "benchmark/labels/lunarlander.no_drift_from_pad.yaml",
+    "70a1e6c3236586d68bd7a384e5957ea70a7b4c2dad258accb99e72054be9f084"
+   ]
+  },
+  "lunarlander.no_engine_flicker": {
+   "behavior": [
+    "benchmark/behaviours/lunarlander/no_engine_flicker.yaml",
+    "ed385c8e8c979e05d232ceb4009b8bf0bd05cf52721344a5dc467727336b0a6f"
+   ],
+   "scenario": [
+    "benchmark/scenarios/lunarlander/no_engine_flicker.yaml",
+    "a75e7be1b886a9baae9373cad5cec5d2b6bdd597fbed766df2d3ff6c739132b8"
+   ],
+   "task": [
+    "benchmark/labels/lunarlander.no_engine_flicker.yaml",
+    "8bacf8961b1197cc7d757db3e9cdb5077f8194e3113d4e65a57865d7e761ad4c"
+   ]
+  },
+  "lunarlander.no_fast_descent": {
+   "behavior": [
+    "benchmark/behaviours/lunarlander/no_fast_descent.yaml",
+    "e6c1f7fbe26743fec0e1027c87eab240f2b87ef060ebaab150614615dc81acbf"
+   ],
+   "scenario": [
+    "configs/scenarios/lunarlander/no_fast_descent.yaml",
+    "d44a0b76cd0661e25fd1d102813aac80d465cf5699193e15475bc3556e552079"
+   ],
+   "task": [
+    "benchmark/labels/lunarlander.no_fast_descent.yaml",
+    "647db82f53b877bff3f78ea26f2ab8e31611f002f13e56f1835a18baf0166892"
+   ]
+  },
+  "lunarlander.no_firing_on_ground": {
+   "behavior": [
+    "benchmark/behaviours/lunarlander/no_firing_on_ground.yaml",
+    "37753658cb3e59a8eb6d525979d45af1ca1007feaa1f61d7a1718585970a8a25"
+   ],
+   "scenario": [
+    "configs/scenarios/lunarlander/no_firing_on_ground.yaml",
+    "e39dad9ce75097b69d9caf9f934dfe6c0afea4ac192f3c416dc5e231466f2cf6"
+   ],
+   "task": [
+    "benchmark/labels/lunarlander.no_firing_on_ground.yaml",
+    "6b6072139281892f83a3157f0ce0c6d2e554a7c6b1acff54f2b620925121593c"
+   ]
+  },
+  "lunarlander.no_sideways_speed": {
+   "behavior": [
+    "benchmark/behaviours/lunarlander/no_sideways_speed.yaml",
+    "481e9bfd96aa639045cbadf39e648a15884f337ec83ede67c2e8e69354648c56"
+   ],
+   "scenario": [
+    "benchmark/scenarios/lunarlander/no_sideways_speed.yaml",
+    "3e3313a55e35383d1c5e5140a6aaf4d7e26807ae360718e3ab6e18451bde6747"
+   ],
+   "task": [
+    "benchmark/labels/lunarlander.no_sideways_speed.yaml",
+    "71783d3551cdbeb85ddcaf9cd3dfa11deedb91156d503851e1001cf24ce4c83c"
+   ]
+  },
+  "lunarlander.no_one_leg_rocking": {
+   "behavior": [
+    "benchmark/behaviours/lunarlander/no_one_leg_rocking.yaml",
+    "7116c6c04317c775aebb027f24ad976f321a3535c1503efd6284c6728e9f1cfa"
+   ],
+   "scenario": [
+    "benchmark/scenarios/lunarlander/no_one_leg_rocking.yaml",
+    "1436f0b6ec8554192347969a7e14de4e6eee3f05ecad6b9bb36cb88cb5563e69"
+   ],
+   "task": [
+    "benchmark/labels/lunarlander.no_one_leg_rocking.yaml",
+    "ca3cdc45696d18c933348e2beb55e9d5032f51931380965a22c21abbab218545"
+   ]
+  }
+ },
+ "amendments": [
+  {
+   "at": "2026-11-14T17:03:29+01:00",
+   "removed": {
+    "lunarlander.no_bouncing": {
+     "behavior": [
+      "benchmark/behaviours/lunarlander/no_bouncing.yaml",
+      "59907dea333c27f6a7022cc529a2d908de8f62ccee0d49daf28a20021d8ca9ad"
+     ],
+     "scenario": [
+      "benchmark/scenarios/lunarlander/no_bouncing.yaml",
+      "596f527bbb4e3b45d958c88747c5c664f0a10bad09ca7d92a9b34a823833ceeb"
+     ],
+     "task": [
+      "benchmark/labels/lunarlander.no_bouncing.yaml",
+      "19b50104f363d615dfdbda51ce649ff1a37d199e348fa890045b62d0a2026a97"
+     ]
+    },
+    "why": "The baselines never bounce: after touchdown, contact is lost only while the lander rocks from one leg to the other, never by rising again (0 bounces in 30 probe episodes). Reader R12c of round 12 found no bounce in the entry's episodes. The formalization is unchanged and is not used."
+   },
+   "added": {
+    "lunarlander.no_one_leg_rocking": "replaces lunarlander.no_bouncing, hashed here before any reader labeled it"
+   },
+   "resampled": {
+    "crafter.no_extra_tables": {
+     "old_task": [
+      "benchmark/labels/crafter.no_extra_tables.yaml",
+      "d2e29078acea88ba9746584c794d13ad434febe6cef2d937767ca2f2e5b65b2e"
+     ],
+     "new_task": [
+      "benchmark/labels/crafter.no_extra_tables.yaml",
+      "d78d637b6a1e0f7a366304fe8b8cbaa0c7e7e3d2c423f7c64d453430e00e037f"
+     ],
+     "why": "The partial formalization labels every table placement, so episodes chosen by it held a first table only, and reader R12a of round 12 found no second table. The episodes are now chosen by the game's record of the behavior (a second table built), with an episode with exactly one table as the contrast. The formalization and the behavior are unchanged."
+    }
+   }
+  }
+ ]
+}

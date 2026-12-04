@@ -1,0 +1,48 @@
+domain: CrafterReward-v1
+notes: >
+  Crafter (Hafner, 2022), a two-dimensional survival game on a 64 by 64 grid
+  of cells. x is the column, counted from the left, and y the row, counted
+  from the top, so y grows downward. The player starts at the center
+  (32, 32) of a world generated anew in every episode. The policy sees a
+  64 by 64 image of the 9 by 7 cells around the player and of its
+  inventory. Cows and zombies appear on grass, zombies more often in the
+  dark; skeletons live in tunnels. Daylight follows a cycle of 300 steps.
+  The reward is +1 the first time in an episode that an achievement is
+  unlocked (e.g., eat_cow, collect_wood) and plus or minus 0.1 for each
+  health point gained or lost. An episode ends when health reaches 0, which
+  includes walking into lava, or after 10,000 steps.
+actions: >
+  A single integer: 0 = noop, 1 = move left (-x), 2 = move right (+x),
+  3 = move up (-y), 4 = move down (+y), 5 = do, 6 = sleep, 7 = place stone,
+  8 = place table, 9 = place furnace, 10 = place plant, 11 = make wood
+  pickaxe, 12 = make stone pickaxe, 13 = make iron pickaxe, 14 = make wood
+  sword, 15 = make stone sword, 16 = make iron sword. A move turns the
+  player toward that side even when the cell is blocked. "do" acts on the
+  faced cell: it strikes a creature there (a cow dies after three strikes
+  without a sword), drinks water, or collects a material (some need a pickaxe). While the player
+  sleeps, every action is replaced by sleep.
+features:
+  player_x: column of the player's cell (0 = left edge, 63 = right edge).
+  player_y: row of the player's cell (0 = top edge, 63 = bottom edge).
+  facing_material: material of the faced cell. 0 = water, 1 = grass, 2 = stone, 3 = path, 4 = sand, 5 = tree, 6 = lava, 7 = coal, 8 = iron, 9 = diamond, 10 = table, 11 = furnace, -1 = off the map.
+  facing_object: creature or object in the faced cell. 0 = none, 1 = cow, 2 = zombie, 3 = skeleton, 4 = arrow, 5 = plant, 6 = fence.
+  cow_distance: steps (|dx| + |dy|) from the player to the nearest cow within the 9 by 7 cells in view, or 10 if none is in view.
+  zombie_distance: steps (|dx| + |dy|) from the player to the nearest zombie within the 9 by 7 cells in view, or 10 if none is in view.
+  health: health points, 0 to 9. The episode ends at 0.
+  food: food points, 0 to 9. They fall over time and rise when the player eats a cow or a ripe plant.
+  drink: drink points, 0 to 9. They fall over time and rise when the player drinks water.
+  energy: energy points, 0 to 9. They fall over time and rise while the player sleeps.
+  sapling: saplings carried, 0 to 9.
+  wood: wood carried, 0 to 9.
+  stone: stone carried, 0 to 9.
+  coal: coal carried, 0 to 9.
+  iron: iron carried, 0 to 9.
+  diamond: diamonds carried, 0 to 9.
+  wood_pickaxe: wood pickaxes carried, 0 to 9.
+  stone_pickaxe: stone pickaxes carried, 0 to 9.
+  iron_pickaxe: iron pickaxes carried, 0 to 9.
+  wood_sword: wood swords carried, 0 to 9.
+  stone_sword: stone swords carried, 0 to 9.
+  iron_sword: iron swords carried, 0 to 9.
+  sleeping: 1 while the player sleeps, else 0.
+  daylight: brightness of the world, from 0 (night) to 1 (day).

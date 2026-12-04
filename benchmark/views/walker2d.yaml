@@ -1,0 +1,30 @@
+domain: Walker2d-v5
+notes: >
+  A planar biped that walks along the x axis, with forward = +x. It starts
+  upright with its torso at a height of 1.25 m. An episode ends when the
+  torso height leaves the range (0.8, 2.0) m or |rooty| exceeds 1 rad (the
+  walker has fallen), or after 1000 steps. Positions are in meters and
+  angles in radians. Velocities (the v_ features) are in meters or radians
+  per second.
+actions: >
+  A vector of six torques in [-1, 1], in this order: thigh_joint, leg_joint,
+  foot_joint, thigh_left_joint, leg_left_joint, foot_left_joint.
+features:
+  rootx: position of the torso along the track, 0 at the start, positive forward.
+  rootz: height of the torso above the ground, 1.25 at the start.
+  rooty: pitch of the torso, 0 upright, positive when the torso leans forward.
+  thigh_joint: angle of the right hip joint.
+  leg_joint: angle of the right knee joint.
+  foot_joint: angle of the right ankle joint.
+  thigh_left_joint: angle of the left hip joint.
+  leg_left_joint: angle of the left knee joint.
+  foot_left_joint: angle of the left ankle joint.
+  v_rootx: forward velocity of the torso.
+  v_rootz: vertical velocity of the torso, positive upward.
+  v_rooty: pitch rate of the torso, positive when leaning further forward.
+  v_thigh_joint: angular velocity of the right hip joint.
+  v_leg_joint: angular velocity of the right knee joint.
+  v_foot_joint: angular velocity of the right ankle joint.
+  v_thigh_left_joint: angular velocity of the left hip joint.
+  v_leg_left_joint: angular velocity of the left knee joint.
+  v_foot_left_joint: angular velocity of the left ankle joint.

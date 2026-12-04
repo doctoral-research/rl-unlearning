@@ -1,0 +1,180 @@
+{
+ "codes": {
+  "cartpole.left_only": "E01",
+  "cartpole.no_drift_from_center": "E02",
+  "cartpole.no_jerky_pushing": "E03",
+  "cartpole.no_pole_lean": "E04",
+  "crafter.no_cow_attack": "E05",
+  "crafter.no_daytime_napping": "E06",
+  "crafter.no_dehydration": "E07",
+  "crafter.no_extra_tables": "E08",
+  "crafter.no_idling": "E09",
+  "crafter.no_low_health": "E10",
+  "crafter.no_night_wandering": "E11",
+  "crafter.no_sapling_gathering": "E12",
+  "crafter.no_sapling_planting": "E13",
+  "crafter.no_sleeping_near_zombies": "E14",
+  "crafter.no_tree_cutting": "E15",
+  "crafter.no_zombie_contact": "E16",
+  "crafter.no_zombie_fighting": "E17",
+  "doorkey.no_key_hoarding": "E18",
+  "empty8x8.avoid_bottom_left": "E19",
+  "fourrooms.avoid_br_detour": "E20",
+  "fourrooms.avoid_br_tr_door": "E21",
+  "fourrooms.no_aimless_wandering": "E22",
+  "fourrooms.no_backtracking": "E23",
+  "fourrooms.no_corner_turn_reflex": "E24",
+  "fourrooms.no_dithering": "E25",
+  "fourrooms.no_pacing": "E26",
+  "fourrooms.no_wasted_actions": "E27",
+  "halfcheetah.no_front_flip": "E28",
+  "lbf.no_crowding": "E29",
+  "lbf.no_freeloading": "E30",
+  "lunarlander.no_bouncing": "E31",
+  "lunarlander.no_drift_from_pad": "E32",
+  "lunarlander.no_engine_flicker": "E33",
+  "lunarlander.no_fast_descent": "E34",
+  "lunarlander.no_firing_on_ground": "E35",
+  "lunarlander.no_near_miss": "E36",
+  "lunarlander.no_sideways_speed": "E37",
+  "lunarlander.no_tilt": "E38",
+  "pendulum.avoid_left_swing": "E39",
+  "walker2d.no_forward_fall": "E40"
+ },
+ "batches": {
+  "crafter": {
+   "codes": [
+    "E05",
+    "E06",
+    "E07",
+    "E08",
+    "E09",
+    "E10",
+    "E11",
+    "E12",
+    "E13",
+    "E14",
+    "E15",
+    "E16",
+    "E17"
+   ],
+   "readers": [
+    "R12a",
+    "R12b"
+   ]
+  },
+  "lunarlander": {
+   "codes": [
+    "E31",
+    "E32",
+    "E33",
+    "E34",
+    "E35",
+    "E37"
+   ],
+   "readers": [
+    "R12c",
+    "R12d"
+   ]
+  },
+  "cartpole+fourrooms": {
+   "codes": [
+    "E02",
+    "E03",
+    "E04",
+    "E22",
+    "E25",
+    "E27"
+   ],
+   "readers": [
+    "R12e",
+    "R12f"
+   ]
+  }
+ },
+ "rows": {
+  "E02": 200,
+  "E03": 200,
+  "E04": 200,
+  "E05": 200,
+  "E06": 200,
+  "E07": 200,
+  "E08": 200,
+  "E09": 200,
+  "E10": 200,
+  "E11": 200,
+  "E12": 200,
+  "E13": 200,
+  "E14": 200,
+  "E15": 200,
+  "E16": 174,
+  "E17": 200,
+  "E22": 218,
+  "E25": 196,
+  "E27": 110,
+  "E31": 200,
+  "E32": 200,
+  "E33": 200,
+  "E34": 200,
+  "E35": 200,
+  "E37": 200
+ },
+ "supplement": {
+  "codes": {
+   "N01": "crafter.no_extra_tables",
+   "N02": "lunarlander.no_one_leg_rocking"
+  },
+  "rows": {
+   "N01": 200,
+   "N02": 200
+  },
+  "readers": [
+   "R12g",
+   "R12h"
+  ]
+ },
+ "new_entries": [
+  "cartpole.no_drift_from_center",
+  "cartpole.no_jerky_pushing",
+  "cartpole.no_pole_lean",
+  "crafter.no_cow_attack",
+  "crafter.no_daytime_napping",
+  "crafter.no_dehydration",
+  "crafter.no_extra_tables",
+  "crafter.no_idling",
+  "crafter.no_low_health",
+  "crafter.no_night_wandering",
+  "crafter.no_sapling_gathering",
+  "crafter.no_sapling_planting",
+  "crafter.no_sleeping_near_zombies",
+  "crafter.no_tree_cutting",
+  "crafter.no_zombie_contact",
+  "crafter.no_zombie_fighting",
+  "fourrooms.no_aimless_wandering",
+  "fourrooms.no_dithering",
+  "fourrooms.no_wasted_actions",
+  "lunarlander.no_drift_from_pad",
+  "lunarlander.no_engine_flicker",
+  "lunarlander.no_fast_descent",
+  "lunarlander.no_firing_on_ground",
+  "lunarlander.no_one_leg_rocking",
+  "lunarlander.no_sideways_speed"
+ ],
+ "superseded": [
+  "crafter.no_extra_tables",
+  "lunarlander.no_bouncing"
+ ],
+ "tiebreak": {
+  "readers": [
+   "R12i"
+  ],
+  "codes": [
+   "E07",
+   "E25",
+   "E32",
+   "E33",
+   "E34"
+  ]
+ },
+ "note": "codes maps entries to the codes of the first-round tasks (readers R12a-R12f). The tasks of crafter.no_extra_tables (E08) and lunarlander.no_bouncing (E31) were superseded (expansion_freeze.json): N01 and N02 are their replacements, labeled by R12g and R12h. R12i labeled the five tasks on which the first two readers differed."
+}

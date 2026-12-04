@@ -1,0 +1,13 @@
+id: lunarlander.no_engine_flicker
+domain: LunarLander-v3
+description: Stop flicking back and forth between the left and right engines.
+verdict: expressible
+scenario: lunarlander/no_engine_flicker
+tags:
+- action
+- temporal
+labels: benchmark/labels/lunarlander.no_engine_flicker.yaml
+notes: >
+  Added with the corpus expansion to 40 behaviors. The behavior occurs in
+  rollouts of our trained baselines (seeds 42-56), on which the labeled
+  episodes are recorded by scripts/record_label_rollouts.py.

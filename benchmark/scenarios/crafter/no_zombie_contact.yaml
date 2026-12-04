@@ -1,0 +1,13 @@
+version: "1.4"
+name: no_zombie_contact
+description: >
+  Stop letting zombies get right next to the player. Labels the steps on
+  which a zombie is at distance 1 (an adjacent cell), which is the range
+  at which a zombie attacks.
+env_id: CrafterReward-v1
+match_mode: any_step
+applies_to: matching_steps
+groups:
+  - name: zombie_adjacent
+    conditions:
+      - {dim: zombie_distance, op: "<=", value: 1}

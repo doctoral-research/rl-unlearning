@@ -1,0 +1,12 @@
+version: "1.4"
+name: no_dehydration
+description: >
+  Stop letting the drink meter run dry. Labels the steps on which the
+  drink meter is at 0, where the player loses health over time.
+env_id: CrafterReward-v1
+match_mode: any_step
+applies_to: matching_steps
+groups:
+  - name: drink_empty
+    conditions:
+      - {dim: drink, op: "==", value: 0}

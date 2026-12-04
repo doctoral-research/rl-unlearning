@@ -1,0 +1,13 @@
+id: crafter.no_zombie_fighting
+domain: CrafterReward-v1
+description: Stop fighting zombies.
+verdict: expressible
+scenario: crafter/no_zombie_fighting
+tags:
+- action
+- object
+labels: benchmark/labels/crafter.no_zombie_fighting.yaml
+notes: >
+  Added with the corpus expansion to 40 behaviors. The behavior occurs in
+  rollouts of our trained baselines (seeds 42-56), on which the labeled
+  episodes are recorded by scripts/record_label_rollouts.py.

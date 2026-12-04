@@ -97,10 +97,14 @@ paper/*.fdb_latexmk
 paper/*.synctex.gz
 paper/main.pdf
 
-# Material with personal data, kept out of the repository: the human
-# annotator's original export (the released copy is anonymised in
-# benchmark/labels/human/).
+# Material kept out of the repository: the first human annotator's original
+# export, which carries their name (the released copy is anonymised in
+# benchmark/labels/human/), the raw exports of the labeling desk (converted
+# by scripts/import_desk_labels.py) and the supervisor's annotated draft.
 private/
+
+# Built by tools/labeling/desk40/build_page.py from page.html.
+tools/labeling/desk40/index.html
 
 # Rebuilt by paper/build.sh for upload to Overleaf.
 paper/overleaf-kit.zip

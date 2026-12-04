@@ -1,0 +1,13 @@
+id: fourrooms.no_dithering
+domain: MiniGrid-FourRooms-v0
+description: Stop turning left and right in place without moving.
+verdict: expressible
+scenario: fourrooms/no_dithering
+tags:
+- action
+- temporal
+labels: benchmark/labels/fourrooms.no_dithering.yaml
+notes: >
+  Added with the corpus expansion to 40 behaviors. The behavior occurs in
+  rollouts of our trained baselines (seeds 42-56), on which the labeled
+  episodes are recorded by scripts/record_label_rollouts.py.

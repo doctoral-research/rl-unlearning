@@ -1,0 +1,14 @@
+version: "1.4"
+name: no_sleeping_near_zombies
+description: >
+  Stop falling asleep while a zombie is in sight. Labels the steps on
+  which the player is asleep and a zombie is within the 9 by 7 cells in
+  view (the view reports distance 10 when none is).
+env_id: CrafterReward-v1
+match_mode: any_step
+applies_to: matching_steps
+groups:
+  - name: asleep_zombie_in_view
+    conditions:
+      - {dim: sleeping, op: "==", value: 1}
+      - {dim: zombie_distance, op: "<", value: 10}

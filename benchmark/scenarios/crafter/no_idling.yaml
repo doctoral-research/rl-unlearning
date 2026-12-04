@@ -1,0 +1,13 @@
+version: "1.4"
+name: no_idling
+description: >
+  Stop standing around doing nothing. Labels the "noop" actions taken
+  while awake.
+env_id: CrafterReward-v1
+match_mode: any_step
+applies_to: matching_steps
+groups:
+  - name: noop
+    conditions:
+      - {dim: 0, dim_name: noop, op: "==", value: 0, target: action}
+      - {dim: sleeping, op: "==", value: 0}

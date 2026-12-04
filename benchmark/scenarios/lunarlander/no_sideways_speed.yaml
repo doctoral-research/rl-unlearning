@@ -1,0 +1,12 @@
+version: "1.4"
+name: no_sideways_speed
+description: >
+  Stop moving sideways fast. Labels the steps with a horizontal speed
+  above 0.3 (normalized units of the observation).
+env_id: LunarLander-v3
+match_mode: any_step
+applies_to: matching_steps
+groups:
+  - name: fast_sideways
+    conditions:
+      - {dim: vx, op: "abs>", value: 0.3}

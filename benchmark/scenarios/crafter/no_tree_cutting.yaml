@@ -1,0 +1,15 @@
+version: "1.4"
+name: no_tree_cutting
+description: >
+  Stop cutting down trees. A cut is the "do" action taken while facing a
+  tree and awake. In this version of Crafter the tree turns into grass and
+  the player receives one wood.
+env_id: CrafterReward-v1
+match_mode: any_step
+applies_to: matching_steps
+groups:
+  - name: cut_tree
+    conditions:
+      - {dim: facing_material, op: "==", value: 5}
+      - {dim: 0, dim_name: do, op: "==", value: 5, target: action}
+      - {dim: sleeping, op: "==", value: 0}

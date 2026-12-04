@@ -1,0 +1,25 @@
+version: "1.4"
+name: no_dithering
+description: >
+  Stop turning left and right in place without moving. Labels each turn
+  that reverses the turn of the previous step.
+env_id: MiniGrid-FourRooms-v0
+match_mode: temporal
+applies_to: matching_steps
+defines:
+  turn_left:
+    conditions:
+      - {dim: 0, dim_name: turn_left, op: "==", value: 0, target: action}
+  turn_right:
+    conditions:
+      - {dim: 0, dim_name: turn_right, op: "==", value: 1, target: action}
+temporal:
+  or:
+    - and:
+        - $ref: turn_left
+        - previous:
+            $ref: turn_right
+    - and:
+        - $ref: turn_right
+        - previous:
+            $ref: turn_left

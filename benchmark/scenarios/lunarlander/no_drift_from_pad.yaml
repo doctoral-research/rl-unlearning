@@ -1,0 +1,16 @@
+version: "1.4"
+name: no_drift_from_pad
+description: >
+  Stop drifting away from the landing pad. The pad spans x in [-0.2, 0.2].
+  Labels the steps on which the lander is outside the pad and its
+  horizontal velocity points away from the pad (x times vx is positive).
+env_id: LunarLander-v3
+match_mode: any_step
+applies_to: matching_steps
+derived:
+  outward: "x * vx"
+groups:
+  - name: off_pad_moving_out
+    conditions:
+      - {dim: x, op: "abs>", value: 0.2}
+      - {dim: outward, op: ">", value: 0}

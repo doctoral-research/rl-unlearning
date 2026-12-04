@@ -1,0 +1,26 @@
+version: "1.4"
+name: no_jerky_pushing
+description: >
+  Stop jerking the cart back and forth with alternating pushes. Labels
+  each step whose push goes the other way from the push of the previous
+  step.
+env_id: CartPole-v1
+match_mode: temporal
+applies_to: matching_steps
+defines:
+  push_left:
+    conditions:
+      - {dim: 0, dim_name: push_left, op: "==", value: 0, target: action}
+  push_right:
+    conditions:
+      - {dim: 0, dim_name: push_right, op: "==", value: 1, target: action}
+temporal:
+  or:
+    - and:
+        - $ref: push_left
+        - previous:
+            $ref: push_right
+    - and:
+        - $ref: push_right
+        - previous:
+            $ref: push_left

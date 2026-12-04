@@ -1,0 +1,127 @@
+{
+ "cartpole.no_drift_from_center": {
+  "chosen_by": "formalization",
+  "episodes_with_behavior": 14,
+  "pool_episodes": 15
+ },
+ "cartpole.no_jerky_pushing": {
+  "chosen_by": "formalization",
+  "episodes_with_behavior": 15,
+  "pool_episodes": 15
+ },
+ "cartpole.no_pole_lean": {
+  "chosen_by": "formalization",
+  "episodes_with_behavior": 10,
+  "pool_episodes": 15
+ },
+ "crafter.no_cow_attack": {
+  "chosen_by": "formalization",
+  "episodes_with_behavior": 10,
+  "pool_episodes": 30
+ },
+ "crafter.no_daytime_napping": {
+  "chosen_by": "formalization",
+  "episodes_with_behavior": 27,
+  "pool_episodes": 30
+ },
+ "crafter.no_dehydration": {
+  "chosen_by": "formalization",
+  "episodes_with_behavior": 3,
+  "pool_episodes": 30
+ },
+ "crafter.no_extra_tables": {
+  "chosen_by": "game record",
+  "episodes_with_behavior": 8,
+  "pool_episodes": 30
+ },
+ "crafter.no_idling": {
+  "chosen_by": "formalization",
+  "episodes_with_behavior": 26,
+  "pool_episodes": 30
+ },
+ "crafter.no_low_health": {
+  "chosen_by": "formalization",
+  "episodes_with_behavior": 27,
+  "pool_episodes": 30
+ },
+ "crafter.no_night_wandering": {
+  "chosen_by": "formalization",
+  "episodes_with_behavior": 20,
+  "pool_episodes": 30
+ },
+ "crafter.no_sapling_gathering": {
+  "chosen_by": "formalization",
+  "episodes_with_behavior": 30,
+  "pool_episodes": 30
+ },
+ "crafter.no_sapling_planting": {
+  "chosen_by": "formalization",
+  "episodes_with_behavior": 17,
+  "pool_episodes": 30
+ },
+ "crafter.no_sleeping_near_zombies": {
+  "chosen_by": "formalization",
+  "episodes_with_behavior": 4,
+  "pool_episodes": 30
+ },
+ "crafter.no_tree_cutting": {
+  "chosen_by": "formalization",
+  "episodes_with_behavior": 27,
+  "pool_episodes": 30
+ },
+ "crafter.no_zombie_contact": {
+  "chosen_by": "formalization",
+  "episodes_with_behavior": 22,
+  "pool_episodes": 30
+ },
+ "crafter.no_zombie_fighting": {
+  "chosen_by": "formalization",
+  "episodes_with_behavior": 4,
+  "pool_episodes": 30
+ },
+ "fourrooms.no_aimless_wandering": {
+  "chosen_by": "formalization",
+  "episodes_with_behavior": 16,
+  "pool_episodes": 45
+ },
+ "fourrooms.no_dithering": {
+  "chosen_by": "formalization",
+  "episodes_with_behavior": 31,
+  "pool_episodes": 45
+ },
+ "fourrooms.no_wasted_actions": {
+  "chosen_by": "formalization",
+  "episodes_with_behavior": 40,
+  "pool_episodes": 45
+ },
+ "lunarlander.no_drift_from_pad": {
+  "chosen_by": "formalization",
+  "episodes_with_behavior": 15,
+  "pool_episodes": 30
+ },
+ "lunarlander.no_engine_flicker": {
+  "chosen_by": "formalization",
+  "episodes_with_behavior": 30,
+  "pool_episodes": 30
+ },
+ "lunarlander.no_fast_descent": {
+  "chosen_by": "formalization",
+  "episodes_with_behavior": 30,
+  "pool_episodes": 30
+ },
+ "lunarlander.no_firing_on_ground": {
+  "chosen_by": "formalization",
+  "episodes_with_behavior": 30,
+  "pool_episodes": 30
+ },
+ "lunarlander.no_one_leg_rocking": {
+  "chosen_by": "formalization",
+  "episodes_with_behavior": 29,
+  "pool_episodes": 30
+ },
+ "lunarlander.no_sideways_speed": {
+  "chosen_by": "formalization",
+  "episodes_with_behavior": 19,
+  "pool_episodes": 30
+ }
+}

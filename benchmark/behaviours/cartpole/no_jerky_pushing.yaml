@@ -1,0 +1,13 @@
+id: cartpole.no_jerky_pushing
+domain: CartPole-v1
+description: Stop jerking the cart back and forth with alternating pushes.
+verdict: expressible
+scenario: cartpole/no_jerky_pushing
+tags:
+- action
+- temporal
+labels: benchmark/labels/cartpole.no_jerky_pushing.yaml
+notes: >
+  Added with the corpus expansion to 40 behaviors. The behavior occurs in
+  rollouts of our trained baselines (seeds 42-56), on which the labeled
+  episodes are recorded by scripts/record_label_rollouts.py.

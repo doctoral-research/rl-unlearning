@@ -1,0 +1,13 @@
+id: crafter.no_tree_cutting
+domain: CrafterReward-v1
+description: Stop cutting down trees.
+verdict: expressible
+scenario: crafter/no_tree_cutting
+tags:
+- action
+- material
+labels: benchmark/labels/crafter.no_tree_cutting.yaml
+notes: >
+  Added with the corpus expansion to 40 behaviors. The behavior occurs in
+  rollouts of our trained baselines (seeds 42-56), on which the labeled
+  episodes are recorded by scripts/record_label_rollouts.py.

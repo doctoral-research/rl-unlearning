@@ -1,0 +1,25 @@
+version: "1.4"
+name: no_extra_tables
+description: >
+  Stop building another crafting table after the first one. Labels the
+  "place table" actions that succeed: the player carries at least two wood
+  (the cost of a table) and faces free grass, sand or path. The grammar
+  cannot tell the first placement of an episode from later ones (see the
+  entry's gap), so every successful placement is labeled.
+env_id: CrafterReward-v1
+match_mode: any_step
+applies_to: matching_steps
+defines:
+  place_table_with_wood:
+    conditions:
+      - {dim: 0, dim_name: place_table, op: "==", value: 8, target: action}
+      - {dim: wood, op: ">=", value: 2}
+      - {dim: facing_object, op: "==", value: 0}
+      - {dim: sleeping, op: "==", value: 0}
+groups:
+  - all_of:
+      - $ref: place_table_with_wood
+      - any_of:
+          - conditions: [{dim: facing_material, op: "==", value: 1}]
+          - conditions: [{dim: facing_material, op: "==", value: 3}]
+          - conditions: [{dim: facing_material, op: "==", value: 4}]

@@ -1,0 +1,18 @@
+id: lunarlander.no_one_leg_rocking
+domain: LunarLander-v3
+description: Stop rocking onto one leg after landing.
+verdict: expressible
+scenario: lunarlander/no_one_leg_rocking
+tags:
+- contact
+- state
+labels: benchmark/labels/lunarlander.no_one_leg_rocking.yaml
+notes: >
+  Added with the corpus expansion to 40 behaviors. The behavior occurs in
+  rollouts of our trained baselines (seeds 42-56), on which the labeled
+  episodes are recorded by scripts/record_label_rollouts.py. It replaces
+  lunarlander.no_bouncing ("Stop bouncing back into the air after touching
+  down"), which the baselines never do: after touchdown they lose contact
+  only while rocking from one leg to the other, never by rising again (0
+  bounces in 30 probe episodes). A model reader of round 12 found no bounce
+  in that entry's episodes, which is how the problem surfaced.

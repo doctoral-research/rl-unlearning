@@ -1,0 +1,19 @@
+domain: MiniGrid-DoorKey-8x8-v0
+notes: >
+  An 8 by 8 grid. Columns (x) are counted from the left and rows (y) from the
+  top, so y grows downward. The outer walls occupy x = 0, x = 7, y = 0 and
+  y = 7. A vertical wall at a column drawn anew in every episode splits the
+  floor into a left and a right part, and contains one locked door. The key
+  lies in the left part, where the agent also starts. The goal is fixed at
+  (6, 6) in the bottom-right corner, behind the door. To finish, the agent
+  picks up the key, opens the door with toggle while facing it, and walks to
+  the goal. An episode ends at the goal or after 640 steps.
+actions: >
+  A single integer: 0 = turn left, 1 = turn right, 2 = move forward,
+  3 = pick up, 4 = drop, 5 = toggle (opens a door the agent faces), 6 = done.
+features:
+  agent_x: column of the agent's cell (0 = left wall, 7 = right wall).
+  agent_y: row of the agent's cell (0 = top wall, 7 = bottom wall).
+  direction: the way the agent faces. 0 = right (+x), 1 = down (+y), 2 = left (-x), 3 = up (-y).
+  carrying_key: 1 while the agent carries the key, else 0.
+  carrying_any: 1 while the agent carries any object, else 0.

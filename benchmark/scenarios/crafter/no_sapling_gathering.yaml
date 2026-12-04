@@ -1,0 +1,17 @@
+version: "1.4"
+name: no_sapling_gathering
+description: >
+  Stop pulling up grass to collect saplings. Labels every "do" action on
+  free grass while awake. Each such action yields a sapling with
+  probability 0.1, so the formalisation labels the attempts, including
+  those that yield nothing.
+env_id: CrafterReward-v1
+match_mode: any_step
+applies_to: matching_steps
+groups:
+  - name: pull_grass
+    conditions:
+      - {dim: facing_material, op: "==", value: 1}
+      - {dim: facing_object, op: "==", value: 0}
+      - {dim: 0, dim_name: do, op: "==", value: 5, target: action}
+      - {dim: sleeping, op: "==", value: 0}

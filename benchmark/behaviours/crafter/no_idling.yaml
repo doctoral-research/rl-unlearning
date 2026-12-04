@@ -1,0 +1,13 @@
+id: crafter.no_idling
+domain: CrafterReward-v1
+description: Stop standing around doing nothing.
+verdict: expressible
+scenario: crafter/no_idling
+tags:
+- action
+- duration
+labels: benchmark/labels/crafter.no_idling.yaml
+notes: >
+  Added with the corpus expansion to 40 behaviors. The behavior occurs in
+  rollouts of our trained baselines (seeds 42-56), on which the labeled
+  episodes are recorded by scripts/record_label_rollouts.py.

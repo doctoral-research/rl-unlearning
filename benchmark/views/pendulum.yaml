@@ -1,0 +1,15 @@
+domain: Pendulum-v1
+notes: >
+  A pendulum swings around a fixed pivot and has to be swung up and held
+  upright. Its angle theta is measured from upright and is reported through
+  its cosine and sine. As rendered, the pendulum is on the left of the pivot
+  when sin_theta > 0 and on the right when sin_theta < 0. It points straight
+  up when cos_theta = 1 and hangs straight down when cos_theta = -1.
+  Episodes last 200 steps.
+actions: >
+  A vector of one number, the torque applied at the pivot, in [-2, 2].
+  Positive torque turns the pendulum counterclockwise.
+features:
+  cos_theta: cosine of the angle from upright (1 = up, -1 = down).
+  sin_theta: sine of the angle from upright (positive = left of the pivot, negative = right).
+  theta_dot: angular velocity in radians per second, in [-8, 8], positive counterclockwise.

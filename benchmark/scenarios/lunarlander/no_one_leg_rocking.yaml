@@ -1,0 +1,18 @@
+version: "1.4"
+name: no_one_leg_rocking
+description: >
+  Stop rocking onto one leg after landing. Labels the steps on which
+  exactly one leg touches the ground. This includes the moment of a
+  touchdown on which one leg lands before the other.
+env_id: LunarLander-v3
+match_mode: any_step
+applies_to: matching_steps
+groups:
+  - name: left_leg_only
+    conditions:
+      - {dim: left_leg_contact, op: ">", value: 0.5}
+      - {dim: right_leg_contact, op: "<", value: 0.5}
+  - name: right_leg_only
+    conditions:
+      - {dim: left_leg_contact, op: "<", value: 0.5}
+      - {dim: right_leg_contact, op: ">", value: 0.5}

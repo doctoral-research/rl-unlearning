@@ -1,0 +1,13 @@
+version: "1.4"
+name: no_aimless_wandering
+description: >
+  Stop wandering around the maze until time runs out. Selects the episodes
+  that reach the 100-step limit without reaching the goal and labels all
+  of their steps.
+env_id: MiniGrid-FourRooms-v0
+match_mode: trajectory
+applies_to: whole_trajectory
+groups:
+  - name: timed_out
+    conditions:
+      - {target: length, op: ">=", value: 100}

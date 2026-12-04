@@ -1,0 +1,13 @@
+domain: CartPole-v1
+notes: >
+  A pole is hinged to a cart that moves left and right along a track. The
+  episode ends when |cart_position| exceeds 2.4 (the cart leaves the track),
+  when |pole_angle| exceeds 0.2095 rad (12 degrees, the pole falls), or
+  after 500 steps.
+actions: >
+  A single integer: 0 = push the cart to the left, 1 = push it to the right.
+features:
+  cart_position: position of the cart on the track in meters, 0 at the center, positive to the right, between -2.4 and 2.4 while the episode runs.
+  cart_velocity: velocity of the cart in meters per second, positive to the right.
+  pole_angle: angle of the pole from upright in radians, positive when the pole leans to the right.
+  pole_angular_velocity: angular velocity of the pole in radians per second, positive when the pole rotates toward the right.

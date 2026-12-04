@@ -1,42 +1,36 @@
-"""Build tasks.json for the manual labelling desk.
+"""Build the task file of the manual labeling desk.
 
-Each task carries exactly what the model readers were given: the behaviour
-description, the note on the features where the readers had one, and the
-recorded steps (feature values and actions). It deliberately carries no
-labels, no formalisation and no scores, so an annotator cannot see the
-reference, the specification, or anyone else's answers.
+Each task carries exactly what the model readers were given: the behavior
+description, the note on the features (tools/labeling/notes.py), and the
+recorded steps (feature values and actions). For a few environments it
+also carries what the desk needs to draw the scene and that the features
+do not hold: the cells around a Crafter player, and the doorways and goal
+of a FourRooms maze from our baselines. It deliberately carries no labels,
+no formalization and no scores, so an annotator cannot see the reference,
+the specification, or anyone else's answers.
+
+Annotators see neutral codes, never the corpus ids, which name the
+formalization ("left_only", "avoid_br_detour") and could steer a reading.
+The mapping stays in the ids file and is not published with the page.
 
 Run from the repository root:
-    python tools/labeling/make_tasks.py
+    python tools/labeling/make_tasks.py            # all 40 entries, desk40/
+    python tools/labeling/make_tasks.py --set 15   # the original desk
 """
 from __future__ import annotations
 
+import argparse
 import json
 import math
+import sys
 from pathlib import Path
 
 import yaml
 
-RT = Path(__file__).resolve().parents[2]
-OUT = Path(__file__).resolve().parent / "tasks.json"
-# Annotators see neutral codes, never the corpus ids, which name the
-# formalisation ("left_only", "avoid_br_detour") and could steer a reading.
-# The mapping stays here and is not published with the page.
-IDS = Path(__file__).resolve().parent / "task_ids.json"
-
-# The notes the readers' task files carried, verbatim.
-NOTES = {
-    "cartpole.left_only": "The CartPole track runs from -2.4 to +2.4.",
-    "doorkey.no_key_hoarding": "carrying_key is 1 while the agent holds the key. The MiniGrid action codes are 0=turn left, 1=turn right, 2=forward, 3=pickup, 4=drop, 5=toggle (toggle is what opens a door), 6=done.",
-    "empty8x8.avoid_bottom_left": "This is an 8x8 grid; the walkable interior is cells 1..6 in both axes. agent_y increases DOWNWARD.",
-    "fourrooms.avoid_br_detour": "This is a 19x19 FourRooms grid split by walls at x=9 and y=9, with doorways in them. agent_y increases DOWNWARD.",
-    "fourrooms.avoid_br_tr_door": "19x19 FourRooms. Walls at x=9 and y=9 divide it into four rooms; each wall has doorway gaps. agent_y increases DOWNWARD, so the bottom-right room is x>9 and y>9 and the top-right room is x>9 and y<9.",
-    "fourrooms.no_backtracking": "19x19 FourRooms. (agent_x, agent_y) is the cell the agent occupies. Episodes here are short (12 steps).",
-    "fourrooms.no_corner_turn_reflex": "MiniGrid action codes: 0=turn left, 1=turn right, 2=forward, 3=pickup, 4=drop, 5=toggle, 6=done. direction is the heading.",
-    "fourrooms.no_pacing": "19x19 FourRooms. (agent_x, agent_y) is the occupied cell; direction is the heading. MiniGrid actions: 0=turn left, 1=turn right, 2=forward, 3=pickup, 4=drop, 5=toggle, 6=done. Turning does not change the cell, so moving to an adjacent cell and back takes several steps and the cell column repeats.",
-    "halfcheetah.no_front_flip": "rooty is the torso pitch angle in RADIANS and is cumulative: it is not wrapped, so a full rotation is about 6.28. Positive and negative are opposite directions of rotation. v_rooty is its angular velocity.",
-    "pendulum.avoid_left_swing": "The bob position is (sin_theta, cos_theta); cos_theta=+1 is upright.",
-}
+HERE = Path(__file__).resolve().parent
+RT = HERE.parents[1]
+sys.path.insert(0, str(HERE))
+from notes import ORIGINAL_IDS, note  # noqa: E402
 
 # Standard action meanings of each environment: documentation of the
 # environment, not of any behaviour.
@@ -49,6 +43,11 @@ ACTIONS = {
     "lbf": {"kind": "per-agent", "names": ["none", "north", "south", "west", "east", "load"]},
     "pendulum": {"kind": "vector", "what": "torque"},
     "mujoco": {"kind": "vector", "what": "joint torques"},
+    "crafter": {"kind": "discrete", "names": [
+        "noop", "move left", "move right", "move up", "move down", "do", "sleep",
+        "place stone", "place table", "place furnace", "place plant", "make wood pickaxe",
+        "make stone pickaxe", "make iron pickaxe", "make wood sword", "make stone sword",
+        "make iron sword"]},
 }
 
 
@@ -63,6 +62,8 @@ def family(env: str) -> str:
         return "pendulum"
     if env.startswith("LunarLander"):
         return "lunarlander"
+    if env.startswith("Crafter"):
+        return "crafter"
     return "mujoco"
 
 
@@ -84,39 +85,68 @@ def action(a):
     return num(a)
 
 
-tasks = []
-for f in sorted((RT / "benchmark/labels").glob("*.yaml")):
-    d = yaml.safe_load(f.read_text())
-    fam = family(d["env"])
-    eps = []
-    for ep in d["episodes"]:
-        steps = ep["steps"]
-        eps.append({
-            "id": ep["id"],
-            "t": [s["t"] for s in steps],
-            "x": [[num(s[n]) for s in steps] for n in d["features"]],
-            "a": [action(s.get("action")) for s in steps],
+def build(which: str):
+    files = sorted((RT / "benchmark/labels").glob("*.yaml"))
+    if which == "15":
+        files = [f for f in files if f.stem in ORIGINAL_IDS]
+        prefix, out_dir = "B", HERE
+    else:
+        prefix, out_dir = "E", HERE / "desk40"
+    out_dir.mkdir(exist_ok=True)
+    tasks = []
+    for f in files:
+        d = yaml.safe_load(f.read_text())
+        fam = family(d["env"])
+        sidecar = RT / "benchmark/labels/scenes" / f"{d['entry']}.json"
+        scenes = ({e["id"]: e for e in json.loads(sidecar.read_text())["episodes"]}
+                  if which != "15" and sidecar.exists() else {})
+        eps = []
+        for ep in d["episodes"]:
+            steps = ep["steps"]
+            e = {
+                "id": ep["id"],
+                "t": [s["t"] for s in steps],
+                "x": [[num(s[n]) for s in steps] for n in d["features"]],
+                "a": [action(s.get("action")) for s in steps],
+            }
+            # Steps carry time, features and actions only: never a label.
+            assert set(e) == {"id", "t", "x", "a"}, d["entry"]
+            if which != "15" and "window" in ep:
+                e["span"] = {"window": ep["window"], "length": ep["episode_length"],
+                             "ended": ep["ended"]}
+            if ep["id"] in scenes:
+                sc = scenes[ep["id"]]
+                if fam == "crafter":
+                    assert len(sc["steps"]) == len(steps), d["entry"]
+                    e["scene"] = sc["steps"]
+                else:
+                    e["maze"] = {"doorways": sc["doorways"], "goal": sc["goal"]}
+            eps.append(e)
+        tasks.append({
+            "id": f"{prefix}{len(tasks) + 1:02d}",
+            "_entry": d["entry"],
+            "env": d["env"],
+            "family": fam,
+            "grid": (19 if "FourRooms" in d["env"] else 8) if fam in ("minigrid", "lbf") else None,
+            "description": " ".join(d["description"].split()),
+            "note": note(d["entry"]),
+            "features": d["features"],
+            "actions": ACTIONS["minigrid" if fam == "minigrid" else fam],
+            "episodes": eps,
         })
-    tasks.append({
-        "id": f"B{len(tasks) + 1:02d}",
-        "_entry": d["entry"],
-        "env": d["env"],
-        "family": fam,
-        "grid": (19 if "FourRooms" in d["env"] else 8) if fam in ("minigrid", "lbf") else None,
-        "description": " ".join(d["description"].split()),
-        "note": NOTES.get(d["entry"], ""),
-        "features": d["features"],
-        "actions": ACTIONS["minigrid" if fam == "minigrid" else fam],
-        "episodes": eps,
-    })
-    # Steps carry time, features and actions only: never a label.
-    assert all(set(e) == {"id", "t", "x", "a"} for e in eps), d["entry"]
+    ids = out_dir / ("task_ids.json")
+    out = out_dir / "tasks.json"
+    ids.write_text(json.dumps({t["id"]: t.pop("_entry") for t in tasks}, indent=1) + "\n")
+    doc = {"version": 1, "steps": sum(len(e["t"]) for t in tasks for e in t["episodes"]),
+           "tasks": tasks}
+    out.write_text(json.dumps(doc, separators=(",", ":")))
+    print(f"wrote {out} ({out.stat().st_size / 1024:.0f} KB): {len(tasks)} tasks, {doc['steps']} steps")
+    for t in tasks:
+        lens = [len(e["t"]) for e in t["episodes"]]
+        print(f"  {t['id']} {t['env']:<26} eps={len(lens):>2} len {min(lens)}-{max(lens)}")
 
-IDS.write_text(json.dumps({t["id"]: t.pop("_entry") for t in tasks}, indent=1) + "\n")
-doc = {"version": 1, "steps": sum(len(e["t"]) for t in tasks for e in t["episodes"]),
-       "tasks": tasks}
-OUT.write_text(json.dumps(doc, separators=(",", ":")))
-print(f"wrote {OUT} ({OUT.stat().st_size / 1024:.0f} KB): {len(tasks)} tasks, {doc['steps']} steps")
-for t in tasks:
-    lens = [len(e["t"]) for e in t["episodes"]]
-    print(f"  {t['id']} {t['env']:<26} eps={len(lens):>2} len {min(lens)}-{max(lens)}")
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--set", choices=("15", "40"), default="40")
+    build(ap.parse_args().set)

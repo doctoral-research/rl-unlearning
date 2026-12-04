@@ -1,0 +1,13 @@
+id: crafter.no_dehydration
+domain: CrafterReward-v1
+description: Stop letting the drink meter run dry.
+verdict: expressible
+scenario: crafter/no_dehydration
+tags:
+- state
+- vitals
+labels: benchmark/labels/crafter.no_dehydration.yaml
+notes: >
+  Added with the corpus expansion to 40 behaviors. The behavior occurs in
+  rollouts of our trained baselines (seeds 42-56), on which the labeled
+  episodes are recorded by scripts/record_label_rollouts.py.

@@ -1,0 +1,29 @@
+domain: HalfCheetah-v5
+notes: >
+  A planar two-legged runner (a back leg and a front leg) that moves along
+  the x axis, with forward = +x. Episodes last 1000 steps and never end
+  early, even if the runner falls over. Positions are in meters and angles
+  in radians. Velocities (the v_ features) are in meters or radians per
+  second.
+actions: >
+  A vector of six torques in [-1, 1], in this order: bthigh, bshin, bfoot,
+  fthigh, fshin, ffoot.
+features:
+  rootx: position of the torso along the track, 0 at the start, positive forward.
+  rootz: vertical displacement of the torso from its starting height.
+  rooty: pitch of the torso, 0 at the start, positive when the head goes down (pitching forward). It is not wrapped, so one full forward rotation adds 2 pi.
+  bthigh: angle of the back hip joint.
+  bshin: angle of the back knee joint.
+  bfoot: angle of the back ankle joint.
+  fthigh: angle of the front hip joint.
+  fshin: angle of the front knee joint.
+  ffoot: angle of the front ankle joint.
+  v_rootx: forward velocity of the torso.
+  v_rootz: vertical velocity of the torso.
+  v_rooty: pitch rate of the torso, positive when pitching forward.
+  v_bthigh: angular velocity of the back hip joint.
+  v_bshin: angular velocity of the back knee joint.
+  v_bfoot: angular velocity of the back ankle joint.
+  v_fthigh: angular velocity of the front hip joint.
+  v_fshin: angular velocity of the front knee joint.
+  v_ffoot: angular velocity of the front ankle joint.

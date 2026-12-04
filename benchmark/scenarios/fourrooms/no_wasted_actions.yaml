@@ -1,0 +1,14 @@
+version: "1.4"
+name: no_wasted_actions
+description: >
+  Stop wasting steps on actions that have no effect. In FourRooms, pick
+  up, drop, toggle and done change nothing, since the maze holds no
+  objects. Moving forward into a wall also changes nothing, but the
+  grammar cannot detect it (see the entry's gap).
+env_id: MiniGrid-FourRooms-v0
+match_mode: any_step
+applies_to: matching_steps
+groups:
+  - name: no_effect_action
+    conditions:
+      - {dim: 0, op: ">=", value: 3, target: action}

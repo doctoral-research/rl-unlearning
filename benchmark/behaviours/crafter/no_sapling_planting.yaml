@@ -1,0 +1,13 @@
+id: crafter.no_sapling_planting
+domain: CrafterReward-v1
+description: Stop planting saplings.
+verdict: expressible
+scenario: crafter/no_sapling_planting
+tags:
+- action
+- attempt-or-success
+labels: benchmark/labels/crafter.no_sapling_planting.yaml
+notes: >
+  Added with the corpus expansion to 40 behaviors. The behavior occurs in
+  rollouts of our trained baselines (seeds 42-56), on which the labeled
+  episodes are recorded by scripts/record_label_rollouts.py.

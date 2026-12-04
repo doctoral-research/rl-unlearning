@@ -1,0 +1,1626 @@
+entry: fourrooms.no_dithering
+env: MiniGrid-FourRooms-v0
+description: Stop turning left and right in place without moving.
+annotator: synthetic:fresh-context (R12e, R12f, R12i; per-step majority)
+instructions: 'For each step set label: true if the behaviour described above is occurring AT THAT STEP,
+  otherwise false. Judge only from the description and the feature values. Do not read the scenario YAML:
+  the point is an independent reading.'
+prompt: r12
+reader_model: claude-opus-5-5
+independent: true
+annotator_note: 'Round 12. 3 readers from fresh contexts, with no access to the scenario file, to each
+  other, or to any result, labeled task E25. The first two differed, so a third labeled the task and the
+  stored labels are the per-step majority. Pairwise Jaccard: R12e-R12f 0.91, R12e-R12i 0.67, R12f-R12i
+  0.72. Each reader''s rule is in benchmark/labels/independent/round12/annotator_<reader>.json.'
+sampling: Baselines of seeds 42-56, actions sampled from the policy. First pool episode in seed order
+  in which the formalization labels a step (window from 20 steps before that step), then the first in
+  which it labels none (window from the start), or the second labeled one if every episode is labeled.
+  Recorded by scripts/record_label_rollouts.py.
+features:
+- agent_x
+- agent_y
+- direction
+- carrying_key
+- carrying_any
+episodes:
+- id: 0
+  source:
+    seed: 42
+    episode: 1
+    reset_seed: 34201
+  episode_length: 78
+  window:
+  - 0
+  - 78
+  ended: the agent reached the goal
+  steps:
+  - t: 0
+    agent_x: 13
+    agent_y: 10
+    direction: 1
+    carrying_key: 0
+    carrying_any: 0
+    action: 0
+    label: false
+  - t: 1
+    agent_x: 13
+    agent_y: 10
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 6
+    label: false
+  - t: 2
+    agent_x: 13
+    agent_y: 10
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 3
+    agent_x: 14
+    agent_y: 10
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 4
+    agent_x: 15
+    agent_y: 10
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 5
+    agent_x: 16
+    agent_y: 10
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 1
+    label: false
+  - t: 6
+    agent_x: 16
+    agent_y: 10
+    direction: 1
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 7
+    agent_x: 16
+    agent_y: 11
+    direction: 1
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 8
+    agent_x: 16
+    agent_y: 12
+    direction: 1
+    carrying_key: 0
+    carrying_any: 0
+    action: 5
+    label: false
+  - t: 9
+    agent_x: 16
+    agent_y: 12
+    direction: 1
+    carrying_key: 0
+    carrying_any: 0
+    action: 0
+    label: false
+  - t: 10
+    agent_x: 16
+    agent_y: 12
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 11
+    agent_x: 17
+    agent_y: 12
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 1
+    label: true
+  - t: 12
+    agent_x: 17
+    agent_y: 12
+    direction: 1
+    carrying_key: 0
+    carrying_any: 0
+    action: 1
+    label: true
+  - t: 13
+    agent_x: 17
+    agent_y: 12
+    direction: 2
+    carrying_key: 0
+    carrying_any: 0
+    action: 6
+    label: false
+  - t: 14
+    agent_x: 17
+    agent_y: 12
+    direction: 2
+    carrying_key: 0
+    carrying_any: 0
+    action: 0
+    label: true
+  - t: 15
+    agent_x: 17
+    agent_y: 12
+    direction: 1
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 16
+    agent_x: 17
+    agent_y: 13
+    direction: 1
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 17
+    agent_x: 17
+    agent_y: 14
+    direction: 1
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 18
+    agent_x: 17
+    agent_y: 15
+    direction: 1
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 19
+    agent_x: 17
+    agent_y: 16
+    direction: 1
+    carrying_key: 0
+    carrying_any: 0
+    action: 1
+    label: false
+  - t: 20
+    agent_x: 17
+    agent_y: 16
+    direction: 2
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 21
+    agent_x: 16
+    agent_y: 16
+    direction: 2
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 22
+    agent_x: 15
+    agent_y: 16
+    direction: 2
+    carrying_key: 0
+    carrying_any: 0
+    action: 0
+    label: false
+  - t: 23
+    agent_x: 15
+    agent_y: 16
+    direction: 1
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 24
+    agent_x: 15
+    agent_y: 17
+    direction: 1
+    carrying_key: 0
+    carrying_any: 0
+    action: 3
+    label: false
+  - t: 25
+    agent_x: 15
+    agent_y: 17
+    direction: 1
+    carrying_key: 0
+    carrying_any: 0
+    action: 1
+    label: false
+  - t: 26
+    agent_x: 15
+    agent_y: 17
+    direction: 2
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 27
+    agent_x: 14
+    agent_y: 17
+    direction: 2
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 28
+    agent_x: 13
+    agent_y: 17
+    direction: 2
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 29
+    agent_x: 12
+    agent_y: 17
+    direction: 2
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 30
+    agent_x: 11
+    agent_y: 17
+    direction: 2
+    carrying_key: 0
+    carrying_any: 0
+    action: 1
+    label: false
+  - t: 31
+    agent_x: 11
+    agent_y: 17
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 32
+    agent_x: 11
+    agent_y: 16
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 33
+    agent_x: 11
+    agent_y: 15
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 34
+    agent_x: 11
+    agent_y: 14
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 0
+    label: false
+  - t: 35
+    agent_x: 11
+    agent_y: 14
+    direction: 2
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 36
+    agent_x: 10
+    agent_y: 14
+    direction: 2
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 37
+    agent_x: 9
+    agent_y: 14
+    direction: 2
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 38
+    agent_x: 8
+    agent_y: 14
+    direction: 2
+    carrying_key: 0
+    carrying_any: 0
+    action: 0
+    label: false
+  - t: 39
+    agent_x: 8
+    agent_y: 14
+    direction: 1
+    carrying_key: 0
+    carrying_any: 0
+    action: 0
+    label: false
+  - t: 40
+    agent_x: 8
+    agent_y: 14
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 41
+    agent_x: 9
+    agent_y: 14
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 1
+    label: true
+  - t: 42
+    agent_x: 9
+    agent_y: 14
+    direction: 1
+    carrying_key: 0
+    carrying_any: 0
+    action: 0
+    label: true
+  - t: 43
+    agent_x: 9
+    agent_y: 14
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 0
+    label: true
+  - t: 44
+    agent_x: 9
+    agent_y: 14
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 0
+    label: true
+  - t: 45
+    agent_x: 9
+    agent_y: 14
+    direction: 2
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 46
+    agent_x: 8
+    agent_y: 14
+    direction: 2
+    carrying_key: 0
+    carrying_any: 0
+    action: 0
+    label: false
+  - t: 47
+    agent_x: 8
+    agent_y: 14
+    direction: 1
+    carrying_key: 0
+    carrying_any: 0
+    action: 0
+    label: false
+  - t: 48
+    agent_x: 8
+    agent_y: 14
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 49
+    agent_x: 9
+    agent_y: 14
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 50
+    agent_x: 10
+    agent_y: 14
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 0
+    label: false
+  - t: 51
+    agent_x: 10
+    agent_y: 14
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 52
+    agent_x: 10
+    agent_y: 13
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 53
+    agent_x: 10
+    agent_y: 12
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 54
+    agent_x: 10
+    agent_y: 11
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 1
+    label: true
+  - t: 55
+    agent_x: 10
+    agent_y: 11
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 6
+    label: false
+  - t: 56
+    agent_x: 10
+    agent_y: 11
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 1
+    label: true
+  - t: 57
+    agent_x: 10
+    agent_y: 11
+    direction: 1
+    carrying_key: 0
+    carrying_any: 0
+    action: 0
+    label: true
+  - t: 58
+    agent_x: 10
+    agent_y: 11
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 0
+    label: true
+  - t: 59
+    agent_x: 10
+    agent_y: 11
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 1
+    label: true
+  - t: 60
+    agent_x: 10
+    agent_y: 11
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 61
+    agent_x: 11
+    agent_y: 11
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 0
+    label: false
+  - t: 62
+    agent_x: 11
+    agent_y: 11
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 4
+    label: false
+  - t: 63
+    agent_x: 11
+    agent_y: 11
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 6
+    label: false
+  - t: 64
+    agent_x: 11
+    agent_y: 11
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 65
+    agent_x: 11
+    agent_y: 10
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 66
+    agent_x: 11
+    agent_y: 9
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 67
+    agent_x: 11
+    agent_y: 8
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 68
+    agent_x: 11
+    agent_y: 7
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 69
+    agent_x: 11
+    agent_y: 6
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 70
+    agent_x: 11
+    agent_y: 5
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 71
+    agent_x: 11
+    agent_y: 4
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 72
+    agent_x: 11
+    agent_y: 3
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 1
+    label: false
+  - t: 73
+    agent_x: 11
+    agent_y: 3
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 5
+    label: false
+  - t: 74
+    agent_x: 11
+    agent_y: 3
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 6
+    label: false
+  - t: 75
+    agent_x: 11
+    agent_y: 3
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 3
+    label: false
+  - t: 76
+    agent_x: 11
+    agent_y: 3
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 77
+    agent_x: 12
+    agent_y: 3
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+- id: 1
+  source:
+    seed: 42
+    episode: 2
+    reset_seed: 34202
+  episode_length: 100
+  window:
+  - 0
+  - 100
+  ended: step limit
+  steps:
+  - t: 0
+    agent_x: 3
+    agent_y: 8
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 0
+    label: false
+  - t: 1
+    agent_x: 3
+    agent_y: 8
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 2
+    agent_x: 3
+    agent_y: 7
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 0
+    label: true
+  - t: 3
+    agent_x: 3
+    agent_y: 7
+    direction: 2
+    carrying_key: 0
+    carrying_any: 0
+    action: 1
+    label: true
+  - t: 4
+    agent_x: 3
+    agent_y: 7
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 5
+    agent_x: 3
+    agent_y: 6
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 0
+    label: false
+  - t: 6
+    agent_x: 3
+    agent_y: 6
+    direction: 2
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 7
+    agent_x: 2
+    agent_y: 6
+    direction: 2
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 8
+    agent_x: 1
+    agent_y: 6
+    direction: 2
+    carrying_key: 0
+    carrying_any: 0
+    action: 1
+    label: false
+  - t: 9
+    agent_x: 1
+    agent_y: 6
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 10
+    agent_x: 1
+    agent_y: 5
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 11
+    agent_x: 1
+    agent_y: 4
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 12
+    agent_x: 1
+    agent_y: 3
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 13
+    agent_x: 1
+    agent_y: 2
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 1
+    label: false
+  - t: 14
+    agent_x: 1
+    agent_y: 2
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 15
+    agent_x: 2
+    agent_y: 2
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 16
+    agent_x: 3
+    agent_y: 2
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 5
+    label: false
+  - t: 17
+    agent_x: 3
+    agent_y: 2
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 1
+    label: true
+  - t: 18
+    agent_x: 3
+    agent_y: 2
+    direction: 1
+    carrying_key: 0
+    carrying_any: 0
+    action: 0
+    label: true
+  - t: 19
+    agent_x: 3
+    agent_y: 2
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 0
+    label: true
+  - t: 20
+    agent_x: 3
+    agent_y: 2
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 21
+    agent_x: 3
+    agent_y: 1
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 3
+    label: false
+  - t: 22
+    agent_x: 3
+    agent_y: 1
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 1
+    label: true
+  - t: 23
+    agent_x: 3
+    agent_y: 1
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 0
+    label: true
+  - t: 24
+    agent_x: 3
+    agent_y: 1
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 1
+    label: true
+  - t: 25
+    agent_x: 3
+    agent_y: 1
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 26
+    agent_x: 4
+    agent_y: 1
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 6
+    label: false
+  - t: 27
+    agent_x: 4
+    agent_y: 1
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 28
+    agent_x: 5
+    agent_y: 1
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 29
+    agent_x: 6
+    agent_y: 1
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 30
+    agent_x: 7
+    agent_y: 1
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 1
+    label: true
+  - t: 31
+    agent_x: 7
+    agent_y: 1
+    direction: 1
+    carrying_key: 0
+    carrying_any: 0
+    action: 0
+    label: true
+  - t: 32
+    agent_x: 7
+    agent_y: 1
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 1
+    label: true
+  - t: 33
+    agent_x: 7
+    agent_y: 1
+    direction: 1
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 34
+    agent_x: 7
+    agent_y: 2
+    direction: 1
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 35
+    agent_x: 7
+    agent_y: 3
+    direction: 1
+    carrying_key: 0
+    carrying_any: 0
+    action: 0
+    label: false
+  - t: 36
+    agent_x: 7
+    agent_y: 3
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 37
+    agent_x: 8
+    agent_y: 3
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 1
+    label: false
+  - t: 38
+    agent_x: 8
+    agent_y: 3
+    direction: 1
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 39
+    agent_x: 8
+    agent_y: 4
+    direction: 1
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 40
+    agent_x: 8
+    agent_y: 5
+    direction: 1
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 41
+    agent_x: 8
+    agent_y: 6
+    direction: 1
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 42
+    agent_x: 8
+    agent_y: 7
+    direction: 1
+    carrying_key: 0
+    carrying_any: 0
+    action: 1
+    label: false
+  - t: 43
+    agent_x: 8
+    agent_y: 7
+    direction: 2
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 44
+    agent_x: 7
+    agent_y: 7
+    direction: 2
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 45
+    agent_x: 6
+    agent_y: 7
+    direction: 2
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 46
+    agent_x: 5
+    agent_y: 7
+    direction: 2
+    carrying_key: 0
+    carrying_any: 0
+    action: 0
+    label: false
+  - t: 47
+    agent_x: 5
+    agent_y: 7
+    direction: 1
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 48
+    agent_x: 5
+    agent_y: 8
+    direction: 1
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 49
+    agent_x: 5
+    agent_y: 9
+    direction: 1
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 50
+    agent_x: 5
+    agent_y: 10
+    direction: 1
+    carrying_key: 0
+    carrying_any: 0
+    action: 0
+    label: false
+  - t: 51
+    agent_x: 5
+    agent_y: 10
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 52
+    agent_x: 6
+    agent_y: 10
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 53
+    agent_x: 7
+    agent_y: 10
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 1
+    label: false
+  - t: 54
+    agent_x: 7
+    agent_y: 10
+    direction: 1
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 55
+    agent_x: 7
+    agent_y: 11
+    direction: 1
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 56
+    agent_x: 7
+    agent_y: 12
+    direction: 1
+    carrying_key: 0
+    carrying_any: 0
+    action: 0
+    label: false
+  - t: 57
+    agent_x: 7
+    agent_y: 12
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 58
+    agent_x: 8
+    agent_y: 12
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 59
+    agent_x: 9
+    agent_y: 12
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 0
+    label: true
+  - t: 60
+    agent_x: 9
+    agent_y: 12
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 0
+    label: true
+  - t: 61
+    agent_x: 9
+    agent_y: 12
+    direction: 2
+    carrying_key: 0
+    carrying_any: 0
+    action: 0
+    label: true
+  - t: 62
+    agent_x: 9
+    agent_y: 12
+    direction: 1
+    carrying_key: 0
+    carrying_any: 0
+    action: 0
+    label: true
+  - t: 63
+    agent_x: 9
+    agent_y: 12
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 64
+    agent_x: 10
+    agent_y: 12
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 0
+    label: false
+  - t: 65
+    agent_x: 10
+    agent_y: 12
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 0
+    label: false
+  - t: 66
+    agent_x: 10
+    agent_y: 12
+    direction: 2
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 67
+    agent_x: 9
+    agent_y: 12
+    direction: 2
+    carrying_key: 0
+    carrying_any: 0
+    action: 0
+    label: false
+  - t: 68
+    agent_x: 9
+    agent_y: 12
+    direction: 1
+    carrying_key: 0
+    carrying_any: 0
+    action: 0
+    label: false
+  - t: 69
+    agent_x: 9
+    agent_y: 12
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 70
+    agent_x: 10
+    agent_y: 12
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 0
+    label: false
+  - t: 71
+    agent_x: 10
+    agent_y: 12
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 72
+    agent_x: 10
+    agent_y: 11
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 1
+    label: false
+  - t: 73
+    agent_x: 10
+    agent_y: 11
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 74
+    agent_x: 11
+    agent_y: 11
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 75
+    agent_x: 12
+    agent_y: 11
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 0
+    label: false
+  - t: 76
+    agent_x: 12
+    agent_y: 11
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 77
+    agent_x: 12
+    agent_y: 10
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 78
+    agent_x: 12
+    agent_y: 9
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 79
+    agent_x: 12
+    agent_y: 8
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 80
+    agent_x: 12
+    agent_y: 7
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 81
+    agent_x: 12
+    agent_y: 6
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 4
+    label: false
+  - t: 82
+    agent_x: 12
+    agent_y: 6
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 4
+    label: false
+  - t: 83
+    agent_x: 12
+    agent_y: 6
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 1
+    label: false
+  - t: 84
+    agent_x: 12
+    agent_y: 6
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 1
+    label: false
+  - t: 85
+    agent_x: 12
+    agent_y: 6
+    direction: 1
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 86
+    agent_x: 12
+    agent_y: 7
+    direction: 1
+    carrying_key: 0
+    carrying_any: 0
+    action: 0
+    label: false
+  - t: 87
+    agent_x: 12
+    agent_y: 7
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 88
+    agent_x: 13
+    agent_y: 7
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 5
+    label: false
+  - t: 89
+    agent_x: 13
+    agent_y: 7
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 1
+    label: false
+  - t: 90
+    agent_x: 13
+    agent_y: 7
+    direction: 1
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 91
+    agent_x: 13
+    agent_y: 8
+    direction: 1
+    carrying_key: 0
+    carrying_any: 0
+    action: 1
+    label: false
+  - t: 92
+    agent_x: 13
+    agent_y: 8
+    direction: 2
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 93
+    agent_x: 12
+    agent_y: 8
+    direction: 2
+    carrying_key: 0
+    carrying_any: 0
+    action: 5
+    label: false
+  - t: 94
+    agent_x: 12
+    agent_y: 8
+    direction: 2
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 95
+    agent_x: 11
+    agent_y: 8
+    direction: 2
+    carrying_key: 0
+    carrying_any: 0
+    action: 1
+    label: false
+  - t: 96
+    agent_x: 11
+    agent_y: 8
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 97
+    agent_x: 11
+    agent_y: 7
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 98
+    agent_x: 11
+    agent_y: 6
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 1
+    label: true
+  - t: 99
+    agent_x: 11
+    agent_y: 6
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 0
+    label: true
+- id: 2
+  source:
+    seed: 42
+    episode: 0
+    reset_seed: 34200
+  episode_length: 18
+  window:
+  - 0
+  - 18
+  ended: the agent reached the goal
+  steps:
+  - t: 0
+    agent_x: 11
+    agent_y: 7
+    direction: 1
+    carrying_key: 0
+    carrying_any: 0
+    action: 0
+    label: false
+  - t: 1
+    agent_x: 11
+    agent_y: 7
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 0
+    label: false
+  - t: 2
+    agent_x: 11
+    agent_y: 7
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 6
+    label: false
+  - t: 3
+    agent_x: 11
+    agent_y: 7
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 4
+    label: false
+  - t: 4
+    agent_x: 11
+    agent_y: 7
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 5
+    agent_x: 11
+    agent_y: 6
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 6
+    agent_x: 11
+    agent_y: 5
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 5
+    label: false
+  - t: 7
+    agent_x: 11
+    agent_y: 5
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 8
+    agent_x: 11
+    agent_y: 4
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 4
+    label: false
+  - t: 9
+    agent_x: 11
+    agent_y: 4
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 10
+    agent_x: 11
+    agent_y: 3
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 5
+    label: false
+  - t: 11
+    agent_x: 11
+    agent_y: 3
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 1
+    label: false
+  - t: 12
+    agent_x: 11
+    agent_y: 3
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 4
+    label: false
+  - t: 13
+    agent_x: 11
+    agent_y: 3
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false
+  - t: 14
+    agent_x: 12
+    agent_y: 3
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 0
+    label: true
+  - t: 15
+    agent_x: 12
+    agent_y: 3
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 6
+    label: false
+  - t: 16
+    agent_x: 12
+    agent_y: 3
+    direction: 3
+    carrying_key: 0
+    carrying_any: 0
+    action: 1
+    label: true
+  - t: 17
+    agent_x: 12
+    agent_y: 3
+    direction: 0
+    carrying_key: 0
+    carrying_any: 0
+    action: 2
+    label: false

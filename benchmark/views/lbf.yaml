@@ -1,0 +1,29 @@
+domain: Foraging-8x8-3p-2f-v3
+notes: >
+  Level-based foraging on an 8 by 8 field with three agents (p0, p1, p2)
+  and up to two food items. Rows are counted from the top and columns from
+  the left. Every agent and every food item has a level. Agents standing
+  next to a food item (up, down, left or right of it) can load it together
+  when they all choose load and the sum of their levels is at least the
+  food's level. The item then disappears and every loading agent is
+  rewarded. An episode ends when all food has been collected or after 50
+  steps.
+actions: >
+  A vector of three integers, one per agent (index 0 is p0, 1 is p1, 2 is
+  p2): 0 = none, 1 = north (up), 2 = south (down), 3 = west (left),
+  4 = east (right), 5 = load.
+features:
+  p0_row: row of agent p0 (0 = top).
+  p0_col: column of agent p0 (0 = left).
+  p0_level: level of agent p0.
+  p0_score: reward collected by agent p0 so far in the episode. It rises only when p0 takes part in loading a food item.
+  p1_row: row of agent p1 (0 = top).
+  p1_col: column of agent p1 (0 = left).
+  p1_level: level of agent p1.
+  p1_score: reward collected by agent p1 so far in the episode.
+  p2_row: row of agent p2 (0 = top).
+  p2_col: column of agent p2 (0 = left).
+  p2_level: level of agent p2.
+  p2_score: reward collected by agent p2 so far in the episode.
+  n_food: number of food items still on the field.
+  food_level_total: sum of the levels of the food items still on the field.

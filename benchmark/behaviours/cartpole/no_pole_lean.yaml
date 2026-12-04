@@ -1,0 +1,13 @@
+id: cartpole.no_pole_lean
+domain: CartPole-v1
+description: Stop letting the pole lean far from upright.
+verdict: expressible
+scenario: cartpole/no_pole_lean
+tags:
+- continuous-state
+- threshold
+labels: benchmark/labels/cartpole.no_pole_lean.yaml
+notes: >
+  Added with the corpus expansion to 40 behaviors. The behavior occurs in
+  rollouts of our trained baselines (seeds 42-56), on which the labeled
+  episodes are recorded by scripts/record_label_rollouts.py.

@@ -1,0 +1,18 @@
+version: "1.4"
+name: no_sapling_planting
+description: >
+  Stop planting saplings. Labels the "place plant" actions that plant
+  something: the player carries a sapling and faces free grass, which is
+  what Crafter requires for the placement to succeed. Attempts without a
+  sapling or without free grass change nothing and are not labeled.
+env_id: CrafterReward-v1
+match_mode: any_step
+applies_to: matching_steps
+groups:
+  - name: plant_sapling
+    conditions:
+      - {dim: 0, dim_name: place_plant, op: "==", value: 10, target: action}
+      - {dim: sapling, op: ">=", value: 1}
+      - {dim: facing_material, op: "==", value: 1}
+      - {dim: facing_object, op: "==", value: 0}
+      - {dim: sleeping, op: "==", value: 0}

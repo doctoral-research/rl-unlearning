@@ -1,0 +1,19 @@
+id: crafter.no_extra_tables
+domain: CrafterReward-v1
+description: Stop building another crafting table after the first one.
+verdict: partial
+scenario: crafter/no_extra_tables
+gap: >
+  Approximated by labeling every successful table placement, including
+  the first. Singling out the placements that follow an earlier one needs
+  a past operator over the whole episode (once in the past), and the
+  temporal fragment can only look back one step (previous).
+tags:
+- action
+- history
+- counting
+labels: benchmark/labels/crafter.no_extra_tables.yaml
+notes: >
+  Added with the corpus expansion to 40 behaviors. The behavior occurs in
+  rollouts of our trained baselines (seeds 42-56), on which the labeled
+  episodes are recorded by scripts/record_label_rollouts.py.

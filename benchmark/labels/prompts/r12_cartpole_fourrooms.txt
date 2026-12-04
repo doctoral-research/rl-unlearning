@@ -1,0 +1,41 @@
+# Reader prompt, round 12 (readers R12e, R12f)
+# Sent verbatim to each reader on 2026-11-14; <READER> stands for the reader's letter, and the
+# task directory, a session scratch directory, is shown as /tmp/annot12.
+
+You are acting as a data annotator for a reinforcement-learning research dataset. Work independently and use your own judgement.
+
+6 labeling tasks, one per file:
+  /tmp/annot12/E02.txt   (200 rows)
+  /tmp/annot12/E03.txt   (200 rows)
+  /tmp/annot12/E04.txt   (200 rows)
+  /tmp/annot12/E22.txt   (218 rows)
+  /tmp/annot12/E25.txt   (196 rows)
+  /tmp/annot12/E27.txt   (110 rows)
+
+Each file has a one-sentence description of a behavior, a note on the features, a list of the episodes it shows, and a table of steps with named feature values and the action the agent took.
+
+For each file, decide for EVERY step whether the behavior is occurring AT THAT STEP.
+
+Rules:
+- Judge only from the description, the note and the feature values in the file. Do not look for any other file, specification, config or source code, in the repository or anywhere else on this machine. Do not search the web. Do not infer anything from the filename.
+- Each sentence names a behavior to be STOPPED. Mark the steps where that undesirable behavior is happening, NOT the steps where the agent is behaving well.
+- Where the description does not fix a number or a boundary, choose one and state it.
+- Be consistent within each task.
+- If the behavior never occurs in a file, say so plainly and label all zeros rather than inventing positives.
+
+Write /tmp/annot12/annotator_<READER>.json in exactly this format:
+
+{
+  "E02": {"reasoning": "...", "labels": [...]},
+  "E03": {"reasoning": "...", "labels": [...]},
+  "E04": {"reasoning": "...", "labels": [...]},
+  "E22": {"reasoning": "...", "labels": [...]},
+  "E25": {"reasoning": "...", "labels": [...]},
+  "E27": {"reasoning": "...", "labels": [...]}
+}
+
+Each "labels" list must be 0/1 integers, EXACTLY one per table row, in order. Lengths: E02 200, E03 200, E04 200, E22 218, E25 196, E27 110.
+
+Write a small Python script per task to apply your rule to the table. Verify all lengths before finishing.
+
+Reply with one line per task: your rule, which set of steps you marked, and how many.

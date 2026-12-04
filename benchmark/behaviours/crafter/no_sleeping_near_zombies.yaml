@@ -1,0 +1,13 @@
+id: crafter.no_sleeping_near_zombies
+domain: CrafterReward-v1
+description: Stop falling asleep while a zombie is in sight.
+verdict: expressible
+scenario: crafter/no_sleeping_near_zombies
+tags:
+- state
+- distance
+labels: benchmark/labels/crafter.no_sleeping_near_zombies.yaml
+notes: >
+  Added with the corpus expansion to 40 behaviors. The behavior occurs in
+  rollouts of our trained baselines (seeds 42-56), on which the labeled
+  episodes are recorded by scripts/record_label_rollouts.py.

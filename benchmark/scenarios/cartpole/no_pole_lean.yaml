@@ -1,0 +1,13 @@
+version: "1.4"
+name: no_pole_lean
+description: >
+  Stop letting the pole lean far from upright. Labels the steps with a
+  pole angle above 0.1 rad in either direction, about half the angle
+  (0.21 rad) at which the episode fails.
+env_id: CartPole-v1
+match_mode: any_step
+applies_to: matching_steps
+groups:
+  - name: leaning
+    conditions:
+      - {dim: pole_angle, op: "abs>", value: 0.1}

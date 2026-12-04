@@ -1,0 +1,2250 @@
+entry: lunarlander.no_drift_from_pad
+env: LunarLander-v3
+description: Stop drifting away from the landing pad.
+annotator: synthetic:fresh-context (R12c, R12d, R12i; per-step majority)
+instructions: 'For each step set label: true if the behaviour described above is occurring AT THAT STEP,
+  otherwise false. Judge only from the description and the feature values. Do not read the scenario YAML:
+  the point is an independent reading.'
+prompt: r12
+reader_model: claude-opus-5-5
+independent: true
+annotator_note: 'Round 12. 3 readers from fresh contexts, with no access to the scenario file, to each
+  other, or to any result, labeled task E32. The first two differed, so a third labeled the task and the
+  stored labels are the per-step majority. Pairwise Jaccard: R12c-R12d 0.65, R12c-R12i 0.66, R12d-R12i
+  0.88. Each reader''s rule is in benchmark/labels/independent/round12/annotator_<reader>.json.'
+sampling: Baselines of seeds 42-56, actions sampled from the policy. First pool episode in seed order
+  in which the formalization labels a step (window from 20 steps before that step), then the first in
+  which it labels none (window from the start), or the second labeled one if every episode is labeled.
+  Recorded by scripts/record_label_rollouts.py.
+features:
+- x
+- y
+- vx
+- vy
+- angle
+- angular_velocity
+- left_leg_contact
+- right_leg_contact
+episodes:
+- id: 0
+  source:
+    seed: 42
+    episode: 1
+    reset_seed: 34201
+  episode_length: 211
+  window:
+  - 10
+  - 110
+  ended: continues
+  steps:
+  - t: 10
+    x: 0.07814
+    y: 1.363
+    vx: 0.6573
+    vy: -0.3275
+    angle: 0.01862
+    angular_velocity: 0.2397
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 1
+    label: true
+  - t: 11
+    x: 0.08476
+    y: 1.355
+    vx: 0.6477
+    vy: -0.3546
+    angle: 0.03252
+    angular_velocity: 0.2782
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 0
+    label: true
+  - t: 12
+    x: 0.09138
+    y: 1.346
+    vx: 0.6477
+    vy: -0.3813
+    angle: 0.04643
+    angular_velocity: 0.2781
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 1
+    label: true
+  - t: 13
+    x: 0.09792
+    y: 1.337
+    vx: 0.6383
+    vy: -0.4082
+    angle: 0.06221
+    angular_velocity: 0.3157
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 1
+    label: true
+  - t: 14
+    x: 0.1044
+    y: 1.327
+    vx: 0.6296
+    vy: -0.4356
+    angle: 0.07974
+    angular_velocity: 0.3506
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 0
+    label: true
+  - t: 15
+    x: 0.1109
+    y: 1.317
+    vx: 0.6295
+    vy: -0.4623
+    angle: 0.09726
+    angular_velocity: 0.3505
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: true
+  - t: 16
+    x: 0.1174
+    y: 1.306
+    vx: 0.6402
+    vy: -0.4886
+    angle: 0.1126
+    angular_velocity: 0.3075
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: true
+  - t: 17
+    x: 0.1241
+    y: 1.294
+    vx: 0.6499
+    vy: -0.5148
+    angle: 0.126
+    angular_velocity: 0.268
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: true
+  - t: 18
+    x: 0.1306
+    y: 1.283
+    vx: 0.6392
+    vy: -0.4911
+    angle: 0.1394
+    angular_velocity: 0.2669
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 0
+    label: true
+  - t: 19
+    x: 0.1371
+    y: 1.272
+    vx: 0.6392
+    vy: -0.5178
+    angle: 0.1527
+    angular_velocity: 0.2669
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: true
+  - t: 20
+    x: 0.1435
+    y: 1.261
+    vx: 0.6292
+    vy: -0.4945
+    angle: 0.1661
+    angular_velocity: 0.2684
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: true
+  - t: 21
+    x: 0.15
+    y: 1.249
+    vx: 0.6408
+    vy: -0.5195
+    angle: 0.1772
+    angular_velocity: 0.2202
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: true
+  - t: 22
+    x: 0.1563
+    y: 1.238
+    vx: 0.6177
+    vy: -0.4871
+    angle: 0.1878
+    angular_velocity: 0.2133
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: true
+  - t: 23
+    x: 0.1627
+    y: 1.227
+    vx: 0.625
+    vy: -0.5125
+    angle: 0.1969
+    angular_velocity: 0.1825
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: true
+  - t: 24
+    x: 0.1691
+    y: 1.215
+    vx: 0.6325
+    vy: -0.538
+    angle: 0.2045
+    angular_velocity: 0.1512
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: true
+  - t: 25
+    x: 0.1754
+    y: 1.202
+    vx: 0.6214
+    vy: -0.5368
+    angle: 0.2116
+    angular_velocity: 0.141
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: true
+  - t: 26
+    x: 0.1816
+    y: 1.191
+    vx: 0.617
+    vy: -0.4992
+    angle: 0.2198
+    angular_velocity: 0.1642
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 0
+    label: true
+  - t: 27
+    x: 0.1879
+    y: 1.179
+    vx: 0.617
+    vy: -0.5259
+    angle: 0.228
+    angular_velocity: 0.1642
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: true
+  - t: 28
+    x: 0.1938
+    y: 1.169
+    vx: 0.585
+    vy: -0.4868
+    angle: 0.2358
+    angular_velocity: 0.1556
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: true
+  - t: 29
+    x: 0.1996
+    y: 1.158
+    vx: 0.578
+    vy: -0.4591
+    angle: 0.2441
+    angular_velocity: 0.1675
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: true
+  - t: 30
+    x: 0.2055
+    y: 1.148
+    vx: 0.5781
+    vy: -0.4394
+    angle: 0.2533
+    angular_velocity: 0.1839
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: true
+  - t: 31
+    x: 0.2113
+    y: 1.139
+    vx: 0.5668
+    vy: -0.4123
+    angle: 0.263
+    angular_velocity: 0.1929
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: true
+  - t: 32
+    x: 0.2171
+    y: 1.129
+    vx: 0.5742
+    vy: -0.4372
+    angle: 0.271
+    angular_velocity: 0.1609
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: true
+  - t: 33
+    x: 0.223
+    y: 1.119
+    vx: 0.5827
+    vy: -0.4625
+    angle: 0.2773
+    angular_velocity: 0.1251
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: true
+  - t: 34
+    x: 0.2287
+    y: 1.109
+    vx: 0.5687
+    vy: -0.447
+    angle: 0.2837
+    angular_velocity: 0.1288
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: true
+  - t: 35
+    x: 0.2342
+    y: 1.1
+    vx: 0.5431
+    vy: -0.4076
+    angle: 0.2903
+    angular_velocity: 0.1319
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: true
+  - t: 36
+    x: 0.2395
+    y: 1.091
+    vx: 0.5242
+    vy: -0.3829
+    angle: 0.2971
+    angular_velocity: 0.1357
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: true
+  - t: 37
+    x: 0.2449
+    y: 1.082
+    vx: 0.5341
+    vy: -0.4076
+    angle: 0.3018
+    angular_velocity: 0.09373
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: true
+  - t: 38
+    x: 0.2504
+    y: 1.072
+    vx: 0.5443
+    vy: -0.4327
+    angle: 0.3043
+    angular_velocity: 0.05098
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: true
+  - t: 39
+    x: 0.2556
+    y: 1.063
+    vx: 0.5139
+    vy: -0.4008
+    angle: 0.3067
+    angular_velocity: 0.04841
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: true
+  - t: 40
+    x: 0.2605
+    y: 1.054
+    vx: 0.4886
+    vy: -0.4031
+    angle: 0.3085
+    angular_velocity: 0.03566
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: true
+  - t: 41
+    x: 0.265
+    y: 1.046
+    vx: 0.4532
+    vy: -0.3822
+    angle: 0.3097
+    angular_velocity: 0.02398
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: true
+  - t: 42
+    x: 0.2695
+    y: 1.037
+    vx: 0.4492
+    vy: -0.3846
+    angle: 0.3113
+    angular_velocity: 0.03109
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: true
+  - t: 43
+    x: 0.2741
+    y: 1.028
+    vx: 0.4581
+    vy: -0.4096
+    angle: 0.311
+    angular_velocity: -0.006541
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: true
+  - t: 44
+    x: 0.2783
+    y: 1.019
+    vx: 0.4189
+    vy: -0.3853
+    angle: 0.31
+    angular_velocity: -0.02008
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: true
+  - t: 45
+    x: 0.2825
+    y: 1.01
+    vx: 0.4281
+    vy: -0.4101
+    angle: 0.307
+    angular_velocity: -0.0596
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: true
+  - t: 46
+    x: 0.2864
+    y: 1.001
+    vx: 0.3928
+    vy: -0.3794
+    angle: 0.3036
+    angular_velocity: -0.06706
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 1
+    label: true
+  - t: 47
+    x: 0.2902
+    y: 0.9922
+    vx: 0.3842
+    vy: -0.4075
+    angle: 0.3021
+    angular_velocity: -0.03097
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: true
+  - t: 48
+    x: 0.2938
+    y: 0.9832
+    vx: 0.3538
+    vy: -0.3966
+    angle: 0.2999
+    angular_velocity: -0.04283
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: true
+  - t: 49
+    x: 0.297
+    y: 0.9748
+    vx: 0.3263
+    vy: -0.3745
+    angle: 0.2976
+    angular_velocity: -0.04735
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: true
+  - t: 50
+    x: 0.2998
+    y: 0.9671
+    vx: 0.2819
+    vy: -0.3406
+    angle: 0.2944
+    angular_velocity: -0.06271
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: true
+  - t: 51
+    x: 0.3023
+    y: 0.9596
+    vx: 0.2508
+    vy: -0.3326
+    angle: 0.2906
+    angular_velocity: -0.07694
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: true
+  - t: 52
+    x: 0.3045
+    y: 0.9527
+    vx: 0.2248
+    vy: -0.3048
+    angle: 0.2867
+    angular_velocity: -0.07835
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: true
+  - t: 53
+    x: 0.3064
+    y: 0.946
+    vx: 0.1984
+    vy: -0.2996
+    angle: 0.2822
+    angular_velocity: -0.08982
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: true
+  - t: 54
+    x: 0.3082
+    y: 0.9397
+    vx: 0.1855
+    vy: -0.2801
+    angle: 0.278
+    angular_velocity: -0.08312
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 0
+    label: true
+  - t: 55
+    x: 0.31
+    y: 0.9327
+    vx: 0.1855
+    vy: -0.3068
+    angle: 0.2739
+    angular_velocity: -0.08312
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: true
+  - t: 56
+    x: 0.3119
+    y: 0.9253
+    vx: 0.1972
+    vy: -0.3311
+    angle: 0.2672
+    angular_velocity: -0.1327
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: true
+  - t: 57
+    x: 0.3136
+    y: 0.9186
+    vx: 0.1746
+    vy: -0.2936
+    angle: 0.2608
+    angular_velocity: -0.1292
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: true
+  - t: 58
+    x: 0.3152
+    y: 0.9126
+    vx: 0.1609
+    vy: -0.2666
+    angle: 0.2547
+    angular_velocity: -0.1219
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 1
+    label: true
+  - t: 59
+    x: 0.3167
+    y: 0.906
+    vx: 0.152
+    vy: -0.2943
+    angle: 0.2504
+    angular_velocity: -0.08547
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: true
+  - t: 60
+    x: 0.3182
+    y: 0.8987
+    vx: 0.1594
+    vy: -0.3202
+    angle: 0.2446
+    angular_velocity: -0.1158
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: true
+  - t: 61
+    x: 0.3198
+    y: 0.8909
+    vx: 0.169
+    vy: -0.3451
+    angle: 0.2368
+    angular_velocity: -0.1559
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 1
+    label: true
+  - t: 62
+    x: 0.3213
+    y: 0.8825
+    vx: 0.1584
+    vy: -0.3733
+    angle: 0.2312
+    angular_velocity: -0.1123
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: true
+  - t: 63
+    x: 0.323
+    y: 0.8735
+    vx: 0.1702
+    vy: -0.3982
+    angle: 0.2231
+    angular_velocity: -0.1613
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: true
+  - t: 64
+    x: 0.3245
+    y: 0.8647
+    vx: 0.1576
+    vy: -0.3919
+    angle: 0.215
+    angular_velocity: -0.1626
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: true
+  - t: 65
+    x: 0.3257
+    y: 0.8565
+    vx: 0.1344
+    vy: -0.3616
+    angle: 0.2066
+    angular_velocity: -0.167
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: true
+  - t: 66
+    x: 0.3268
+    y: 0.8489
+    vx: 0.1143
+    vy: -0.3362
+    angle: 0.1981
+    angular_velocity: -0.1705
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 0
+    label: true
+  - t: 67
+    x: 0.3278
+    y: 0.8408
+    vx: 0.1143
+    vy: -0.3629
+    angle: 0.1896
+    angular_velocity: -0.1705
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 1
+    label: true
+  - t: 68
+    x: 0.3288
+    y: 0.8319
+    vx: 0.1037
+    vy: -0.3908
+    angle: 0.1832
+    angular_velocity: -0.127
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: true
+  - t: 69
+    x: 0.3297
+    y: 0.8238
+    vx: 0.09697
+    vy: -0.3628
+    angle: 0.1773
+    angular_velocity: -0.1189
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: true
+  - t: 70
+    x: 0.3304
+    y: 0.8162
+    vx: 0.07726
+    vy: -0.3338
+    angle: 0.1711
+    angular_velocity: -0.1234
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 0
+    label: true
+  - t: 71
+    x: 0.3311
+    y: 0.8081
+    vx: 0.07726
+    vy: -0.3605
+    angle: 0.165
+    angular_velocity: -0.1234
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 1
+    label: true
+  - t: 72
+    x: 0.3318
+    y: 0.7994
+    vx: 0.06649
+    vy: -0.3879
+    angle: 0.161
+    angular_velocity: -0.08002
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: true
+  - t: 73
+    x: 0.3322
+    y: 0.7907
+    vx: 0.05117
+    vy: -0.3848
+    angle: 0.1566
+    angular_velocity: -0.08775
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: true
+  - t: 74
+    x: 0.3327
+    y: 0.7825
+    vx: 0.05296
+    vy: -0.3638
+    angle: 0.1528
+    angular_velocity: -0.07523
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: true
+  - t: 75
+    x: 0.333
+    y: 0.7751
+    vx: 0.03038
+    vy: -0.3272
+    angle: 0.1487
+    angular_velocity: -0.08288
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 0
+    label: true
+  - t: 76
+    x: 0.3332
+    y: 0.7672
+    vx: 0.03038
+    vy: -0.3539
+    angle: 0.1445
+    angular_velocity: -0.08288
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: true
+  - t: 77
+    x: 0.3334
+    y: 0.7595
+    vx: 0.02189
+    vy: -0.3384
+    angle: 0.1404
+    angular_velocity: -0.08219
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: true
+  - t: 78
+    x: 0.3335
+    y: 0.7525
+    vx: 0.01098
+    vy: -0.3143
+    angle: 0.1363
+    angular_velocity: -0.08233
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 79
+    x: 0.3336
+    y: 0.7459
+    vx: 0.01681
+    vy: -0.2906
+    angle: 0.133
+    angular_velocity: -0.06678
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 80
+    x: 0.3337
+    y: 0.7397
+    vx: 0.01177
+    vy: -0.2781
+    angle: 0.1298
+    angular_velocity: -0.06407
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 0
+    label: false
+  - t: 81
+    x: 0.3338
+    y: 0.7328
+    vx: 0.01177
+    vy: -0.3048
+    angle: 0.1266
+    angular_velocity: -0.06407
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 82
+    x: 0.3339
+    y: 0.726
+    vx: 0.01102
+    vy: -0.3038
+    angle: 0.1236
+    angular_velocity: -0.05972
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 83
+    x: 0.3338
+    y: 0.72
+    vx: -0.005739
+    vy: -0.2631
+    angle: 0.1204
+    angular_velocity: -0.06378
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 84
+    x: 0.3338
+    y: 0.714
+    vx: 0.0003016
+    vy: -0.2655
+    angle: 0.1177
+    angular_velocity: -0.05373
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: false
+  - t: 85
+    x: 0.3338
+    y: 0.7075
+    vx: 0.01217
+    vy: -0.2915
+    angle: 0.1126
+    angular_velocity: -0.1016
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 1
+    label: false
+  - t: 86
+    x: 0.3338
+    y: 0.7003
+    vx: 3.977e-06
+    vy: -0.3195
+    angle: 0.11
+    angular_velocity: -0.05203
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 1
+    label: false
+  - t: 87
+    x: 0.3337
+    y: 0.6925
+    vx: -0.01043
+    vy: -0.3473
+    angle: 0.1095
+    angular_velocity: -0.009536
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 88
+    x: 0.3337
+    y: 0.685
+    vx: -1.386e-05
+    vy: -0.3332
+    angle: 0.1099
+    angular_velocity: 0.006976
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 89
+    x: 0.3335
+    y: 0.6783
+    vx: -0.01596
+    vy: -0.2978
+    angle: 0.11
+    angular_velocity: 0.001517
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 90
+    x: 0.3332
+    y: 0.6725
+    vx: -0.03132
+    vy: -0.2566
+    angle: 0.1098
+    angular_velocity: -0.002468
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 0
+    label: false
+  - t: 91
+    x: 0.3329
+    y: 0.6661
+    vx: -0.03132
+    vy: -0.2833
+    angle: 0.1097
+    angular_velocity: -0.002468
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 92
+    x: 0.3326
+    y: 0.6605
+    vx: -0.0287
+    vy: -0.2511
+    angle: 0.1102
+    angular_velocity: 0.009428
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 93
+    x: 0.3324
+    y: 0.6548
+    vx: -0.02785
+    vy: -0.252
+    angle: 0.1109
+    angular_velocity: 0.01437
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: false
+  - t: 94
+    x: 0.3322
+    y: 0.6486
+    vx: -0.02009
+    vy: -0.2776
+    angle: 0.11
+    angular_velocity: -0.01737
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 95
+    x: 0.332
+    y: 0.643
+    vx: -0.01896
+    vy: -0.2455
+    angle: 0.1097
+    angular_velocity: -0.006889
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 0
+    label: false
+  - t: 96
+    x: 0.3318
+    y: 0.6369
+    vx: -0.01896
+    vy: -0.2721
+    angle: 0.1093
+    angular_velocity: -0.006889
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 0
+    label: false
+  - t: 97
+    x: 0.3316
+    y: 0.6302
+    vx: -0.01896
+    vy: -0.2988
+    angle: 0.109
+    angular_velocity: -0.006889
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 98
+    x: 0.3315
+    y: 0.6235
+    vx: -0.01134
+    vy: -0.2993
+    angle: 0.1092
+    angular_velocity: 0.004602
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 99
+    x: 0.3311
+    y: 0.6177
+    vx: -0.03633
+    vy: -0.2579
+    angle: 0.1088
+    angular_velocity: -0.008703
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 1
+    label: false
+  - t: 100
+    x: 0.3307
+    y: 0.6112
+    vx: -0.04462
+    vy: -0.2856
+    angle: 0.1101
+    angular_velocity: 0.02512
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 1
+    label: false
+  - t: 101
+    x: 0.3302
+    y: 0.6042
+    vx: -0.05236
+    vy: -0.3128
+    angle: 0.1129
+    angular_velocity: 0.05634
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 102
+    x: 0.3295
+    y: 0.598
+    vx: -0.06594
+    vy: -0.2765
+    angle: 0.1155
+    angular_velocity: 0.05356
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 103
+    x: 0.3289
+    y: 0.5924
+    vx: -0.06195
+    vy: -0.2496
+    angle: 0.1189
+    angular_velocity: 0.06638
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 0
+    label: false
+  - t: 104
+    x: 0.3284
+    y: 0.5862
+    vx: -0.06195
+    vy: -0.2763
+    angle: 0.1222
+    angular_velocity: 0.06638
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: false
+  - t: 105
+    x: 0.3279
+    y: 0.5794
+    vx: -0.05252
+    vy: -0.3024
+    angle: 0.1236
+    angular_velocity: 0.02839
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: false
+  - t: 106
+    x: 0.3274
+    y: 0.572
+    vx: -0.04159
+    vy: -0.3276
+    angle: 0.1228
+    angular_velocity: -0.01636
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 107
+    x: 0.3271
+    y: 0.5646
+    vx: -0.02989
+    vy: -0.3262
+    angle: 0.1228
+    angular_velocity: -9.707e-05
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: false
+  - t: 108
+    x: 0.3269
+    y: 0.5567
+    vx: -0.01943
+    vy: -0.3522
+    angle: 0.1207
+    angular_velocity: -0.04226
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 1
+    label: false
+  - t: 109
+    x: 0.3266
+    y: 0.5482
+    vx: -0.03095
+    vy: -0.38
+    angle: 0.1209
+    angular_velocity: 0.004493
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+- id: 1
+  source:
+    seed: 42
+    episode: 0
+    reset_seed: 34200
+  episode_length: 1000
+  window:
+  - 0
+  - 100
+  ended: continues
+  steps:
+  - t: 0
+    x: 0.0005136
+    y: 1.419
+    vx: 0.05201
+    vy: 0.3508
+    angle: -0.0005884
+    angular_velocity: -0.01178
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 0
+    label: false
+  - t: 1
+    x: 0.001027
+    y: 1.426
+    vx: 0.05194
+    vy: 0.3251
+    angle: -0.001171
+    angular_velocity: -0.01164
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 0
+    label: false
+  - t: 2
+    x: 0.001541
+    y: 1.433
+    vx: 0.05194
+    vy: 0.2984
+    angle: -0.001752
+    angular_velocity: -0.01164
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 0
+    label: false
+  - t: 3
+    x: 0.002054
+    y: 1.439
+    vx: 0.05195
+    vy: 0.2718
+    angle: -0.002334
+    angular_velocity: -0.01164
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 0
+    label: false
+  - t: 4
+    x: 0.002568
+    y: 1.444
+    vx: 0.05195
+    vy: 0.2451
+    angle: -0.002916
+    angular_velocity: -0.01163
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 0
+    label: false
+  - t: 5
+    x: 0.003082
+    y: 1.449
+    vx: 0.05195
+    vy: 0.2184
+    angle: -0.003497
+    angular_velocity: -0.01163
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 0
+    label: false
+  - t: 6
+    x: 0.003595
+    y: 1.454
+    vx: 0.05195
+    vy: 0.1918
+    angle: -0.004079
+    angular_velocity: -0.01163
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 0
+    label: false
+  - t: 7
+    x: 0.004109
+    y: 1.457
+    vx: 0.05195
+    vy: 0.1651
+    angle: -0.00466
+    angular_velocity: -0.01163
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 1
+    label: false
+  - t: 8
+    x: 0.004548
+    y: 1.461
+    vx: 0.0426
+    vy: 0.138
+    angle: -0.003366
+    angular_velocity: 0.02588
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 0
+    label: false
+  - t: 9
+    x: 0.004987
+    y: 1.463
+    vx: 0.04259
+    vy: 0.1114
+    angle: -0.002074
+    angular_velocity: 0.02586
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 1
+    label: false
+  - t: 10
+    x: 0.005336
+    y: 1.465
+    vx: 0.03136
+    vy: 0.08493
+    angle: 0.00147
+    angular_velocity: 0.07088
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 1
+    label: false
+  - t: 11
+    x: 0.005606
+    y: 1.466
+    vx: 0.02133
+    vy: 0.05809
+    angle: 0.00702
+    angular_velocity: 0.111
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: false
+  - t: 12
+    x: 0.005955
+    y: 1.467
+    vx: 0.03134
+    vy: 0.03125
+    angle: 0.01056
+    angular_velocity: 0.07081
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: false
+  - t: 13
+    x: 0.006378
+    y: 1.467
+    vx: 0.04064
+    vy: 0.004231
+    angle: 0.01224
+    angular_velocity: 0.03353
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 0
+    label: false
+  - t: 14
+    x: 0.006802
+    y: 1.467
+    vx: 0.04064
+    vy: -0.02244
+    angle: 0.01391
+    angular_velocity: 0.03353
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 0
+    label: false
+  - t: 15
+    x: 0.007225
+    y: 1.465
+    vx: 0.04063
+    vy: -0.04911
+    angle: 0.01559
+    angular_velocity: 0.03352
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 0
+    label: false
+  - t: 16
+    x: 0.007648
+    y: 1.464
+    vx: 0.04063
+    vy: -0.07578
+    angle: 0.01726
+    angular_velocity: 0.03351
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 0
+    label: false
+  - t: 17
+    x: 0.008072
+    y: 1.461
+    vx: 0.04062
+    vy: -0.1024
+    angle: 0.01894
+    angular_velocity: 0.03351
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 1
+    label: false
+  - t: 18
+    x: 0.008424
+    y: 1.459
+    vx: 0.0318
+    vy: -0.1295
+    angle: 0.02238
+    angular_velocity: 0.06889
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: false
+  - t: 19
+    x: 0.00884
+    y: 1.455
+    vx: 0.03973
+    vy: -0.1555
+    angle: 0.02423
+    angular_velocity: 0.03695
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: false
+  - t: 20
+    x: 0.009331
+    y: 1.451
+    vx: 0.04908
+    vy: -0.1817
+    angle: 0.0242
+    angular_velocity: -0.00059
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: false
+  - t: 21
+    x: 0.009903
+    y: 1.446
+    vx: 0.05931
+    vy: -0.2085
+    angle: 0.02212
+    angular_velocity: -0.04156
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: false
+  - t: 22
+    x: 0.01054
+    y: 1.441
+    vx: 0.06746
+    vy: -0.2355
+    angle: 0.01842
+    angular_velocity: -0.07411
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 0
+    label: false
+  - t: 23
+    x: 0.01118
+    y: 1.435
+    vx: 0.06747
+    vy: -0.2622
+    angle: 0.01472
+    angular_velocity: -0.07409
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 0
+    label: false
+  - t: 24
+    x: 0.01181
+    y: 1.429
+    vx: 0.06748
+    vy: -0.2888
+    angle: 0.01101
+    angular_velocity: -0.07409
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 25
+    x: 0.01239
+    y: 1.422
+    vx: 0.06157
+    vy: -0.2901
+    angle: 0.007041
+    angular_velocity: -0.07941
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 1
+    label: false
+  - t: 26
+    x: 0.01287
+    y: 1.415
+    vx: 0.04958
+    vy: -0.317
+    angle: 0.005472
+    angular_velocity: -0.03137
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: false
+  - t: 27
+    x: 0.01343
+    y: 1.407
+    vx: 0.06016
+    vy: -0.344
+    angle: 0.001785
+    angular_velocity: -0.07374
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: false
+  - t: 28
+    x: 0.01406
+    y: 1.399
+    vx: 0.06824
+    vy: -0.371
+    angle: -0.003518
+    angular_velocity: -0.1061
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 1
+    label: false
+  - t: 29
+    x: 0.01463
+    y: 1.39
+    vx: 0.06016
+    vy: -0.3978
+    angle: -0.007204
+    angular_velocity: -0.07372
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 1
+    label: false
+  - t: 30
+    x: 0.0151
+    y: 1.38
+    vx: 0.04877
+    vy: -0.4245
+    angle: -0.00861
+    angular_velocity: -0.02811
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 31
+    x: 0.01563
+    y: 1.371
+    vx: 0.05437
+    vy: -0.3985
+    angle: -0.009776
+    angular_velocity: -0.02333
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 32
+    x: 0.01605
+    y: 1.363
+    vx: 0.04343
+    vy: -0.3615
+    angle: -0.01152
+    angular_velocity: -0.03486
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 1
+    label: false
+  - t: 33
+    x: 0.01639
+    y: 1.354
+    vx: 0.03373
+    vy: -0.3881
+    angle: -0.01132
+    angular_velocity: 0.003988
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 34
+    x: 0.01669
+    y: 1.346
+    vx: 0.02995
+    vy: -0.3702
+    angle: -0.01134
+    angular_velocity: -0.0004134
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: false
+  - t: 35
+    x: 0.01707
+    y: 1.337
+    vx: 0.04045
+    vy: -0.3968
+    angle: -0.01346
+    angular_velocity: -0.04245
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 36
+    x: 0.01737
+    y: 1.329
+    vx: 0.03216
+    vy: -0.3667
+    angle: -0.01604
+    angular_velocity: -0.0516
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 37
+    x: 0.01766
+    y: 1.322
+    vx: 0.03232
+    vy: -0.33
+    angle: -0.01869
+    angular_velocity: -0.05292
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 38
+    x: 0.01792
+    y: 1.314
+    vx: 0.02823
+    vy: -0.3244
+    angle: -0.02158
+    angular_velocity: -0.05777
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 1
+    label: false
+  - t: 39
+    x: 0.0181
+    y: 1.306
+    vx: 0.01938
+    vy: -0.3513
+    angle: -0.02269
+    angular_velocity: -0.02234
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: false
+  - t: 40
+    x: 0.01835
+    y: 1.298
+    vx: 0.02791
+    vy: -0.3783
+    angle: -0.02552
+    angular_velocity: -0.05658
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 41
+    x: 0.0186
+    y: 1.29
+    vx: 0.02775
+    vy: -0.3412
+    angle: -0.02848
+    angular_velocity: -0.0591
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 1
+    label: false
+  - t: 42
+    x: 0.01878
+    y: 1.282
+    vx: 0.01942
+    vy: -0.3678
+    angle: -0.02976
+    angular_velocity: -0.02571
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 1
+    label: false
+  - t: 43
+    x: 0.01889
+    y: 1.273
+    vx: 0.01049
+    vy: -0.3945
+    angle: -0.02926
+    angular_velocity: 0.009997
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: false
+  - t: 44
+    x: 0.01909
+    y: 1.264
+    vx: 0.02151
+    vy: -0.421
+    angle: -0.03097
+    angular_velocity: -0.03404
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 1
+    label: false
+  - t: 45
+    x: 0.01921
+    y: 1.253
+    vx: 0.01269
+    vy: -0.4477
+    angle: -0.0309
+    angular_velocity: 0.001242
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 46
+    x: 0.01946
+    y: 1.244
+    vx: 0.02414
+    vy: -0.4127
+    angle: -0.03043
+    angular_velocity: 0.009581
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: false
+  - t: 47
+    x: 0.01977
+    y: 1.234
+    vx: 0.0328
+    vy: -0.439
+    angle: -0.03168
+    angular_velocity: -0.025
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 48
+    x: 0.02015
+    y: 1.225
+    vx: 0.03818
+    vy: -0.417
+    angle: -0.03278
+    angular_velocity: -0.02202
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 49
+    x: 0.02069
+    y: 1.216
+    vx: 0.05499
+    vy: -0.382
+    angle: -0.03321
+    angular_velocity: -0.008645
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 1
+    label: false
+  - t: 50
+    x: 0.02114
+    y: 1.207
+    vx: 0.04314
+    vy: -0.4088
+    angle: -0.03127
+    angular_velocity: 0.03876
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 51
+    x: 0.02171
+    y: 1.198
+    vx: 0.05414
+    vy: -0.3928
+    angle: -0.0289
+    angular_velocity: 0.04749
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 52
+    x: 0.02238
+    y: 1.19
+    vx: 0.06479
+    vy: -0.3503
+    angle: -0.02615
+    angular_velocity: 0.05492
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: false
+  - t: 53
+    x: 0.02315
+    y: 1.182
+    vx: 0.07685
+    vy: -0.3776
+    angle: -0.02582
+    angular_velocity: 0.006519
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 54
+    x: 0.02398
+    y: 1.174
+    vx: 0.0823
+    vy: -0.3596
+    angle: -0.02532
+    angular_velocity: 0.01013
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 55
+    x: 0.02495
+    y: 1.166
+    vx: 0.0956
+    vy: -0.3527
+    angle: -0.02423
+    angular_velocity: 0.0218
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: false
+  - t: 56
+    x: 0.02598
+    y: 1.157
+    vx: 0.1032
+    vy: -0.3796
+    angle: -0.02466
+    angular_velocity: -0.008572
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: false
+  - t: 57
+    x: 0.02707
+    y: 1.148
+    vx: 0.1113
+    vy: -0.4061
+    angle: -0.02671
+    angular_velocity: -0.04102
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 58
+    x: 0.02827
+    y: 1.14
+    vx: 0.1216
+    vy: -0.3745
+    angle: -0.02837
+    angular_velocity: -0.03326
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 1
+    label: false
+  - t: 59
+    x: 0.02939
+    y: 1.131
+    vx: 0.1124
+    vy: -0.401
+    angle: -0.02819
+    angular_velocity: 0.00354
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 0
+    label: false
+  - t: 60
+    x: 0.03052
+    y: 1.121
+    vx: 0.1124
+    vy: -0.4277
+    angle: -0.02802
+    angular_velocity: 0.00354
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 61
+    x: 0.03165
+    y: 1.112
+    vx: 0.113
+    vy: -0.3964
+    angle: -0.02793
+    angular_velocity: 0.001739
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 1
+    label: false
+  - t: 62
+    x: 0.03271
+    y: 1.103
+    vx: 0.1043
+    vy: -0.4225
+    angle: -0.0261
+    angular_velocity: 0.03651
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 63
+    x: 0.03379
+    y: 1.094
+    vx: 0.106
+    vy: -0.4043
+    angle: -0.02428
+    angular_velocity: 0.03644
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 64
+    x: 0.03488
+    y: 1.085
+    vx: 0.1069
+    vy: -0.3662
+    angle: -0.02253
+    angular_velocity: 0.035
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: false
+  - t: 65
+    x: 0.03604
+    y: 1.076
+    vx: 0.1162
+    vy: -0.3928
+    angle: -0.02264
+    angular_velocity: -0.002153
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 66
+    x: 0.03705
+    y: 1.068
+    vx: 0.1018
+    vy: -0.3673
+    angle: -0.02353
+    angular_velocity: -0.01783
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 1
+    label: false
+  - t: 67
+    x: 0.03799
+    y: 1.059
+    vx: 0.09274
+    vy: -0.3935
+    angle: -0.0226
+    angular_velocity: 0.01853
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 68
+    x: 0.03905
+    y: 1.051
+    vx: 0.1054
+    vy: -0.3741
+    angle: -0.02114
+    angular_velocity: 0.02928
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 69
+    x: 0.0403
+    y: 1.043
+    vx: 0.1224
+    vy: -0.3398
+    angle: -0.01894
+    angular_velocity: 0.04391
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 1
+    label: false
+  - t: 70
+    x: 0.04147
+    y: 1.035
+    vx: 0.1132
+    vy: -0.3664
+    angle: -0.0149
+    angular_velocity: 0.08085
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 71
+    x: 0.0425
+    y: 1.027
+    vx: 0.09978
+    vy: -0.3649
+    angle: -0.01154
+    angular_velocity: 0.06725
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 72
+    x: 0.04362
+    y: 1.02
+    vx: 0.1079
+    vy: -0.3229
+    angle: -0.007841
+    angular_velocity: 0.07396
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 1
+    label: false
+  - t: 73
+    x: 0.04467
+    y: 1.012
+    vx: 0.09936
+    vy: -0.3491
+    angle: -0.002435
+    angular_velocity: 0.1081
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 74
+    x: 0.04588
+    y: 1.005
+    vx: 0.1144
+    vy: -0.3158
+    angle: 0.003692
+    angular_velocity: 0.1226
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 1
+    label: false
+  - t: 75
+    x: 0.047
+    y: 0.9969
+    vx: 0.1044
+    vy: -0.3423
+    angle: 0.01183
+    angular_velocity: 0.1628
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: false
+  - t: 76
+    x: 0.0482
+    y: 0.9886
+    vx: 0.1137
+    vy: -0.3686
+    angle: 0.01811
+    angular_velocity: 0.1255
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 0
+    label: false
+  - t: 77
+    x: 0.0494
+    y: 0.9798
+    vx: 0.1137
+    vy: -0.3953
+    angle: 0.02438
+    angular_velocity: 0.1255
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 78
+    x: 0.05065
+    y: 0.9711
+    vx: 0.1179
+    vy: -0.3869
+    angle: 0.03092
+    angular_velocity: 0.1308
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 79
+    x: 0.05188
+    y: 0.963
+    vx: 0.1169
+    vy: -0.3579
+    angle: 0.03754
+    angular_velocity: 0.1324
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: false
+  - t: 80
+    x: 0.05318
+    y: 0.9544
+    vx: 0.1249
+    vy: -0.3839
+    angle: 0.04256
+    angular_velocity: 0.1003
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 81
+    x: 0.05433
+    y: 0.946
+    vx: 0.1101
+    vy: -0.3704
+    angle: 0.04697
+    angular_velocity: 0.08836
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 82
+    x: 0.05556
+    y: 0.9383
+    vx: 0.118
+    vy: -0.3427
+    angle: 0.05196
+    angular_velocity: 0.09976
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 83
+    x: 0.05692
+    y: 0.9312
+    vx: 0.1304
+    vy: -0.3174
+    angle: 0.05775
+    angular_velocity: 0.1157
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: false
+  - t: 84
+    x: 0.05836
+    y: 0.9235
+    vx: 0.1397
+    vy: -0.3441
+    angle: 0.06169
+    angular_velocity: 0.07889
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 85
+    x: 0.05977
+    y: 0.9158
+    vx: 0.1368
+    vy: -0.3392
+    angle: 0.06564
+    angular_velocity: 0.07893
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: false
+  - t: 86
+    x: 0.06124
+    y: 0.9076
+    vx: 0.1452
+    vy: -0.3658
+    angle: 0.06791
+    angular_velocity: 0.04531
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 0
+    label: false
+  - t: 87
+    x: 0.06272
+    y: 0.8988
+    vx: 0.1452
+    vy: -0.3924
+    angle: 0.07017
+    angular_velocity: 0.04531
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: false
+  - t: 88
+    x: 0.06429
+    y: 0.8893
+    vx: 0.1574
+    vy: -0.419
+    angle: 0.07
+    angular_velocity: -0.003492
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 0
+    label: false
+  - t: 89
+    x: 0.06586
+    y: 0.8793
+    vx: 0.1574
+    vy: -0.4457
+    angle: 0.06982
+    angular_velocity: -0.003492
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 90
+    x: 0.06733
+    y: 0.87
+    vx: 0.1467
+    vy: -0.4152
+    angle: 0.06942
+    angular_velocity: -0.008028
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 91
+    x: 0.06863
+    y: 0.8611
+    vx: 0.131
+    vy: -0.3957
+    angle: 0.06849
+    angular_velocity: -0.01858
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 92
+    x: 0.06978
+    y: 0.853
+    vx: 0.1172
+    vy: -0.3581
+    angle: 0.06722
+    angular_velocity: -0.02551
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 1
+    label: false
+  - t: 93
+    x: 0.07085
+    y: 0.8443
+    vx: 0.1053
+    vy: -0.3851
+    angle: 0.06832
+    angular_velocity: 0.02214
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: false
+  - t: 94
+    x: 0.07199
+    y: 0.8351
+    vx: 0.1144
+    vy: -0.4111
+    angle: 0.0676
+    angular_velocity: -0.0145
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 95
+    x: 0.07319
+    y: 0.8259
+    vx: 0.121
+    vy: -0.4085
+    angle: 0.06734
+    angular_velocity: -0.005269
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 0
+    label: false
+  - t: 96
+    x: 0.0744
+    y: 0.8161
+    vx: 0.121
+    vy: -0.4352
+    angle: 0.06707
+    angular_velocity: -0.005269
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 97
+    x: 0.07563
+    y: 0.8063
+    vx: 0.1228
+    vy: -0.4381
+    angle: 0.06701
+    angular_velocity: -0.001154
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false
+  - t: 98
+    x: 0.07691
+    y: 0.797
+    vx: 0.1275
+    vy: -0.4111
+    angle: 0.06744
+    angular_velocity: 0.008568
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 3
+    label: false
+  - t: 99
+    x: 0.07826
+    y: 0.7872
+    vx: 0.1372
+    vy: -0.4371
+    angle: 0.0659
+    angular_velocity: -0.03076
+    left_leg_contact: 0
+    right_leg_contact: 0
+    action: 2
+    label: false

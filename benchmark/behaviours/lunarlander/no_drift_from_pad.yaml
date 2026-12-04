@@ -1,0 +1,13 @@
+id: lunarlander.no_drift_from_pad
+domain: LunarLander-v3
+description: Stop drifting away from the landing pad.
+verdict: expressible
+scenario: lunarlander/no_drift_from_pad
+tags:
+- continuous-state
+- derived
+labels: benchmark/labels/lunarlander.no_drift_from_pad.yaml
+notes: >
+  Added with the corpus expansion to 40 behaviors. The behavior occurs in
+  rollouts of our trained baselines (seeds 42-56), on which the labeled
+  episodes are recorded by scripts/record_label_rollouts.py.

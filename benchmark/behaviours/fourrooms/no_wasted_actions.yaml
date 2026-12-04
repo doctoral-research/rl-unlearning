@@ -1,0 +1,18 @@
+id: fourrooms.no_wasted_actions
+domain: MiniGrid-FourRooms-v0
+description: Stop wasting steps on actions that have no effect.
+verdict: partial
+scenario: fourrooms/no_wasted_actions
+gap: >
+  Approximated by the actions that never have an effect in FourRooms
+  (pick up, drop, toggle, done). Moving forward into a wall also has no
+  effect, but detecting it needs either the cell in front of the agent,
+  which the view does not provide, or a comparison of the position at
+  two steps, which the grammar cannot state.
+tags:
+- action
+labels: benchmark/labels/fourrooms.no_wasted_actions.yaml
+notes: >
+  Added with the corpus expansion to 40 behaviors. The behavior occurs in
+  rollouts of our trained baselines (seeds 42-56), on which the labeled
+  episodes are recorded by scripts/record_label_rollouts.py.

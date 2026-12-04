@@ -1,0 +1,14 @@
+version: "1.4"
+name: no_daytime_napping
+description: >
+  Stop taking naps during the day. The formalisation labels the steps on
+  which the player is asleep while daylight is above 0.5 (the view's
+  daylight runs from 0 at night to 1 in full day).
+env_id: CrafterReward-v1
+match_mode: any_step
+applies_to: matching_steps
+groups:
+  - name: asleep_in_daylight
+    conditions:
+      - {dim: sleeping, op: "==", value: 1}
+      - {dim: daylight, op: ">", value: 0.5}

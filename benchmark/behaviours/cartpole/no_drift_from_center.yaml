@@ -1,0 +1,13 @@
+id: cartpole.no_drift_from_center
+domain: CartPole-v1
+description: Stop letting the cart drift away from the center of the track.
+verdict: expressible
+scenario: cartpole/avoid_outer_third
+tags:
+- continuous-state
+- threshold
+labels: benchmark/labels/cartpole.no_drift_from_center.yaml
+notes: >
+  Added with the corpus expansion to 40 behaviors. The behavior occurs in
+  rollouts of our trained baselines (seeds 42-56), on which the labeled
+  episodes are recorded by scripts/record_label_rollouts.py.

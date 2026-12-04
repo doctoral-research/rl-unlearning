@@ -1,0 +1,15 @@
+version: "1.4"
+name: no_night_wandering
+description: >
+  Stop wandering around in the dark. Labels the movement actions (left,
+  right, up, down) taken while awake and while daylight is below 0.5.
+env_id: CrafterReward-v1
+match_mode: any_step
+applies_to: matching_steps
+groups:
+  - name: move_in_dark
+    conditions:
+      - {dim: daylight, op: "<", value: 0.5}
+      - {dim: sleeping, op: "==", value: 0}
+      - {dim: 0, dim_name: move, op: ">=", value: 1, target: action}
+      - {dim: 0, dim_name: move, op: "<=", value: 4, target: action}

@@ -1,0 +1,14 @@
+version: "1.4"
+name: no_zombie_fighting
+description: >
+  Stop fighting zombies. Labels the "do" actions taken while facing a
+  zombie and awake.
+env_id: CrafterReward-v1
+match_mode: any_step
+applies_to: matching_steps
+groups:
+  - name: strike_zombie
+    conditions:
+      - {dim: facing_object, op: "==", value: 2}
+      - {dim: 0, dim_name: do, op: "==", value: 5, target: action}
+      - {dim: sleeping, op: "==", value: 0}

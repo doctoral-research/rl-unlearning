@@ -1,0 +1,14 @@
+id: crafter.no_low_health
+domain: CrafterReward-v1
+description: Stop letting the player's health run low.
+verdict: expressible
+scenario: crafter/no_low_health
+tags:
+- state
+- threshold
+- vitals
+labels: benchmark/labels/crafter.no_low_health.yaml
+notes: >
+  Added with the corpus expansion to 40 behaviors. The behavior occurs in
+  rollouts of our trained baselines (seeds 42-56), on which the labeled
+  episodes are recorded by scripts/record_label_rollouts.py.

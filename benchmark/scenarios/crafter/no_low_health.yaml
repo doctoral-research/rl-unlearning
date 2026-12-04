@@ -1,0 +1,12 @@
+version: "1.4"
+name: no_low_health
+description: >
+  Stop letting the player's health run low. Labels the steps on which
+  health is 3 or less (of 9).
+env_id: CrafterReward-v1
+match_mode: any_step
+applies_to: matching_steps
+groups:
+  - name: low_health
+    conditions:
+      - {dim: health, op: "<=", value: 3}

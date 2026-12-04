@@ -1,0 +1,18 @@
+domain: LunarLander-v3
+notes: >
+  A lander descends toward a landing pad at the center of the ground, with
+  two legs below its body. An episode ends when the lander comes to rest,
+  when its body touches the ground (a crash), when it leaves the screen
+  (|x| >= 1), or after 1000 steps.
+actions: >
+  A single integer: 0 = do nothing, 1 = fire the left orientation engine,
+  2 = fire the main engine, 3 = fire the right orientation engine.
+features:
+  x: horizontal position, 0 at the center of the pad, -1 and 1 at the left and right edges of the screen.
+  y: height, 0 when the lander stands on the pad, about 1.4 at the start. Normalized by half the screen height.
+  vx: horizontal velocity, positive to the right (normalized units).
+  vy: vertical velocity, positive upward (normalized units).
+  angle: tilt of the lander in radians, 0 upright, positive when tilted counterclockwise (top toward the left).
+  angular_velocity: rate of tilt, positive counterclockwise (normalized units).
+  left_leg_contact: 1 while the left leg touches the ground, else 0.
+  right_leg_contact: 1 while the right leg touches the ground, else 0.
