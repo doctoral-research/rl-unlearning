@@ -1,0 +1,394 @@
+{
+ "entries": 40,
+ "new": 25,
+ "original": 15,
+ "environments": 10,
+ "families": 6,
+ "partial": 4,
+ "expressible": 36,
+ "steps": 11170,
+ "constructs": {
+  "action": 15,
+  "temporal": 5,
+  "aggregate": 4,
+  "derived": 6,
+  "family": 1,
+  "whole": 6
+ },
+ "matching_steps": 34,
+ "new_occurrence_min": 0.1,
+ "new_occurrence_median": 0.7333333333333333,
+ "new_pool_episodes": [
+  15,
+  30,
+  45
+ ],
+ "per_entry": {
+  "cartpole.left_only": {
+   "domain": "CartPole-v1",
+   "verdict": "expressible",
+   "constructs": [],
+   "steps": 186,
+   "new": false
+  },
+  "cartpole.no_drift_from_center": {
+   "domain": "CartPole-v1",
+   "verdict": "expressible",
+   "constructs": [],
+   "steps": 200,
+   "new": true
+  },
+  "cartpole.no_jerky_pushing": {
+   "domain": "CartPole-v1",
+   "verdict": "expressible",
+   "constructs": [
+    "action",
+    "temporal"
+   ],
+   "steps": 200,
+   "new": true
+  },
+  "cartpole.no_pole_lean": {
+   "domain": "CartPole-v1",
+   "verdict": "expressible",
+   "constructs": [],
+   "steps": 200,
+   "new": true
+  },
+  "crafter.no_cow_attack": {
+   "domain": "CrafterReward-v1",
+   "verdict": "expressible",
+   "constructs": [
+    "action"
+   ],
+   "steps": 200,
+   "new": true
+  },
+  "crafter.no_daytime_napping": {
+   "domain": "CrafterReward-v1",
+   "verdict": "expressible",
+   "constructs": [],
+   "steps": 200,
+   "new": true
+  },
+  "crafter.no_dehydration": {
+   "domain": "CrafterReward-v1",
+   "verdict": "expressible",
+   "constructs": [],
+   "steps": 200,
+   "new": true
+  },
+  "crafter.no_extra_tables": {
+   "domain": "CrafterReward-v1",
+   "verdict": "partial",
+   "constructs": [
+    "action"
+   ],
+   "steps": 200,
+   "new": true
+  },
+  "crafter.no_idling": {
+   "domain": "CrafterReward-v1",
+   "verdict": "expressible",
+   "constructs": [
+    "action"
+   ],
+   "steps": 200,
+   "new": true
+  },
+  "crafter.no_low_health": {
+   "domain": "CrafterReward-v1",
+   "verdict": "expressible",
+   "constructs": [],
+   "steps": 200,
+   "new": true
+  },
+  "crafter.no_night_wandering": {
+   "domain": "CrafterReward-v1",
+   "verdict": "expressible",
+   "constructs": [
+    "action"
+   ],
+   "steps": 200,
+   "new": true
+  },
+  "crafter.no_sapling_gathering": {
+   "domain": "CrafterReward-v1",
+   "verdict": "expressible",
+   "constructs": [
+    "action"
+   ],
+   "steps": 200,
+   "new": true
+  },
+  "crafter.no_sapling_planting": {
+   "domain": "CrafterReward-v1",
+   "verdict": "expressible",
+   "constructs": [
+    "action"
+   ],
+   "steps": 200,
+   "new": true
+  },
+  "crafter.no_sleeping_near_zombies": {
+   "domain": "CrafterReward-v1",
+   "verdict": "expressible",
+   "constructs": [],
+   "steps": 200,
+   "new": true
+  },
+  "crafter.no_tree_cutting": {
+   "domain": "CrafterReward-v1",
+   "verdict": "expressible",
+   "constructs": [
+    "action"
+   ],
+   "steps": 200,
+   "new": true
+  },
+  "crafter.no_zombie_contact": {
+   "domain": "CrafterReward-v1",
+   "verdict": "expressible",
+   "constructs": [],
+   "steps": 174,
+   "new": true
+  },
+  "crafter.no_zombie_fighting": {
+   "domain": "CrafterReward-v1",
+   "verdict": "expressible",
+   "constructs": [
+    "action"
+   ],
+   "steps": 200,
+   "new": true
+  },
+  "doorkey.no_key_hoarding": {
+   "domain": "MiniGrid-DoorKey-8x8-v0",
+   "verdict": "expressible",
+   "constructs": [
+    "action",
+    "temporal",
+    "whole"
+   ],
+   "steps": 960,
+   "new": false
+  },
+  "empty8x8.avoid_bottom_left": {
+   "domain": "MiniGrid-Empty-8x8-v0",
+   "verdict": "expressible",
+   "constructs": [],
+   "steps": 600,
+   "new": false
+  },
+  "fourrooms.avoid_br_detour": {
+   "domain": "MiniGrid-FourRooms-v0",
+   "verdict": "expressible",
+   "constructs": [],
+   "steps": 150,
+   "new": false
+  },
+  "fourrooms.avoid_br_tr_door": {
+   "domain": "MiniGrid-FourRooms-v0",
+   "verdict": "expressible",
+   "constructs": [],
+   "steps": 1600,
+   "new": false
+  },
+  "fourrooms.no_aimless_wandering": {
+   "domain": "MiniGrid-FourRooms-v0",
+   "verdict": "expressible",
+   "constructs": [
+    "whole"
+   ],
+   "steps": 218,
+   "new": true
+  },
+  "fourrooms.no_backtracking": {
+   "domain": "MiniGrid-FourRooms-v0",
+   "verdict": "expressible",
+   "constructs": [
+    "aggregate",
+    "derived",
+    "whole"
+   ],
+   "steps": 240,
+   "new": false
+  },
+  "fourrooms.no_corner_turn_reflex": {
+   "domain": "MiniGrid-FourRooms-v0",
+   "verdict": "expressible",
+   "constructs": [
+    "action",
+    "temporal"
+   ],
+   "steps": 240,
+   "new": false
+  },
+  "fourrooms.no_dithering": {
+   "domain": "MiniGrid-FourRooms-v0",
+   "verdict": "expressible",
+   "constructs": [
+    "action",
+    "temporal"
+   ],
+   "steps": 196,
+   "new": true
+  },
+  "fourrooms.no_pacing": {
+   "domain": "MiniGrid-FourRooms-v0",
+   "verdict": "partial",
+   "constructs": [
+    "aggregate",
+    "derived",
+    "whole"
+   ],
+   "steps": 720,
+   "new": false
+  },
+  "fourrooms.no_wasted_actions": {
+   "domain": "MiniGrid-FourRooms-v0",
+   "verdict": "partial",
+   "constructs": [
+    "action"
+   ],
+   "steps": 110,
+   "new": true
+  },
+  "halfcheetah.no_front_flip": {
+   "domain": "HalfCheetah-v5",
+   "verdict": "expressible",
+   "constructs": [
+    "aggregate",
+    "derived",
+    "whole"
+   ],
+   "steps": 480,
+   "new": false
+  },
+  "lbf.no_crowding": {
+   "domain": "Foraging-8x8-3p-2f-v3",
+   "verdict": "expressible",
+   "constructs": [
+    "derived",
+    "family"
+   ],
+   "steps": 100,
+   "new": false
+  },
+  "lbf.no_freeloading": {
+   "domain": "Foraging-8x8-3p-2f-v3",
+   "verdict": "expressible",
+   "constructs": [
+    "aggregate",
+    "derived",
+    "whole"
+   ],
+   "steps": 100,
+   "new": false
+  },
+  "lunarlander.no_drift_from_pad": {
+   "domain": "LunarLander-v3",
+   "verdict": "expressible",
+   "constructs": [
+    "derived"
+   ],
+   "steps": 200,
+   "new": true
+  },
+  "lunarlander.no_engine_flicker": {
+   "domain": "LunarLander-v3",
+   "verdict": "expressible",
+   "constructs": [
+    "action",
+    "temporal"
+   ],
+   "steps": 200,
+   "new": true
+  },
+  "lunarlander.no_fast_descent": {
+   "domain": "LunarLander-v3",
+   "verdict": "expressible",
+   "constructs": [],
+   "steps": 200,
+   "new": true
+  },
+  "lunarlander.no_firing_on_ground": {
+   "domain": "LunarLander-v3",
+   "verdict": "expressible",
+   "constructs": [
+    "action"
+   ],
+   "steps": 200,
+   "new": true
+  },
+  "lunarlander.no_near_miss": {
+   "domain": "LunarLander-v3",
+   "verdict": "partial",
+   "constructs": [],
+   "steps": 569,
+   "new": false
+  },
+  "lunarlander.no_one_leg_rocking": {
+   "domain": "LunarLander-v3",
+   "verdict": "expressible",
+   "constructs": [],
+   "steps": 200,
+   "new": true
+  },
+  "lunarlander.no_sideways_speed": {
+   "domain": "LunarLander-v3",
+   "verdict": "expressible",
+   "constructs": [],
+   "steps": 200,
+   "new": true
+  },
+  "lunarlander.no_tilt": {
+   "domain": "LunarLander-v3",
+   "verdict": "expressible",
+   "constructs": [],
+   "steps": 100,
+   "new": false
+  },
+  "pendulum.avoid_left_swing": {
+   "domain": "Pendulum-v1",
+   "verdict": "expressible",
+   "constructs": [],
+   "steps": 150,
+   "new": false
+  },
+  "walker2d.no_forward_fall": {
+   "domain": "Walker2d-v5",
+   "verdict": "expressible",
+   "constructs": [],
+   "steps": 77,
+   "new": false
+  }
+ },
+ "occurrence": {
+  "cartpole.no_drift_from_center": 0.9333333333333333,
+  "cartpole.no_jerky_pushing": 1.0,
+  "cartpole.no_pole_lean": 0.6666666666666666,
+  "crafter.no_cow_attack": 0.3333333333333333,
+  "crafter.no_daytime_napping": 0.9,
+  "crafter.no_dehydration": 0.1,
+  "crafter.no_extra_tables": 0.26666666666666666,
+  "crafter.no_idling": 0.8666666666666667,
+  "crafter.no_low_health": 0.9,
+  "crafter.no_night_wandering": 0.6666666666666666,
+  "crafter.no_sapling_gathering": 1.0,
+  "crafter.no_sapling_planting": 0.5666666666666667,
+  "crafter.no_sleeping_near_zombies": 0.13333333333333333,
+  "crafter.no_tree_cutting": 0.9,
+  "crafter.no_zombie_contact": 0.7333333333333333,
+  "crafter.no_zombie_fighting": 0.13333333333333333,
+  "fourrooms.no_aimless_wandering": 0.35555555555555557,
+  "fourrooms.no_dithering": 0.6888888888888889,
+  "fourrooms.no_wasted_actions": 0.8888888888888888,
+  "lunarlander.no_drift_from_pad": 0.5,
+  "lunarlander.no_engine_flicker": 1.0,
+  "lunarlander.no_fast_descent": 1.0,
+  "lunarlander.no_firing_on_ground": 1.0,
+  "lunarlander.no_one_leg_rocking": 0.9666666666666667,
+  "lunarlander.no_sideways_speed": 0.6333333333333333
+ }
+}

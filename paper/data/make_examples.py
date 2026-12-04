@@ -24,6 +24,8 @@ import yaml
 
 RT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RT / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from paper_corpus import in_paper, paper_round  # noqa: E402,F401
 from scenarios.corpus import (load_corpus, resolve_views,          # noqa: E402
                               register_contrib_providers, EXPRESSIBLE,
                               PARTIAL, INEXPRESSIBLE)
@@ -33,7 +35,9 @@ warnings.filterwarnings("ignore")
 GEN = RT / "paper/generated"
 GEN.mkdir(exist_ok=True)
 register_contrib_providers()
+# The whole corpus: the views table and the gallery cover all 40 behaviors.
 ENTRIES = sorted(load_corpus(str(RT / "benchmark/behaviours")), key=lambda e: e.id)
+assert len(ENTRIES) == 40
 BYID = {e.id: e for e in ENTRIES}
 MEAS = json.loads((RT / "paper/data/measurements.json").read_text())
 FID = {r["entry"]: r for r in MEAS["corpus"]["fidelity"]}
@@ -160,37 +164,43 @@ def panel(eid, letter, width, omit, size):
 fig = [r"\begin{figure}[t]", r"\centering",
        panel(*PANELS[0]), r"\hfill", panel(*PANELS[1]), r"\\[6pt]",
        panel(*PANELS[2]),
-       r"\caption{Three formalisations from the corpus, each under the English "
-       r"description it was written for. \textbf{(a)} A derived feature that "
-       r"quantifies over the members of a family of agents, so one file serves "
-       r"any team size. \textbf{(b)} Two episode aggregates combined by "
-       r"arithmetic. \textbf{(c)} A nested temporal formula. The agent turns left "
-       r"inside the room, and was outside it one or two steps earlier, so the "
-       r"label falls on the turn at the crossing and not on later turns. "
-       r"Features are named, as in (a) and (b), or indexed with a "
+       r"\caption{Three formalizations from the corpus, each shown under the "
+       r"natural-language description it was written for. \textbf{(a)} A derived "
+       r"feature that quantifies over the members of a family of agents, so that "
+       r"the same file can be used for any team size. \textbf{(b)} Two episode "
+       r"aggregates combined by arithmetic. \textbf{(c)} A nested temporal formula "
+       r"that holds when the agent turns left inside the room and was outside the "
+       r"room one or two steps earlier. As a result, the label falls on the turn "
+       r"at the crossing and not on later turns inside the room. A scenario refers "
+       r"to features by name, as in (a) and (b), or by index with a "
        r"\texttt{dim\_name} that the validator checks against the bound view, as "
-       r"in (c). Comments and the \texttt{name} and \texttt{description} fields "
-       r"are omitted, and (c) also omits a state-level group that serves "
-       r"evaluation only. Appendix~\ref{app:gallery} lists every formalisation.}",
+       r"in (c). We omit comments and the \texttt{name} and \texttt{description} "
+       r"fields. In (c), we also omit a state-level group that is used only for "
+       r"evaluation. Appendix~\ref{app:gallery} lists all formalizations.}",
        r"\label{fig:examples}", r"\end{figure}"]
 (GEN / "examples.tex").write_text("\n".join(fig) + "\n")
 
 # ------------------------------------------------------------- views table
+def _or_list(xs):
+    return ", ".join(xs[:-1]) + " or " + xs[-1]
+
+
 A: list[str] = []
 domains = sorted({e.domain for e in ENTRIES})
 views = resolve_views(domains)
 A.append(r"\section{Feature views}" + "\n" + r"\label{app:views}" + "\n")
 A.append(
-    "Table~\\ref{tab:views} lists the view each environment of the corpus "
-    "resolves to, with its provenance and the names a scenario may use. The "
-    "MiniGrid and MuJoCo views are introspected from the environment, the "
-    "level-based foraging view from its \\texttt{info} and environment "
-    "state, and the classic-control and Box2D views come from hand-registered "
-    "tables. Feature types are " + ", ".join(sorted({t for v in views.values()
-                                                    for t in v.dtypes}))
-    + ".\n")
+    "Table~\\ref{tab:views} lists the view that each environment of the "
+    "corpus resolves to, together with its provenance and the feature names "
+    "that a scenario may use. We introspect the MiniGrid, MuJoCo and Crafter "
+    "views from the environment and the level-based foraging view from its "
+    "\\texttt{info} dictionary and environment state. The classic-control and "
+    "Box2D views come from hand-registered tables. The type of a feature ("
+    + _or_list(sorted({t for v in views.values() for t in v.dtypes}))
+    + ") determines which comparisons the validator accepts without a "
+    "warning.\n")
 A.append(r"\begin{table}[h]\centering\footnotesize")
-A.append(r"\caption{Resolved feature views. MiniGrid's three environments share one view.}")
+A.append(r"\caption{Resolved feature views. The three MiniGrid environments share one view.}")
 A.append(r"\label{tab:views}")
 A.append(r"\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.5cm}lr>{\raggedright\arraybackslash}p{6.4cm}@{}}\toprule")
 A.append(r"Environment & Provenance & $n$ & Features \\ \midrule")
@@ -207,24 +217,42 @@ for d in domains:
              + ", ".join(tt(n) for n in v.names) + r" \\")
 A.append(r"\bottomrule\end{tabular}\end{table}" + "\n")
 
+# The documentation of one view, printed from the file we release.
+from scenarios.viewdocs import check_docs_match_view, load_view_docs  # noqa: E402
+VIEW_DOCS = load_view_docs(RT)
+for d in domains:
+    check_docs_match_view(VIEW_DOCS[d], views[d])
+assert {v.provenance for v in views.values()} >= {"auto:minigrid", "auto:mujoco", "auto:crafter",
+                                                  "auto:lbf", "declared:table"}
+assert len(domains) == 10
+A.append(
+    f"We document the view of each of the {len(domains)} environments with one line per "
+    "feature, a description of the environment's layout and the encoding of "
+    "its actions, and release the documentation files with the corpus. Our "
+    "tooling checks that each file documents exactly the features of its "
+    "view, in the view's order.\n")
+
 # ---------------------------------------------------------------- gallery
-A.append(r"\section{Every formalisation}" + "\n" + r"\label{app:gallery}" + "\n")
+A.append(r"\section{The formalizations}" + "\n" + r"\label{app:gallery}" + "\n")
 formalised = [e for e in ENTRIES if e.scenario_ref]
 in_set = [e for e in formalised if e.id in FID]
 A.append(
-    f"The {len(in_set)} formalisations of the corpus, each under its "
-    "description, environment and verdict, with $\\kappa$ against the "
-    "reference labels. Listings are the scenario files with comments "
-    "and the \\texttt{name}, \\texttt{description}, \\texttt{version} and "
-    "\\texttt{env\\_id} fields removed. Two behaviours, "
-    "\\texttt{lunarlander.no\\_near\\_miss} and \\texttt{lunarlander.no\\_tilt}, "
-    "share one file: the near miss is approximated by the tilt.\n")
+    f"This section lists the {len(in_set)} formalizations of the corpus. "
+    "Each listing is shown under its description, environment and verdict, "
+    "together with the mean $\\kappa$ of the formalization against the five "
+    "annotators (Section~\\ref{sec:readers}). We removed "
+    "comments and the \\texttt{name}, \\texttt{description}, "
+    "\\texttt{version} and \\texttt{env\\_id} fields from the scenario "
+    "files. Two behaviors, \\texttt{lunarlander.no\\_near\\_miss} and "
+    "\\texttt{lunarlander.no\\_tilt}, share one file, which approximates "
+    "the near miss by the tilt.\n")
 
 
 def gallery_item(e):
     doc, path = scenario_doc(e)
     k = FID.get(e.id)
-    kv = 0.0 if k and abs(k["kappa"]) < 0.005 else (k["kappa"] if k else None)
+    kf = k["kappa_formalization"] if k else None
+    kv = 0.0 if k and abs(kf) < 0.005 else kf
     kap = f", $\\kappa={kv:.2f}$" if k else ", never observed"
     A.append(r"\par\medskip\noindent" + f"{tt(e.id)} ({esc(e.domain)}, "
              f"{VERDICT[e.verdict]}{kap})\\\\")
@@ -249,7 +277,7 @@ def cond(dim, op, value):
 
 
 CASES = [
-    ("A feature the view does not have",
+    ("A feature that the view does not have",
      dict(match_mode="any_step", applies_to="matching_steps",
           groups=[cond("agent_position", ">", 9.5)])),
     ("Ordering a categorical feature",
@@ -269,21 +297,29 @@ CASES = [
     ("A trajectory-level mode without a declared scope",
      dict(match_mode="proportion", match_threshold=0.2,
           groups=[cond("agent_x", ">", 9.5)])),
-    ("An existential formula labelling steps",
+    ("An existential formula that labels steps",
      dict(match_mode="temporal", applies_to="matching_steps",
           temporal={"eventually": cond("agent_x", ">", 9.5)})),
 ]
 A.append(r"\section{Validator messages}" + "\n" + r"\label{app:validator}" + "\n")
 A.append(
-    "Each faulty scenario below is a minimal FourRooms scenario bound to the "
-    f"\\texttt{{{fr.provenance}}} view, with one defect. The messages are the "
-    "validator's output, verbatim. Informational notes are omitted.\n")
+    "Each scenario below is a minimal FourRooms scenario, bound to the "
+    f"\\texttt{{{fr.provenance}}} view, that contains one defect. We print "
+    "the errors and warnings of the validator verbatim and omit its "
+    "informational notes.\n")
 A.append(r"\begin{itemize}\setlength{\itemsep}{3pt}")
+# The appendix shows three of the cases. All of them are still run, so a
+# change to the validator that breaks any case fails the build.
+SHOWN = ("A threshold outside the feature's range", "Contradictory conditions",
+         "An existential formula that labels steps")
+assert set(SHOWN) <= {t for t, _ in CASES}
 for title, extra in CASES:
     doc = dict(BASE, **extra)
     rep = validate_scenario_dict(doc, view=fr)
     issues = [i for i in rep.issues if i.severity in ("error", "warning")]
     assert issues, title
+    if title not in SHOWN:
+        continue
     shown = {k: v for k, v in extra.items()}
     A.append(f"\\item \\emph{{{title}.}}")
     A.append(LST)
@@ -295,5 +331,35 @@ for title, extra in CASES:
         A.append(f"\\textbf{{{i.severity}}} \\texttt{{{esc(i.code)}}}:\\\\"
                  f"{{\\raggedright\\footnotesize\\ttfamily {esc(i.message)}\\par}}")
 A.append(r"\end{itemize}" + "\n")
+
+# The preview that Section 3.3 quotes, computed on the entry's recorded
+# episodes, not typed.
+from scenarios.preview import label_preview  # noqa: E402
+door = BYID["fourrooms.avoid_br_tr_door"]
+door_view = views[door.domain]
+door_doc = yaml.safe_load((RT / door.labels_ref).read_text())
+assert door_doc["features"] == list(door_view.names)
+door_eps = [{"features": [[float(s[n]) for n in door_doc["features"]]
+                          for s in ep["steps"]],
+             "actions": [s.get("action") for s in ep["steps"]]}
+            for ep in door_doc["episodes"]]
+preview = label_preview(door.load_scenario(RT, view=door_view), door_eps,
+                        door_view)
+assert preview.startswith("Selected 4 of 1600 steps")
+assert "in 2 of 20 episodes" in preview and "agent_x: 14..15" in preview
+A.append(r"\paragraph{Preview.}")
+A.append(
+    "The preview reports what a scenario selects on recorded episodes. For "
+    "our formalization of \\texttt{fourrooms.avoid\\_br\\_tr\\_door}, on the "
+    f"{len(door_eps)} recorded episodes of that entry, it reads as follows "
+    "(verbatim). The selected steps lie at \\texttt{agent\\_x} 14 to 15 in "
+    "two episodes, whereas the documentation of the view states that the "
+    "doorways move between episodes.\n")
+A.append(r"\noindent\begin{minipage}{\linewidth}")
+A.append(r"\begin{lstlisting}[language=,aboveskip=2pt,belowskip=2pt,"
+         r"basicstyle=\ttfamily\scriptsize]")
+A.append(preview)
+A.append(r"\end{lstlisting}")
+A.append(r"\end{minipage}" + "\n")
 (GEN / "appendix_language.tex").write_text("\n".join(A) + "\n")
 print("wrote examples.tex and appendix_language.tex")

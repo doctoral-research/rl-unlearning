@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering
+\caption{The 40 behaviors by environment. \emph{New}: behaviors of our trained agents added to the corpus of 15 (Section~\ref{sec:corpus}). \emph{Steps}: recorded steps that carry labels. The last six columns count the formalizations that use each construct: a condition on the action, a temporal formula, an episode aggregate, a derived feature, a quantifier over a family of agents, and labels on whole episodes (\texttt{whole\_trajectory}).}
+\label{tab:corpus40}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrrrrrrrrr@{}}
+\toprule
+Family & Environment & Behav. & New & Steps & Action & Temp. & Aggr. & Derived & Family & Whole \\
+\midrule
+MiniGrid & DoorKey & 1 & -- & 960 & 1 & 1 & -- & -- & -- & 1 \\
+ & Empty & 1 & -- & 600 & -- & -- & -- & -- & -- & -- \\
+ & FourRooms & 8 & 3 & 3{,}474 & 3 & 2 & 2 & 2 & -- & 3 \\
+Classic control & CartPole & 4 & 3 & 786 & 1 & 1 & -- & -- & -- & -- \\
+ & Pendulum & 1 & -- & 150 & -- & -- & -- & -- & -- & -- \\
+Box2D & LunarLander & 8 & 6 & 1{,}869 & 2 & 1 & -- & 1 & -- & -- \\
+MuJoCo & HalfCheetah & 1 & -- & 480 & -- & -- & 1 & 1 & -- & 1 \\
+ & Walker2d & 1 & -- & 77 & -- & -- & -- & -- & -- & -- \\
+Multi-agent & Foraging & 2 & -- & 200 & -- & -- & 1 & 2 & 1 & 1 \\
+Crafter & Crafter & 13 & 13 & 2{,}574 & 8 & -- & -- & -- & -- & -- \\
+\midrule
+All &  & 40 & 25 & 11{,}170 & 15 & 5 & 4 & 6 & 1 & 6 \\
+\bottomrule
+\end{tabular}
+\end{table}

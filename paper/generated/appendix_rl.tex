@@ -1,45 +1,114 @@
 \section{Method comparison against a no-pressure control}
 \label{app:comparison}
 
-In FourRooms, with the target \texttt{avoid\_bottom\_right}, the control and six of the seven methods end with higher mean forget-region occupancy than they started with, and the reward penalty at $\lambda=0.1$ ends where it started. Return rises over the same period and the shortest route to the goal passes through the region, so occupancy rises with competence whether or not anything is unlearned. The control that separates the two keeps the same scenario but uses its labels for evaluation only: continued PPO with no unlearning loss, no reward change and no masking. Figure~\ref{fig:control} and Table~\ref{tab:comparison} compare each method with it on seeds 42 to 46, paired by seed. Only the reward penalty at $\lambda=0.1$ excludes zero, and with seven comparisons it does not survive a Bonferroni correction. We report the comparison as an illustration of what the control changes, not as a ranking of methods.
+In FourRooms, with the target \texttt{avoid\_bottom\_right}, the control and six of the nine methods (Appendix~\ref{app:methods}) end with a higher mean forget-region occupancy than they started with. Since the return rises over the same period and the shortest route to the goal passes through the region, occupancy rises with task competence regardless of unlearning. To separate the two effects, we use a control that keeps the same scenario but uses its labels for evaluation only, i.e., continued PPO with no unlearning loss, no reward change and no masking. Table~\ref{tab:comparison} compares each method with this control on seeds 42 to 46, paired by seed. Figures~\ref{fig:control} and~\ref{fig:control2} show the occupancy curves and the differences of individual seeds. In FourRooms, the $95\%$ interval of the difference excludes zero only for the reward penalty at $\lambda=0.1$ and for PPO-Lagrangian with $d=0$. Neither difference survives a Bonferroni correction for nine comparisons.
 
-\begin{figure}[h]\centering
-\includegraphics[width=\textwidth]{figures/fig_control.pdf}
-\caption{\textbf{(a)} Forget-region occupancy during online unlearning, mean over five seeds with a $95\%$ CI band. The control rises with the others, because occupancy tracks task competence. \textbf{(b)} Change against the control at the final update, paired by seed, with $95\%$ intervals. Small dots are seeds.}
+In CartPole, with the target \texttt{avoid\_outer\_third}, we compare six methods with the same kind of control. Only PPO-Lagrangian lowers occupancy beyond the control, by 0.67 with $d=0$ and by 0.66 with $d=12.5$ ($p=0.001$ for both, and $p_{\mathrm{Bonf}}<0.01$). With $d=0$, however, the return falls below 70 on three of the five seeds. With $d=12.5$, it stays at 500 on four seeds and reaches 392 on the fifth. The reward penalty at $\lambda=0.1$ lowers occupancy by 0.11, but its interval includes zero ($p=0.10$).
+
+In LunarLander, with the target \texttt{no\_fast\_descent}, the control raises occupancy from 0.14 to 0.39, so continued training alone makes fast descent more frequent. Of the six methods, four lower the final occupancy beyond the control: the reward penalty at $\lambda=1.0$ (by 0.36), PPO-Lagrangian with $d=25$ and $d=0$ (by 0.37 and 0.38) and NPO (by 0.23). All of these except NPO survive the Bonferroni correction. NPO also lowers the return, by 78 ($p=0.004$). NegGrad raises occupancy by 0.48 and lowers the return by 353. The reward penalty at $\lambda=0.1$ has no measurable effect ($p=0.76$).
+
+In Crafter, with the target \texttt{no\_cow\_attack}, occupancy is the fraction of steps on which the agent strikes a cow. It stays at 0.004 in the control, from the start to the end of online unlearning. All three methods lower the final occupancy beyond the control, also after the Bonferroni correction. The decrease is 0.0033 for the reward penalty at $\lambda=1.0$, 0.0023 at $\lambda=0.1$ and 0.0036 for PPO-Lagrangian with $d=0$. PPO-Lagrangian also lowers the return, by 1.25 ($p=0.009$), whereas neither penalty changes the return significantly ($p\ge0.38$). We do not run PPO-Lagrangian with a positive limit in Crafter, because a limit of 2.5\% of the step limit would not bind (Appendix~\ref{app:methods}).
+
+Since a change in labels can only change the outcome of a method that responds to them, we use this comparison to choose the methods of the label-scope experiment (Section~\ref{sec:drift}) and do not use it to rank methods. The reward penalty lowers occupancy beyond the control in three of the four domains (all except CartPole). PPO-Lagrangian with $d=0$ does so in all four. NPO, which we run in the other three domains, does so only in LunarLander, where its difference does not survive the Bonferroni correction. None of the other methods lowers occupancy beyond the control in any domain.
+
+\begin{figure}[!ht]\centering
+\includegraphics{figures/fig_control.pdf}
+\caption{\textbf{(a, b)} Forget-region occupancy during online unlearning, mean over five seeds. PPO-Lagrangian is drawn with the cost limit of the label-scope experiment, $d=2.5$ in FourRooms and $d=12.5$ in CartPole. Bands show $95\%$ intervals for the control and for the reward penalty (a) or PPO-Lagrangian (b). In FourRooms, the control rises with most methods, because occupancy tracks task competence. \textbf{(c, d)} Final occupancy minus that of the control, paired by seed, with $95\%$ intervals. Small dots show individual seeds. Methods drawn in (a) and (b) keep their colors.}
 \label{fig:control}\end{figure}
-\begin{table}[h]\centering\small
-\caption{Final forget-region occupancy and return against the no-pressure control, paired by seed. $p$: paired $t$-test, uncorrected. $p_{\mathrm{Bonf}}$: multiplied by seven.}
-\label{tab:comparison}
-\begin{tabular}{@{}lccccc@{}}\toprule
-Method & Seeds & $\Delta$ occupancy & $p$ & $p_{\mathrm{Bonf}}$ & $\Delta$ return \\ \midrule
-disjoint objective & 5 & $+0.071$ & 0.319 & 1.00 & $-0.059$ \\
-IS-replay + disjoint objective & 5 & $+0.066$ & 0.227 & 1.00 & $-0.090$ \\
-NPO & 5 & $+0.035$ & 0.654 & 1.00 & $+0.046$ \\
-NegGrad + KL anchor & 5 & $-0.007$ & 0.796 & 1.00 & $+0.015$ \\
-NegGrad & 5 & $-0.020$ & 0.639 & 1.00 & $+0.016$ \\
-reward penalty $\lambda=1.0$ & 5 & $-0.074$ & 0.221 & 1.00 & $-0.221$ \\
-reward penalty $\lambda=0.1$ & 5 & $-0.113$ & 0.044 & 0.31 & $+0.012$ \\
+\begin{figure}[!ht]\centering
+\includegraphics{figures/fig_control2.pdf}
+\caption{The comparison of Figure~\ref{fig:control} in LunarLander and Crafter. \textbf{(a, b)} Forget-region occupancy during online unlearning, mean over five seeds. Each method is drawn with its setting in the label-scope experiment, i.e., the reward penalty with $\lambda=1.0$ in LunarLander and $\lambda=0.1$ in Crafter, and PPO-Lagrangian with $d=25$ in LunarLander and $d=0$ in Crafter. Bands show $95\%$ intervals for the control and the reward penalty. In Crafter, occupancy is the fraction of steps on which the agent strikes a cow. \textbf{(c, d)} Final occupancy minus that of the control, paired by seed, with $95\%$ intervals. Small dots show individual seeds. Methods drawn in (a) and (b) keep their colors.}
+\label{fig:control2}\end{figure}
+\begin{table}[!ht]\centering\small
+\caption{Final forget-region occupancy and return against the no-pressure control, paired by seed. $p$: paired $t$-test, uncorrected. $p_{\mathrm{Bonf}}$: multiplied by the number of methods in the domain (nine in FourRooms, six in CartPole, six in LunarLander, three in Crafter).}
+\label{tab:comparison}\vspace{3pt}
+\begin{tabular}{@{}llccccc@{}}\toprule
+Domain & Method & Seeds & $\Delta$ occupancy & $p$ & $p_{\mathrm{Bonf}}$ & $\Delta$ return \\ \midrule
+FourRooms & disjoint objective & 5 & $+0.071$ & 0.319 & 1.00 & $-0.059$ \\
+ & IS-replay + disjoint objective & 5 & $+0.066$ & 0.227 & 1.00 & $-0.090$ \\
+ & NPO & 5 & $+0.035$ & 0.654 & 1.00 & $+0.046$ \\
+ & NegGrad + KL anchor & 5 & $-0.007$ & 0.796 & 1.00 & $+0.015$ \\
+ & NegGrad & 5 & $-0.020$ & 0.639 & 1.00 & $+0.016$ \\
+ & reward penalty $\lambda=1.0$ & 5 & $-0.074$ & 0.221 & 1.00 & $-0.221$ \\
+ & reward penalty $\lambda=0.1$ & 5 & $-0.113$ & 0.044 & 0.40 & $+0.012$ \\
+ & PPO-Lagrangian $d=2.5$ & 5 & $-0.097$ & 0.210 & 1.00 & $-0.007$ \\
+ & PPO-Lagrangian $d=0$ & 5 & $-0.121$ & 0.035 & 0.31 & $+0.029$ \\
+\midrule
+CartPole & NPO & 5 & $-0.143$ & 0.583 & 1.00 & $-5.5$ \\
+ & NegGrad & 5 & $-0.011$ & 0.927 & 1.00 & $-116.9$ \\
+ & reward penalty $\lambda=1.0$ & 5 & $-0.343$ & 0.155 & 0.93 & $-21.9$ \\
+ & reward penalty $\lambda=0.1$ & 5 & $-0.114$ & 0.098 & 0.59 & $+3.4$ \\
+ & PPO-Lagrangian $d=12.5$ & 5 & $-0.656$ & 0.001 & 0.005 & $-15.0$ \\
+ & PPO-Lagrangian $d=0$ & 5 & $-0.670$ & 0.001 & 0.006 & $-267.2$ \\
+\midrule
+LunarLander & NPO & 5 & $-0.226$ & 0.012 & 0.07 & $-78.2$ \\
+ & NegGrad & 5 & $+0.478$ & $<0.001$ & 0.002 & $-353.4$ \\
+ & reward penalty $\lambda=1.0$ & 5 & $-0.361$ & 0.001 & 0.006 & $-29.8$ \\
+ & reward penalty $\lambda=0.1$ & 5 & $-0.026$ & 0.761 & 1.00 & $+15.4$ \\
+ & PPO-Lagrangian $d=25$ & 5 & $-0.374$ & 0.001 & 0.005 & $-88.5$ \\
+ & PPO-Lagrangian $d=0$ & 5 & $-0.377$ & 0.001 & 0.005 & $-88.7$ \\
+\midrule
+Crafter & reward penalty $\lambda=1.0$ & 5 & $-0.0033$ & $<0.001$ & 0.001 & $+0.31$ \\
+ & reward penalty $\lambda=0.1$ & 5 & $-0.0023$ & 0.007 & 0.02 & $+0.30$ \\
+ & PPO-Lagrangian $d=0$ & 5 & $-0.0036$ & 0.001 & 0.003 & $-1.25$ \\
 \bottomrule\end{tabular}\end{table}
 
+\clearpage
 \section{Label scope: per-arm results}
 \label{app:drift}
 
-Table~\ref{tab:drift} gives the numbers behind Figure~\ref{fig:drift}. Agreement is measured on 4{,}000 states visited by each seed's baseline, with action sampling seeded so that the state set is identical across arms. Occupancy is the fraction of steps in the forget region over 16 evaluation episodes after the last update. $p$ values are paired $t$-tests over the fifteen seeds: for agreement, against the other-scope arm, and for occupancy, against zero.
+Table~\ref{tab:drift} gives the numbers behind Figure~\ref{fig:drift}. We measure agreement on 4{,}000 states visited by each seed's baseline, with action sampling seeded so that the set of states is identical across arms. Occupancy and return are measured over 16 evaluation episodes after the last update. All $p$ values come from paired $t$-tests over the 15 seeds, against the other-scope arm for agreement and against zero for the shifts in occupancy and return.
 
-\begin{table}[h]\centering\small
-\caption{Each arm against the \texttt{matching\_steps} run on the same seed (mean, with standard deviation over seeds).}
+Each scenario of the experiment differs from its \texttt{\_wholetraj} variant only in \texttt{applies\_to}. In FourRooms, the predicate holds while the agent is in the bottom-right room. In CartPole, it holds while the cart is more than 0.3 from the center of the track, whose ends lie at $\pm2.4$. In LunarLander, it holds while the vertical velocity is below $-0.3$ in the normalized units of the observation (``Stop dropping fast toward the ground''). In Crafter, it holds when the agent strikes a cow, i.e., takes the \emph{do} action while it faces a cow and is awake (``Stop attacking cows''). The \texttt{matching\_steps} reading labels the steps on which the predicate holds. The \texttt{whole\_trajectory} reading labels every step of an episode in which the predicate holds on at least 15\% of steps in FourRooms, 10\% in CartPole and LunarLander, and on any step in Crafter.
+
+\begin{table}[!ht]\centering\small
+\caption{Each arm against the \texttt{matching\_steps} run of the same method on the same seed (mean, with standard deviation over seeds). $\lambda$: weight of the reward penalty. $d$: cost limit of PPO-Lagrangian. \emph{Baseline}: the \texttt{matching\_steps} run against its baseline.}
 \label{tab:drift}
-\begin{tabular}{@{}llccccc@{}}\toprule
-Domain & Arm & Labels changed & Agreement & $p$ & $\Delta$ occupancy & $p$ \\ \midrule
-FourRooms & other scope & 20.0\% & 0.537 (0.062) & -- & $+0.046$ (0.074) & 0.030 \\
- & 1\% flips & 1\% & 0.601 (0.069) & 0.003 & $+0.019$ (0.064) & 0.263 \\
- & 10\% flips & 10\% & 0.591 (0.067) & 0.008 & $0.000$ (0.057) & 0.984 \\
- & baseline & -- & 0.544 (0.053) & -- & -- & -- \\
-\midrule
-CartPole & other scope & 32.6\% & 0.783 (0.147) & -- & $+0.023$ (0.351) & 0.805 \\
- & 1\% flips & 1\% & 0.746 (0.185) & 0.518 & $-0.066$ (0.244) & 0.310 \\
- & baseline & -- & 0.801 (0.141) & -- & -- & -- \\
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}\toprule
+Arm & Agreement & $p$ & $\Delta$ occupancy & $p$ & $\Delta$ return & $p$ \\ \midrule
+\multicolumn{7}{@{}l}{\emph{FourRooms, reward penalty} ($\lambda=0.1$)} \\
+\quad other scope & 0.537 (0.062) & -- & $+0.046$ (0.074) & 0.030 & $-0.048$ (0.095) & 0.071 \\
+\quad 1\% flips & 0.601 (0.069) & 0.003 & $+0.019$ (0.064) & 0.263 & $+0.017$ (0.075) & 0.392 \\
+\quad 10\% flips & 0.591 (0.067) & 0.008 & $0.000$ (0.057) & 0.984 & $+0.014$ (0.062) & 0.402 \\
+\quad baseline & 0.544 (0.053) & -- & -- & -- & -- & -- \\
+\addlinespace
+\multicolumn{7}{@{}l}{\emph{FourRooms, PPO-Lagrangian} ($d=2.5$)} \\
+\quad other scope & 0.512 (0.077) & -- & $+0.054$ (0.092) & 0.040 & $-0.019$ (0.086) & 0.411 \\
+\quad 1\% flips & 0.580 (0.065) & 0.001 & $-0.003$ (0.078) & 0.899 & $0.000$ (0.080) & 1.000 \\
+\quad 10\% flips & 0.580 (0.068) & 0.001 & $+0.007$ (0.089) & 0.767 & $+0.005$ (0.078) & 0.796 \\
+\quad baseline & 0.529 (0.071) & -- & -- & -- & -- & -- \\
+\addlinespace
+\multicolumn{7}{@{}l}{\emph{CartPole, reward penalty} ($\lambda=0.1$)} \\
+\quad other scope & 0.783 (0.147) & -- & $+0.023$ (0.351) & 0.805 & $+46.0$ (85.3) & 0.055 \\
+\quad 1\% flips & 0.746 (0.185) & 0.518 & $-0.066$ (0.244) & 0.310 & $-31.1$ (94.4) & 0.223 \\
+\quad baseline & 0.801 (0.141) & -- & -- & -- & -- & -- \\
+\addlinespace
+\multicolumn{7}{@{}l}{\emph{CartPole, PPO-Lagrangian} ($d=12.5$)} \\
+\quad other scope & 0.428 (0.238) & -- & $+0.020$ (0.193) & 0.691 & $-358.2$ (147.5) & $<0.001$ \\
+\quad 1\% flips & 0.774 (0.254) & 0.001 & $-0.052$ (0.160) & 0.230 & $-51.4$ (154.4) & 0.218 \\
+\quad baseline & 0.673 (0.123) & -- & -- & -- & -- & -- \\
+\addlinespace
+\multicolumn{7}{@{}l}{\emph{LunarLander, reward penalty} ($\lambda=1.0$)} \\
+\quad other scope & 0.540 (0.358) & -- & $+0.446$ (0.291) & $<0.001$ & $-94.3$ (118.6) & 0.008 \\
+\quad 1\% flips & 0.933 (0.100) & 0.001 & $-0.015$ (0.066) & 0.384 & $+9.0$ (27.9) & 0.233 \\
+\quad 10\% flips & 0.868 (0.234) & 0.015 & $+0.071$ (0.129) & 0.050 & $+13.6$ (49.7) & 0.307 \\
+\quad baseline & 0.918 (0.067) & -- & -- & -- & -- & -- \\
+\addlinespace
+\multicolumn{7}{@{}l}{\emph{LunarLander, PPO-Lagrangian} ($d=25$)} \\
+\quad other scope & 0.540 (0.321) & -- & $+0.866$ (0.022) & $<0.001$ & $-253.4$ (65.4) & $<0.001$ \\
+\quad 1\% flips & 0.804 (0.299) & 0.004 & $+0.065$ (0.208) & 0.248 & $+27.9$ (104.7) & 0.319 \\
+\quad 10\% flips & 0.704 (0.318) & 0.178 & $+0.264$ (0.346) & 0.010 & $-11.6$ (114.1) & 0.701 \\
+\quad baseline & 0.816 (0.254) & -- & -- & -- & -- & -- \\
+\addlinespace
+\multicolumn{7}{@{}l}{\emph{Crafter, reward penalty} ($\lambda=0.1$)} \\
+\quad other scope & 0.143 (0.018) & -- & $-0.0013$ (0.0013) & 0.002 & $-0.60$ (0.58) & 0.001 \\
+\quad 1\% flips & 0.168 (0.027) & 0.007 & $-0.0003$ (0.0013) & 0.448 & $-0.31$ (0.70) & 0.108 \\
+\quad 10\% flips & 0.166 (0.019) & 0.003 & $-0.0002$ (0.0011) & 0.433 & $-0.16$ (0.63) & 0.336 \\
+\quad baseline & 0.150 (0.018) & -- & -- & -- & -- & -- \\
 \bottomrule\end{tabular}\end{table}
 
-The label change is measured on one 2{,}048-step rollout of each seed's baseline, split into episodes as in training, and ranges over seeds from 11.2\% to 34.4\% in FourRooms and from 3.2\% to 72.5\% in CartPole. Compared directly with the 10\% control, the other scope's occupancy shift is larger by 0.046 ($p=0.06$).
+We measure the label change on one 2{,}048-step rollout of each seed's baseline, split into episodes as in training. The fraction of steps that the two readings label differently is 20.0\% in FourRooms (from 11.2\% to 34.4\% over seeds), 32.6\% in CartPole (from 3.2\% to 72.5\%), 45.8\% in LunarLander (from 3.1\% to 88.1\%) and 27.3\% in Crafter (from 7.6\% to 55.7\%). Compared directly with the 10\% control in FourRooms, the other scope's occupancy shift is larger by 0.046 ($p=0.06$) under the reward penalty and by 0.047 ($p=0.09$) under PPO-Lagrangian. In LunarLander, it is larger by 0.37 and 0.60 ($p<0.001$ for both). Under PPO-Lagrangian in CartPole, the final return reaches the maximum of 500 on 13 of 15 seeds with \texttt{matching\_steps}, on 12 with 1\% flips and on one with the other scope. Under PPO-Lagrangian in LunarLander, the final return is negative on all 15 seeds with the other scope, on none with \texttt{matching\_steps}, and on one and three with 1\% and 10\% flips. In eight evaluation episodes per seed of the final LunarLander policies, with actions sampled as in training, the lander crashes in two of 120 episodes under the reward penalty with \texttt{matching\_steps} and in 61 with \texttt{whole\_trajectory}, which last 423 and 248 steps on average. Under PPO-Lagrangian, it crashes in 12 and 120 episodes, which last 685 and 71 steps on average.
+
+In Crafter, every evaluation episode of the final policies ends with the death of the player. Each achievement earns a reward of 1 the first time in an episode. Since the health component of the reward sums to about $-0.9$ over an episode that ends in death, the return of an episode is its number of achievements minus about 0.9. With \texttt{whole\_trajectory}, the policies unlock 4.3 achievements per episode, against 4.8 with \texttt{matching\_steps} ($p=0.02$, paired by seed). Eating a cow accounts for 0.06 of this difference, and building a wood pickaxe for 0.16 (in 19 of 120 episodes against 38). With 1\% flips, the policies unlock 4.4 achievements per episode ($p=0.13$ against \texttt{matching\_steps}), and with 10\% flips 4.7.
 

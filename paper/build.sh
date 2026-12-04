@@ -18,6 +18,7 @@ python data/make_fidelity_table.py > /dev/null
 python data/make_reader_tables.py > /dev/null
 python data/make_drift_data.py > /dev/null
 python data/make_examples.py > /dev/null
+python data/make_corpus40.py > /dev/null
 
 echo "== figures =="
 for f in figures/fig*.py; do python "$f"; done

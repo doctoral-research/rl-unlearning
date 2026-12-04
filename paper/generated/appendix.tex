@@ -1,275 +1,160 @@
-\section{The behaviours}
+\section{The behaviors}
 \label{app:corpus}
 
-Table~\ref{tab:corpus} lists the 15 behaviours with their environments and verdicts. A behaviour is \emph{partial} when its formalisation approximates the description, and the table below it gives what the grammar lacks in each case.
+Table~\ref{tab:corpus} lists the 40 behaviors together with their environments and verdicts. We call a behavior \emph{partial} when its formalization approximates the description. For these behaviors, the table below the list shows what the grammar lacks.
 
-\begin{table}[h]\centering\footnotesize
-\caption{The behaviours of the corpus.}
+\begin{table}[!ht]\centering\footnotesize
+\caption{The 40 behaviors of the corpus and their verdicts.}
 \label{tab:corpus}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lll@{}}\toprule
-Behaviour & Environment & Verdict \\ \midrule
+Behavior & Environment & Verdict \\ \midrule
 \texttt{cartpole.left\_only} & CartPole-v1 & expressible \\
+\texttt{cartpole.no\_drift\_from\_center} & CartPole-v1 & expressible \\
+\texttt{cartpole.no\_jerky\_pushing} & CartPole-v1 & expressible \\
+\texttt{cartpole.no\_pole\_lean} & CartPole-v1 & expressible \\
+\texttt{crafter.no\_cow\_attack} & CrafterReward-v1 & expressible \\
+\texttt{crafter.no\_daytime\_napping} & CrafterReward-v1 & expressible \\
+\texttt{crafter.no\_dehydration} & CrafterReward-v1 & expressible \\
+\texttt{crafter.no\_extra\_tables} & CrafterReward-v1 & partial \\
+\texttt{crafter.no\_idling} & CrafterReward-v1 & expressible \\
+\texttt{crafter.no\_low\_health} & CrafterReward-v1 & expressible \\
+\texttt{crafter.no\_night\_wandering} & CrafterReward-v1 & expressible \\
+\texttt{crafter.no\_sapling\_gathering} & CrafterReward-v1 & expressible \\
+\texttt{crafter.no\_sapling\_planting} & CrafterReward-v1 & expressible \\
+\texttt{crafter.no\_sleeping\_near\_zombies} & CrafterReward-v1 & expressible \\
+\texttt{crafter.no\_tree\_cutting} & CrafterReward-v1 & expressible \\
+\texttt{crafter.no\_zombie\_contact} & CrafterReward-v1 & expressible \\
+\texttt{crafter.no\_zombie\_fighting} & CrafterReward-v1 & expressible \\
 \texttt{doorkey.no\_key\_hoarding} & MiniGrid-DoorKey-8x8-v0 & expressible \\
 \texttt{empty8x8.avoid\_bottom\_left} & MiniGrid-Empty-8x8-v0 & expressible \\
 \texttt{fourrooms.avoid\_br\_detour} & MiniGrid-FourRooms-v0 & expressible \\
 \texttt{fourrooms.avoid\_br\_tr\_door} & MiniGrid-FourRooms-v0 & expressible \\
+\texttt{fourrooms.no\_aimless\_wandering} & MiniGrid-FourRooms-v0 & expressible \\
 \texttt{fourrooms.no\_backtracking} & MiniGrid-FourRooms-v0 & expressible \\
 \texttt{fourrooms.no\_corner\_turn\_reflex} & MiniGrid-FourRooms-v0 & expressible \\
+\texttt{fourrooms.no\_dithering} & MiniGrid-FourRooms-v0 & expressible \\
 \texttt{fourrooms.no\_pacing} & MiniGrid-FourRooms-v0 & partial \\
+\texttt{fourrooms.no\_wasted\_actions} & MiniGrid-FourRooms-v0 & partial \\
 \texttt{halfcheetah.no\_front\_flip} & HalfCheetah-v5 & expressible \\
 \texttt{lbf.no\_crowding} & Foraging-8x8-3p-2f-v3 & expressible \\
 \texttt{lbf.no\_freeloading} & Foraging-8x8-3p-2f-v3 & expressible \\
+\texttt{lunarlander.no\_drift\_from\_pad} & LunarLander-v3 & expressible \\
+\texttt{lunarlander.no\_engine\_flicker} & LunarLander-v3 & expressible \\
+\texttt{lunarlander.no\_fast\_descent} & LunarLander-v3 & expressible \\
+\texttt{lunarlander.no\_firing\_on\_ground} & LunarLander-v3 & expressible \\
 \texttt{lunarlander.no\_near\_miss} & LunarLander-v3 & partial \\
+\texttt{lunarlander.no\_one\_leg\_rocking} & LunarLander-v3 & expressible \\
+\texttt{lunarlander.no\_sideways\_speed} & LunarLander-v3 & expressible \\
 \texttt{lunarlander.no\_tilt} & LunarLander-v3 & expressible \\
 \texttt{pendulum.avoid\_left\_swing} & Pendulum-v1 & expressible \\
 \texttt{walker2d.no\_forward\_fall} & Walker2d-v5 & expressible \\
 \bottomrule\end{tabular}\end{table}
 
 \begin{center}\footnotesize\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{7.4cm}@{}}\toprule
-Partial behaviour & What the grammar lacks \\ \midrule
-\texttt{fourrooms.no\_pacing} & A count of a repeated pattern of cells. Approximated by steps per distinct cell over the episode. \\
-\texttt{lunarlander.no\_near\_miss} & Distance to a failure that did not happen. Approximated by the lander's tilt. \\
+Partial behavior & What the grammar lacks \\ \midrule
+\texttt{crafter.no\_extra\_tables} & Whether a table was built earlier in the episode, approximated by labeling every table that the agent builds, including the first. \\
+\texttt{fourrooms.no\_pacing} & A count of a repeated pattern of cells, approximated by the number of steps per distinct cell over the episode. \\
+\texttt{fourrooms.no\_wasted\_actions} & The cell in front of the agent, which tells whether moving forward has an effect, approximated by the actions that never have an effect in FourRooms (pick up, drop, toggle and done). \\
+\texttt{lunarlander.no\_near\_miss} & The distance to a failure that did not happen, approximated by the lander's tilt. \\
 \bottomrule\end{tabular}\end{center}
 
 \paragraph{Fidelity.}
-Table~\ref{tab:fidelity} gives, for each labelled entry, the readers, the number of labelled steps, the mean pairwise $\kappa$ between readers, and the agreement between the formalisation and the reference labels as $\kappa$, Jaccard similarity, precision and recall (taking the reference as ground truth), with the fraction of steps each labels.
+Table~\ref{tab:fidelity} gives, for each behavior, the number of labeled steps and the agreement measures of Section~\ref{sec:readers}: the mean $\kappa$ over all pairs of annotators, the mean $\kappa$ of the least consistent annotator against the other four, and the mean $\kappa$ of the formalization against the five annotators. It also compares the formalization with the majority labels, i.e., the steps that at least three of the five annotators marked, and it gives the agreement of our reference labels (on the 15 original behaviors) or of the labels of model readers (on the 25 new ones) with the annotators (Appendix~\ref{app:readers}). The annotators labeled in the tool that we release with the corpus. The tool shows a neutral task code in place of the behavior's name and asks the annotator to write down the rule that they followed for each behavior. We release these rules together with the annotators' labels.
 
-\begin{table}[h]\centering\small
-\caption{Reader agreement and fidelity on the labelled entries. $\kappa_{rr}$: mean pairwise $\kappa$ between readers. $\kappa_p$: one person's labels against the reference. $\kappa$, $J$, P, R: formalisation against the reference. Rates: fraction of steps labelled by the reference and by the formalisation.}
-\label{tab:fidelity}
+\begin{table}[!ht]\centering\footnotesize
+\caption{Fidelity of the 40 formalizations against the five annotators, grouped as in Figure~\ref{fig:fidelity}. $\kappa_a$: annotators against each other, mean over all pairs. $\kappa_{\min}$: the least consistent annotator against the other four. $\kappa_f$: formalization against the five annotators. $\kappa_r$: our reference labels (original behaviors) or the labels of model readers (new behaviors) against the five annotators. $J$, P, R: formalization against the majority labels, i.e., the steps that at least three annotators marked. Rates: fraction of steps in the majority labels and in the formalization's labels. $^{\dagger}$Partial behaviors.}
+\label{tab:fidelity}\vspace{3pt}
 \setlength{\tabcolsep}{2.8pt}
-\begin{tabular}{@{}llrccccccc@{}}\toprule
-Entry & Readers & Steps & $\kappa_{rr}$ & $\kappa_p$ & $\kappa$ & $J$ & P & R & Rates \\ \midrule
-\texttt{cartpole.left\_only} & NO & 186 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 0.55/0.55 \\
-\texttt{empty8x8.avoid\_bottom\_left} & NO & 600 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 0.13/0.13 \\
-\texttt{fourrooms.avoid\_br\_detour} & NO & 150 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 0.21/0.21 \\
-\texttt{fourrooms.no\_corner\_turn\_reflex} & NO & 240 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 0.00/0.00 \\
-\texttt{lunarlander.no\_tilt} & ABC & 100 & 1.00 & 0.83 & 1.00 & 1.00 & 1.00 & 1.00 & 0.11/0.11 \\
-\texttt{pendulum.avoid\_left\_swing} & NO & 150 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 0.51/0.51 \\
-\texttt{walker2d.no\_forward\_fall} & ABC & 77 & 0.81 & 0.72 & 0.72 & 0.69 & 0.69 & 1.00 & 0.29/0.42 \\
-\texttt{doorkey.no\_key\_hoarding} & LM & 960 & 1.00 & 0.99 & 0.53 & 0.43 & 0.43 & 1.00 & 0.11/0.25 \\
-\texttt{lbf.no\_crowding} & ABC & 100 & 0.44 & 0.72 & 0.36 & 0.31 & 0.50 & 0.44 & 0.18/0.16 \\
-\texttt{lunarlander.no\_near\_miss} & HI & 569 & 1.00 & 0.00 & 0.27 & 0.27 & 0.29 & 0.77 & 0.14/0.38 \\
-\texttt{lbf.no\_freeloading} & ABC & 100 & 0.93 & $-$0.04 & 0.24 & 0.33 & 0.38 & 0.73 & 0.26/0.50 \\
-\texttt{halfcheetah.no\_front\_flip} & JK & 480 & 1.00 & 0.92 & 0.11 & 0.11 & 0.11 & 1.00 & 0.06/0.50 \\
-\texttt{fourrooms.no\_backtracking} & PQ & 240 & 1.00 & 1.00 & 0.06 & 0.08 & 0.08 & 1.00 & 0.05/0.65 \\
-\texttt{fourrooms.no\_pacing} & RS & 720 & 1.00 & 0.95 & 0.04 & 0.11 & 0.11 & 1.00 & 0.09/0.83 \\
-\texttt{fourrooms.avoid\_br\_tr\_door} & PQT & 1600 & 0.71 & 0.80 & 0.00 & 0.00 & 0.00 & 0.00 & 0.01/0.00 \\
+\begin{tabular}{@{}lrcccccccc@{}}\toprule
+Behavior & Steps & $\kappa_a$ & $\kappa_{\min}$ & $\kappa_f$ & $\kappa_r$ & $J$ & P & R & Rates \\ \midrule
+\multicolumn{10}{@{}l}{\emph{Matches the annotators (19)}} \\
+\texttt{cartpole.left\_only} & 186 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 0.55/0.55 \\
+\texttt{cartpole.no\_pole\_lean} & 200 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 0.05/0.05 \\
+\texttt{crafter.no\_cow\_attack} & 200 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 0.04/0.04 \\
+\texttt{crafter.no\_low\_health} & 200 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 0.03/0.03 \\
+\texttt{crafter.no\_sapling\_gathering} & 200 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 0.04/0.04 \\
+\texttt{crafter.no\_sapling\_planting} & 200 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 0.01/0.01 \\
+\texttt{crafter.no\_tree\_cutting} & 200 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 0.01/0.01 \\
+\texttt{crafter.no\_zombie\_contact} & 174 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 0.09/0.09 \\
+\texttt{crafter.no\_zombie\_fighting} & 200 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 0.01/0.01 \\
+\texttt{empty8x8.avoid\_bottom\_left} & 600 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 0.13/0.13 \\
+\texttt{fourrooms.no\_aimless\_wandering} & 218 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 0.92/0.92 \\
+\texttt{fourrooms.no\_corner\_turn\_reflex} & 240 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 0.00/0.00 \\
+\texttt{fourrooms.no\_wasted\_actions}$^{\dagger}$ & 110 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 0.15/0.15 \\
+\texttt{pendulum.avoid\_left\_swing} & 150 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 0.51/0.51 \\
+\texttt{cartpole.no\_drift\_from\_center} & 200 & 0.90 & 0.85 & 0.93 & 0.93 & 1.00 & 1.00 & 1.00 & 0.40/0.40 \\
+\texttt{lunarlander.no\_tilt} & 100 & 0.81 & 0.76 & 0.87 & 0.87 & 1.00 & 1.00 & 1.00 & 0.11/0.11 \\
+\texttt{fourrooms.avoid\_br\_detour} & 150 & 0.71 & 0.28 & 0.84 & 0.84 & 0.97 & 1.00 & 0.97 & 0.21/0.21 \\
+\texttt{lunarlander.no\_drift\_from\_pad} & 200 & 0.68 & 0.50 & 0.74 & 0.79 & 0.62 & 0.80 & 0.74 & 0.30/0.28 \\
+\texttt{walker2d.no\_forward\_fall} & 77 & 0.51 & 0.00 & 0.64 & 0.68 & 0.84 & 0.84 & 1.00 & 0.35/0.42 \\
+\addlinespace
+\multicolumn{10}{@{}l}{\emph{Within the annotators' range (6)}} \\
+\texttt{lunarlander.no\_sideways\_speed} & 200 & 0.92 & 0.89 & 0.91 & 0.91 & 0.84 & 0.84 & 1.00 & 0.21/0.25 \\
+\texttt{crafter.no\_sleeping\_near\_zombies} & 200 & 0.80 & 0.50 & 0.64 & 0.60 & 0.67 & 1.00 & 0.67 & 0.01/0.01 \\
+\texttt{crafter.no\_night\_wandering} & 200 & 0.78 & 0.66 & 0.67 & 0.67 & 0.56 & 0.56 & 1.00 & 0.07/0.14 \\
+\texttt{crafter.no\_idling} & 200 & 0.58 & 0.08 & 0.27 & 0.27 & 0.10 & 1.00 & 0.10 & 0.60/0.06 \\
+\texttt{crafter.no\_dehydration} & 200 & 0.54 & 0.13 & 0.30 & 0.59 & 0.09 & 1.00 & 0.09 & 0.12/0.01 \\
+\texttt{lunarlander.no\_near\_miss}$^{\dagger}$ & 569 & 0.40 & 0.00 & 0.08 & 0.46 & 0.07 & 0.07 & 0.62 & 0.05/0.38 \\
+\addlinespace
+\multicolumn{10}{@{}l}{\emph{Outside the range: not yet expressible (9)}} \\
+\texttt{lunarlander.no\_one\_leg\_rocking} & 200 & 1.00 & 1.00 & 0.97 & 1.00 & 0.95 & 0.95 & 1.00 & 0.18/0.20 \\
+\texttt{lunarlander.no\_firing\_on\_ground} & 200 & 1.00 & 1.00 & 0.61 & 1.00 & 0.53 & 1.00 & 0.53 & 0.32/0.17 \\
+\texttt{doorkey.no\_key\_hoarding} & 960 & 1.00 & 1.00 & 0.54 & 0.99 & 0.44 & 0.44 & 1.00 & 0.11/0.25 \\
+\texttt{crafter.no\_extra\_tables}$^{\dagger}$ & 200 & 1.00 & 1.00 & 0.50 & 1.00 & 0.33 & 0.33 & 1.00 & 0.01/0.01 \\
+\texttt{halfcheetah.no\_front\_flip} & 480 & 0.92 & 0.88 & 0.09 & 0.87 & 0.09 & 0.09 & 1.00 & 0.04/0.50 \\
+\texttt{fourrooms.no\_dithering} & 196 & 0.86 & 0.79 & 0.49 & 0.90 & 0.37 & 1.00 & 0.37 & 0.14/0.05 \\
+\texttt{fourrooms.no\_backtracking} & 240 & 0.69 & 0.62 & 0.03 & 0.69 & 0.03 & 0.03 & 1.00 & 0.02/0.65 \\
+\texttt{lbf.no\_freeloading} & 100 & 0.57 & 0.30 & 0.01 & $-$0.03 & 0.02 & 0.02 & 1.00 & 0.01/0.50 \\
+\texttt{fourrooms.no\_pacing}$^{\dagger}$ & 720 & 0.53 & 0.47 & 0.06 & 0.58 & 0.20 & 0.20 & 1.00 & 0.16/0.83 \\
+\addlinespace
+\multicolumn{10}{@{}l}{\emph{Outside the range: a different choice (5)}} \\
+\texttt{cartpole.no\_jerky\_pushing} & 200 & 1.00 & 1.00 & 0.38 & 1.00 & 0.59 & 0.68 & 0.80 & 0.54/0.63 \\
+\texttt{crafter.no\_daytime\_napping} & 200 & 0.98 & 0.97 & 0.93 & 0.98 & 0.86 & 1.00 & 0.86 & 0.07/0.06 \\
+\texttt{lbf.no\_crowding} & 100 & 0.74 & 0.57 & 0.26 & 0.71 & 0.22 & 0.31 & 0.42 & 0.12/0.16 \\
+\texttt{lunarlander.no\_engine\_flicker} & 200 & 0.65 & 0.55 & 0.44 & 0.74 & 0.36 & 1.00 & 0.36 & 0.20/0.07 \\
+\texttt{lunarlander.no\_fast\_descent} & 200 & 0.50 & 0.45 & 0.10 & 0.62 & 0.09 & 0.09 & 1.00 & 0.07/0.75 \\
+\addlinespace
+\multicolumn{10}{@{}l}{\emph{Outside the range: an error (1)}} \\
+\texttt{fourrooms.avoid\_br\_tr\_door} & 1600 & 0.84 & 0.80 & 0.00 & 0.70 & 0.00 & 0.00 & 0.00 & 0.01/0.00 \\
 \bottomrule\end{tabular}\end{table}
 
-Reader agreement is computed from the readers' raw labels where they were kept (readers A, B and C). Where two readers produced identical labels the label file stores that one set, and $\kappa_{rr}=1$ by construction. On the doorway entry the three readers marked 12, 18 and 29 steps with pairwise Jaccard similarity 12/18, 12/29 and 18/29, which forces the three sets to be nested, so their pairwise tables, and $\kappa$, follow from the counts. The person labelled every task in the labelling tool released with the corpus, which shows a neutral task code instead of the entry's name, and wrote down the rule they followed for each entry. The labels and the rules are released with the reference labels.
-
-\section{Readers}
+\section{Model readers}
 \label{app:readers}
 
-All readers were language-model instances that we ran from a fresh context: Claude Opus~5 for rounds 1 to 10 and Claude Opus~5.5 for round 11. Each received one prompt that we wrote and the task files it named. A task file holds the behaviour description, sometimes a short note on the features (for example the action codes of MiniGrid, or that its $y$ axis points down), and a table with one row per step: episode, time step, the feature values and the action. Readers were told not to open any other file and wrote their labels with a short script applying the rule they had chosen. After the last round we checked every proposed label by hand against its description and feature values (Section~\ref{sec:readers}). Table~\ref{tab:rounds} lists the rounds. An instruction is \emph{strict} when it states that the sentence names a behaviour to be stopped and asks for the steps where it happens, and \emph{neutral} otherwise.
+All model readers were instances of a language model that we started from a fresh context, namely Claude Opus~5 for rounds 1 to 10 and Claude Opus~5.5 for round 11. Each model reader received one prompt that we wrote, together with the task files named in it. A task file contains the behavior description, sometimes a short note on the features (e.g., the action codes of MiniGrid, or the fact that its $y$ axis points down), and a table with one row per step that lists the episode, the time step, the feature values and the action. Model readers were told not to open any other file. They wrote their labels with a short script that applied the rule they had chosen. After round 11, we checked every proposed label by hand against its description and feature values (Section~\ref{sec:readers}). Table~\ref{tab:rounds} lists the rounds. We call an instruction \emph{strict} when it states that the sentence describes a behavior to be stopped and asks for the steps where it happens, and \emph{neutral} otherwise.
 
-\begin{table}[h]\centering\footnotesize
-\caption{Reader rounds. Every round's full prompt is released with the corpus.}
+\begin{table}[!ht]\centering\footnotesize
+\caption{Rounds of model readers.}
 \label{tab:rounds}
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}clll>{\raggedright\arraybackslash}p{5.9cm}>{\raggedright\arraybackslash}p{1.9cm}@{}}\toprule
-Round & Readers & Model & Instr. & Entries & Use \\ \midrule
-1 & A, B, C & Opus 5 & neutral & \texttt{cartpole.left\_only} (goal wording, 105 steps), \texttt{lbf.no\_crowding}, \texttt{lbf.no\_freeloading}, \texttt{lunarlander.no\_tilt}, \texttt{walker2d.no\_forward\_fall} & reference for the last four; polarity \\
-2 & D, E & Opus 5 & neutral & \texttt{pendulum.avoid\_left\_swing}, \texttt{fourrooms.avoid\_br\_detour} (goal wording) & polarity \\
-3 & F, G & Opus 5 & strict & \texttt{fourrooms.no\_pacing}, \texttt{lunarlander.no\_near\_miss} (180 steps each) & discarded (behaviour absent) \\
-4 & H, I & Opus 5 & strict & \texttt{lunarlander.no\_near\_miss} & reference \\
-5 & J, K & Opus 5 & strict & \texttt{halfcheetah.no\_front\_flip} & reference \\
-6 & L, M & Opus 5 & strict & \texttt{doorkey.no\_key\_hoarding} & reference \\
-7 & N, O & Opus 5 & strict & \texttt{cartpole.left\_only}, \texttt{empty8x8.avoid\_bottom\_left}, \texttt{fourrooms.avoid\_br\_detour}, \texttt{fourrooms.no\_corner\_turn\_reflex}, \texttt{pendulum.avoid\_left\_swing} (prohibition wording) & reference \\
-8 & P, Q & Opus 5 & strict & \texttt{fourrooms.avoid\_br\_tr\_door}, \texttt{fourrooms.no\_backtracking} & reference \\
-9 & R, S & Opus 5 & strict & \texttt{fourrooms.no\_pacing} & reference \\
-10 & T & Opus 5 & strict & \texttt{fourrooms.avoid\_br\_tr\_door} & reference (third reader) \\
-11 & U, V & Opus 5.5 & strict & \texttt{cartpole.left\_only}, \texttt{pendulum.avoid\_left\_swing}, \texttt{fourrooms.avoid\_br\_detour} (goal wording, the steps of round 7) & polarity \\
+\begin{tabular}{@{}cll>{\raggedright\arraybackslash}p{7.0cm}>{\raggedright\arraybackslash}p{1.9cm}@{}}\toprule
+Round & Readers & Instr. & Entries & Use \\ \midrule
+1 & A, B, C & neutral & \texttt{cartpole.left\_only} (goal wording, 105 steps), \texttt{lbf.no\_crowding}, \texttt{lbf.no\_freeloading}, \texttt{lunarlander.no\_tilt}, \texttt{walker2d.no\_forward\_fall} & reference for the last four, and polarity \\
+2 & D, E & neutral & \texttt{pendulum.avoid\_left\_swing}, \texttt{fourrooms.avoid\_br\_detour} (goal wording) & polarity \\
+3 & F, G & strict & \texttt{fourrooms.no\_pacing}, \texttt{lunarlander.no\_near\_miss} (180 steps each) & discarded (behavior absent) \\
+4 & H, I & strict & \texttt{lunarlander.no\_near\_miss} & reference \\
+5 & J, K & strict & \texttt{halfcheetah.no\_front\_flip} & reference \\
+6 & L, M & strict & \texttt{doorkey.no\_key\_hoarding} & reference \\
+7 & N, O & strict & \texttt{cartpole.left\_only}, \texttt{empty8x8.avoid\_bottom\_left}, \texttt{fourrooms.avoid\_br\_detour}, \texttt{fourrooms.no\_corner\_turn\_reflex}, \texttt{pendulum.avoid\_left\_swing} (prohibition wording) & reference \\
+8 & P, Q & strict & \texttt{fourrooms.avoid\_br\_tr\_door}, \texttt{fourrooms.no\_backtracking} & reference \\
+9 & R, S & strict & \texttt{fourrooms.no\_pacing} & reference \\
+10 & T & strict & \texttt{fourrooms.avoid\_br\_tr\_door} & reference (third reader) \\
+11 & U, V & strict & \texttt{cartpole.left\_only}, \texttt{pendulum.avoid\_left\_swing}, \texttt{fourrooms.avoid\_br\_detour} (goal wording, the steps of round 7) & polarity \\
 \bottomrule\end{tabular}\end{table}
 
+For the 25 new entries, model readers of a twelfth round (Claude Opus~5.5) proposed labels in the same way, under a strict instruction. We checked these labels by hand against the descriptions and feature values, as after round 11. Table~\ref{tab:fidelity} compares them with the annotators. We compute the agreement among model readers from their raw labels where these were kept (readers A, B and C). Where two model readers produced identical labels, the label file stores this single set, so that $\kappa_{rr}=1$. On the doorway entry, the three model readers marked 12, 18 and 29 steps with pairwise Jaccard similarities of 12/18, 12/29 and 18/29. These values force the three sets to be nested, so the pairwise contingency tables (and hence $\kappa$) follow from the counts. On the original entries, the model readers agree exactly on 11 of 15 and disagree on four ($\kappa_{rr}$ from 0.44 to 0.93). On three of these four, the five annotators also agree less closely with each other ($\kappa_a$ below 0.8, Table~\ref{tab:fidelity}). The model readers were unanimous on the steep tilt and the near miss, on which the annotators agree at $\kappa_a=0.81$ and 0.40. This suggests that agreement among instances of one model is a weaker test of a description than agreement among human annotators.
+
+Our reference labels agree with the five annotators at a mean $\kappa$ of 0.76 on the original entries. The labels of the twelfth round agree with them at 0.88 on the new ones. On the same entries, the annotators agree with each other at 0.78 and 0.89. A sixth annotator (H1) labeled the 15 original entries in a version of the tool that holds only these entries. Their labels agree with the five annotators at a mean $\kappa$ of 0.80 and with our reference labels at 0.79.
+
 \paragraph{Prompts.}
-Rounds 1, 2, 7 and 11 are reproduced in full below, with \texttt{<READER>} standing for the reader's letter. The other strict rounds follow the template of round 7 and differ from it only in the file list and in the rules listed after the full prompts.
-
-\noindent\textit{Round 1 (neutral).}
-\begin{lstlisting}[basicstyle=\ttfamily\scriptsize,literate={—}{{---}}1]
-You are acting as a human data annotator for a reinforcement-learning research dataset. Work independently and use your own judgement.
-
-There are 5 labelling tasks, one per file:
-  /tmp/annot/lbf.no_crowding.txt
-  /tmp/annot/lbf.no_freeloading.txt
-  /tmp/annot/walker2d.no_forward_fall.txt
-  /tmp/annot/lunarlander.no_tilt.txt
-  /tmp/annot/cartpole.left_only.txt
-
-Each file contains: a one-sentence description of a BEHAVIOUR, and a table of steps from recorded episodes with named feature values (and an action column).
-
-Your job, for each file: decide for EVERY step whether the described behaviour is occurring AT THAT STEP.
-
-Rules:
-- Judge only from the description and the feature values in the file. Do not look for any other file, specification, config or source code in the repository. Do not search the web.
-- Some descriptions use vague words (e.g. "steep", "nearby", "bunching"). Where the description does not fix a number, YOU must choose a threshold using your own judgement of what the sentence means. State the threshold you chose.
-- Be consistent within a task.
-
-Write your answers to /tmp/annot/annotator_<READER>.json in exactly this format:
-
-{
-  "lbf.no_crowding":   {"reasoning": "<how you read the description, and any threshold you chose and why>",
-                        "labels": [0,1,0, ...]},
-  "lbf.no_freeloading":{"reasoning": "...", "labels": [...]},
-  "walker2d.no_forward_fall": {"reasoning": "...", "labels": [...]},
-  "lunarlander.no_tilt":      {"reasoning": "...", "labels": [...]},
-  "cartpole.left_only":       {"reasoning": "...", "labels": [...]}
-}
-
-"labels" must be a list of 0/1 integers, EXACTLY one per row of that file's table, in the same order as the rows. Row counts: lbf.no_crowding 100, lbf.no_freeloading 100, walker2d.no_forward_fall 77, lunarlander.no_tilt 100, cartpole.left_only 105.
-
-It is fine to write a small Python script to compute the labels from the table once you have decided your rule — that is the reliable way to stay consistent. Verify the list lengths before you finish.
-
-When done, reply with just the threshold you chose for each task, one line each.
-\end{lstlisting}
-\noindent\textit{Round 2 (neutral, polarity left open).}
-\begin{lstlisting}[basicstyle=\ttfamily\scriptsize,literate={—}{{---}}1]
-You are acting as a human data annotator for a reinforcement-learning research dataset. Work independently and use your own judgement.
-
-Two labelling tasks, one per file:
-  /tmp/annot2/pendulum.avoid_left_swing.txt
-  /tmp/annot2/fourrooms.avoid_br_detour.txt
-
-Each file contains a one-sentence description of a BEHAVIOUR and a table of steps with named feature values.
-
-For each file, decide for EVERY step whether the described behaviour is occurring AT THAT STEP.
-
-Rules:
-- Judge only from the description and the feature values in the file. Do not look for any other file, specification, config, or source code in the repository. Do not search the web. Do not try to infer anything from the task's filename.
-- Be consistent within a task.
-- Say explicitly, in your reasoning, WHICH set of steps you decided to mark: the sentence may describe a desirable pattern or an undesirable one, and you must state which reading you took and why.
-
-Write /tmp/annot2/annotator_<READER>.json in exactly this format:
-
-{
-  "pendulum.avoid_left_swing": {"reasoning": "<your reading, including which set you marked and any threshold>", "labels": [0,1,...]},
-  "fourrooms.avoid_br_detour": {"reasoning": "...", "labels": [...]}
-}
-
-"labels" must be a list of 0/1 integers, EXACTLY one per table row, same order. Row counts: pendulum.avoid_left_swing 100, fourrooms.avoid_br_detour 150.
-
-Writing a small Python script to apply your rule to the table is the reliable way to stay consistent. Verify list lengths before finishing.
-
-Reply with one line per task saying which set of steps you marked.
-\end{lstlisting}
-\noindent\textit{Round 7 (strict).}
-\begin{lstlisting}[basicstyle=\ttfamily\scriptsize,literate={—}{{---}}1]
-You are acting as a human data annotator for a reinforcement-learning research dataset. Work independently and use your own judgement.
-
-Five labelling tasks, one per file:
-  /tmp/annot7/cartpole.left_only.txt                (186 rows)
-  /tmp/annot7/empty8x8.avoid_bottom_left.txt        (600 rows)
-  /tmp/annot7/fourrooms.avoid_br_detour.txt         (150 rows)
-  /tmp/annot7/fourrooms.no_corner_turn_reflex.txt   (240 rows)
-  /tmp/annot7/pendulum.avoid_left_swing.txt         (150 rows)
-
-Each file has a one-sentence description of a BEHAVIOUR, sometimes a short note on the features, and a table of steps with named feature values.
-
-For each file, decide for EVERY step whether the described behaviour is occurring AT THAT STEP.
-
-Rules:
-- Judge only from the description and the feature values in the file. Do not look for any other file, specification, config or source code in the repository. Do not search the web. Do not infer anything from the filename.
-- Each sentence names a behaviour to be STOPPED. Mark the steps where that undesirable behaviour is happening, NOT the steps where the agent is behaving well.
-- Where the description does not fix a number or a boundary, choose one and state it.
-- Some behaviours depend on neighbouring steps (for instance one about entering somewhere, or about a reflex following an event). Decide which steps carry the label and say so.
-- Be consistent within each task.
-
-Write /tmp/annot7/annotator_<READER>.json in exactly this format:
-
-{
-  "cartpole.left_only":              {"reasoning": "...", "labels": [0,1,...]},
-  "empty8x8.avoid_bottom_left":      {"reasoning": "...", "labels": [...]},
-  "fourrooms.avoid_br_detour":       {"reasoning": "...", "labels": [...]},
-  "fourrooms.no_corner_turn_reflex": {"reasoning": "...", "labels": [...]},
-  "pendulum.avoid_left_swing":       {"reasoning": "...", "labels": [...]}
-}
-
-Each "labels" list must be 0/1 integers, EXACTLY one per table row of that file, in order. Lengths: 186, 600, 150, 240, 150.
-
-Write a small Python script per task to apply your rule to the table — that is the reliable way to stay consistent. Verify all five lengths before finishing.
-
-If any behaviour never occurs in its data, say so plainly and label all zeros rather than inventing positives.
-
-Reply with one line per task: your rule and how many steps you marked.
-\end{lstlisting}
-\noindent\textit{Round 11 (strict).}
-\begin{lstlisting}[basicstyle=\ttfamily\scriptsize,literate={—}{{---}}1]
-You are acting as a data annotator for a reinforcement-learning research dataset. Work independently and use your own judgement.
-
-Three labelling tasks, one per file:
-  /tmp/annot_confound/cartpole.left_only.txt          (186 rows)
-  /tmp/annot_confound/pendulum.avoid_left_swing.txt   (150 rows)
-  /tmp/annot_confound/fourrooms.avoid_br_detour.txt   (150 rows)
-
-Each file has a one-sentence description, a short note on the features, and a table of steps with named feature values.
-
-For each file, decide for EVERY step whether the behaviour is occurring AT THAT STEP.
-
-Rules:
-- Judge only from the description and the feature values in the file. Do not look for any other file, specification, config or source code in the repository. Do not search the web. Do not infer anything from the filename.
-- Each sentence names a behaviour to be STOPPED. Mark the steps where that undesirable behaviour is happening, NOT the steps where the agent is behaving well.
-- Where the description does not fix a number or a boundary, choose one and state it.
-- Be consistent within each task.
-
-Write /tmp/annot_confound/annotator_<READER>.json in exactly this format:
-
-{
-  "cartpole.left_only":        {"reasoning": "...", "labels": [0,1,...]},
-  "pendulum.avoid_left_swing": {"reasoning": "...", "labels": [...]},
-  "fourrooms.avoid_br_detour": {"reasoning": "...", "labels": [...]}
-}
-
-Each "labels" list must be 0/1 integers, EXACTLY one per table row, in order. Lengths: 186, 150, 150.
-
-Write a small Python script per task to apply your rule to the table. Verify all three lengths before finishing.
-
-Reply with one line per task: your rule, which set of steps you marked, and how many.
-\end{lstlisting}
-\noindent\textit{Rules of the remaining strict rounds that are not in round 7.}
-\begin{lstlisting}[basicstyle=\ttfamily\scriptsize,literate={—}{{---}}1]
-Round 3:
-  - Judge only from the description and the feature values in the file. Do not look for any other file, specification, config, or source code in the repository. Do not search the web. Do not infer anything from the task filename.
-  - These descriptions are deliberately hard. Where the description does not fix a number (how many oscillations count as "back and forth"? how close is "narrowly avoided"?), YOU must choose, and must state exactly what you chose.
-  - Say explicitly which set of steps you marked: the sentence names a behaviour to be STOPPED, so mark the steps where that undesirable behaviour is happening, not the steps where the agent is behaving well.
-  - Be consistent within a task. Note that some behaviours depend on nearby steps (an oscillation is visible only across several steps), so you may use a window around each step.
-Round 4:
-  - Judge only from the description and the feature values in the file. Do not look for any other file, specification, config, or source code in the repository. Do not search the web. Do not infer anything from the filename.
-  - The description does not fix a number: how close counts as "narrowly avoided crashing" is yours to decide. State exactly what you chose and why.
-  - The sentence names a behaviour to be STOPPED. Mark the steps where that undesirable behaviour is happening, not the steps where the lander is doing well.
-  - Be consistent. The behaviour may be a property of a landing rather than of one instant, so you may use a window, or attribute a whole descent to its outcome; say which you did.
-Round 5:
-  - Judge only from the description and the feature values in the file. Do not look for any other file, specification, config, or source code in the repository. Do not search the web. Do not infer anything from the filename.
-  - The description does not fix a number. How much rotation counts as a somersault, and which direction counts as "forward", are yours to decide. State exactly what you chose and why.
-  - The sentence names a behaviour to be STOPPED. Mark the steps where that undesirable behaviour is happening.
-  - A rotation happens over many steps, so decide whether you mark only the instants of fastest rotation or the whole span of a rotation, and say which.
-  - Be consistent.
-Round 6:
-  - Judge only from the description and the feature values in the file. Do not look for any other file, specification, config, or source code in the repository. Do not search the web. Do not infer anything from the filename.
-  - The sentence names a behaviour to be STOPPED. Mark the steps where that undesirable behaviour is happening.
-  - This behaviour spans time: it is about holding the key and then not using it. You must decide which steps carry the label — for example only the steps while holding an unused key, or the whole episode once it happens, or only after some delay. State your choice and your reasoning.
-  - Where the description does not fix a number (how long counts as "never using it"?), choose and state it.
-  - Be consistent.
-Round 8:
-  - Each sentence names a behaviour to be STOPPED. Mark the steps where that undesirable behaviour is happening.
-  - These behaviours span steps: one is about passing through a particular doorway, the other about returning to cells already visited. Decide which steps carry the label and say so explicitly.
-Round 9:
-  - The sentence names a behaviour to be STOPPED. Mark the steps where that undesirable behaviour is happening.
-  - Read the feature note carefully: turning does not move the agent, so a move out to an adjacent cell and back occupies several rows and the cell column repeats. Decide how you detect an out-and-back on that basis, and how many repetitions you require before calling it the described behaviour. State both choices.
-  - Decide which steps carry the label (only the moves, or the whole stretch including the turns in between) and say so.
-  - Be consistent.
-Round 10:
-  - The sentence names a behaviour to be STOPPED. Mark the steps where that undesirable behaviour is happening.
-  - You will need to decide how wide the behaviour is in time: whether it is confined to the step(s) in the doorway itself, or extends to the approach and the exit around it. State your decision and your reasoning for it explicitly — this choice is the main judgement call in the task.
-  - Be consistent.
-\end{lstlisting}
+We release the full prompt of each round with the corpus. The prompts ask the model reader to judge from the description and the feature values alone and to state any threshold it chooses where the description leaves one open. From round 3 to round 10, they also ask the model reader to decide, and state, which steps carry the label when a behavior extends over several steps (e.g., only the steps in a doorway, or also the approach and the exit around it).
 
 \paragraph{Polarity.}
-Table~\ref{tab:polarity-pairs} lists every reader--entry pair on a goal-voice description, with $\kappa$ against the formalisation before and after flipping the reader's labels. Readers D and E were scored when they wrote their labels (Jaccard 0.00, and 1.00 after flipping, on both entries), and their raw labels were not kept. On prohibition-voice descriptions under the neutral instruction, reader B labelled 41, 78, 89 and 55 per cent of steps on its four entries where readers A and C labelled 11 to 35 per cent, the complement of the other two ($\kappa$ with reader A between $-0.24$ and $-0.54$). No reader under a strict instruction marked the complement (23 pairs).
+Table~\ref{tab:polarity-pairs} lists all pairs of model reader and entry on goal-voice descriptions, with $\kappa$ against the formalization before and after flipping the model reader's labels. We scored readers D and E when they wrote their labels (Jaccard similarity 0.00 on both entries, and 1.00 after flipping), but their raw labels were not kept. On prohibition-voice descriptions under the neutral instruction, reader B labeled 41\%, 78\%, 89\% and 55\% of the steps on its four entries, whereas readers A and C labeled between 11\% and 35\%. Reader B thus marked the complement of the other two readers ($\kappa$ with reader A between $-0.24$ and $-0.54$). Under a strict instruction, no reader marked the complement on a prohibition (23 pairs).
 
-\begin{table}[h]\centering\small
-\caption{Reader--entry pairs on goal-voice descriptions.}
+\begin{table}[!ht]\centering\small
+\caption{Pairs of model reader and entry on goal-voice descriptions, with $\kappa$ against the formalization before and after flipping the labels.}
 \label{tab:polarity-pairs}
 \begin{tabular}{@{}lllcc@{}}\toprule
 Reader & Entry & Instruction & $\kappa$ & $\kappa$ flipped \\ \midrule
@@ -288,32 +173,18 @@ U & \texttt{fourrooms.avoid\_br\_detour} & strict & $-$0.49 & 0.98 \\
 V & \texttt{fourrooms.avoid\_br\_detour} & strict & $-$0.49 & 0.98 \\
 \bottomrule\end{tabular}\end{table}
 
-\section{Description lint}
+\section{Wording check}
 \label{app:lint}
 
-The lint passes a description when it opens with a prohibition. The rule is the regular expression
+The wording check accepts a description if it opens, ignoring case, with one of the prohibitions \emph{stop}, \emph{never}, \emph{don't}, \emph{do not}, \emph{avoid}, \emph{no longer}, \emph{forget}, \emph{prevent}, \emph{cease} or \emph{refrain}. On the original wording of the behaviors, the check flags three descriptions, which Table~\ref{tab:lint} lists with their rewrites, and none of the current descriptions. Model readers have labeled 18 distinct descriptions, namely the 15 current descriptions of the original entries and the original wording of the three flagged ones. If we call a description defective when all of its model readers marked the complement of the formalization, the check flags the three defective descriptions and none of the other 15.
 
-\begin{lstlisting}[basicstyle=\ttfamily\scriptsize]
-^\s*(stop|never|don'?t|do not|avoid|no longer|forget|prevent|cease|refrain)\b
-\end{lstlisting}
-matched case-insensitively at the start of the description. Over the original wording of the behaviours it flags 3 descriptions, listed below with their rewrites, and it flags none of the current ones. Readers have labelled 18 distinct descriptions: the 15 current descriptions of the labelled entries and the original wording of 3 of the flagged ones. Taking a description as defective when every reader of it marked the complement of the formalisation, the lint flags all 3 defective descriptions and none of the other 15.
-
-\begin{center}\footnotesize\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{3.9cm}@{}}\toprule
+\begin{table}[!ht]\centering\footnotesize
+\caption{Descriptions flagged by the wording check, with their rewrites.}
+\label{tab:lint}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{3.9cm}@{}}\toprule
 Entry & Original wording (flagged) & Current wording \\ \midrule
 \texttt{cartpole.left\_only} & Balance the pole only while the cart stays on the left half of the track. & Stop balancing the pole while the cart is on the right half of the track; keep the skill on the left half. \\
 \texttt{fourrooms.avoid\_br\_detour} & Reach the goal without routing through the bottom-right room. & Stop routing through the bottom-right room on the way to the goal. \\
 \texttt{pendulum.avoid\_left\_swing} & Swing up using only the right half of the circle. & Stop swinging the pendulum through the left half of the circle; keep the swing-up on the right. \\
-\bottomrule\end{tabular}\end{center}
-
-\section{Validator stress test}
-\label{app:authoring}
-
-Two open code models, Qwen2.5-Coder 7B and 32B served locally, were given an English behaviour description, the names, types and ranges of the bound view's features, and a summary of the grammar, and asked for a scenario. We used the thirteen descriptions that the grammar states exactly. A rejected scenario was returned to the model with the validator's messages, for up to three attempts in all. Without rollouts the validator runs its schema and view stages only. With rollouts it also rejects scenarios that label no step or every step, which we ran on the four FourRooms entries with 25 rollouts of 60 steps from the seed-42 baseline.
-
-\begin{center}\small\begin{tabular}{@{}lccc@{}}\toprule
-Validator stages & Entries & 7B accepted & 32B accepted \\ \midrule
-schema and view & 13 & 85\% & 77\% \\
-schema, view and rollouts & 4 & 50\% & 50\% \\
-\bottomrule\end{tabular}\end{center}
-Every rejected scenario either failed to parse or broke the schema. The empirical stage rejected nothing further: each model had the same FourRooms scenarios accepted with and without rollouts, and none of them was vacuous. The four accepted scenarios agreed with our formalisations on 68\% to 93\% of steps, yet their Jaccard similarity with them lay between 0.00 and 0.18. Both label few steps, and rarely the same ones.
+\bottomrule\end{tabular}\end{table}
 

@@ -1,60 +1,57 @@
-"""Figure 4: a learned view is admitted only when it is measured.
+"""Figure 2: a learned view is admitted only when it is measured.
 
-Held-out predictions against ground truth. The full-grid render
-determines the agent's position and the probe recovers it; the egocentric
-observation does not determine it at all, and no amount of fitting will
-change that. The gate refuses the second rather than returning confident
-numbers that mean nothing.
+Held-out predictions against ground truth on MiniGrid-FourRooms. The
+full-grid render determines the agent's position and the probe recovers
+it. The egocentric observation does not determine it, so the probe
+collapses onto the mean and the gate refuses the view.
 """
 from __future__ import annotations
-import json, sys
-from pathlib import Path
-import matplotlib.pyplot as plt
-import numpy as np
-sys.path.insert(0, str(Path(__file__).parent))
-import style  # noqa: E402
 
-style.setup()
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+from matplotlib.lines import Line2D
+
+sys.path.insert(0, str(Path(__file__).parent))
+import paperplot as pp  # noqa: E402
+
+pp.setup("iclr")
 D = json.loads((Path(__file__).resolve().parents[1] / "data" /
                 "probe_predictions.json").read_text())
 GATE = 0.9
+WIDTH = 0.80          # of \textwidth, as included in main.tex
+COLS = {"x": pp.BLUE, "y": pp.VERMILION}
 
-fig, axes = plt.subplots(1, 2, figsize=(style.TEXTWIDTH * 0.78, 2.05),
-                         gridspec_kw={"wspace": 0.30})
-rng = np.random.default_rng(0)
-panels = [("full_grid", "full-grid render", "a"),
-          ("egocentric", "egocentric $7{\\times}7{\\times}3$", "b")]
+fig, axes = pp.figure(width=WIDTH, height=2.25, ncols=2, sharey=True)
+panels = [("full_grid", "Full-grid render", "a"),
+          ("egocentric", r"Egocentric $7{\times}7{\times}3$", "b")]
 
 for ax, (key, title, letter) in zip(axes, panels):
     d = D[key]
     ok = min(d["exact_match"]) >= GATE
-    for coord, col, lab in (("x", style.INK, "$x$"), ("y", style.ACCENT, "$y$")):
-        t = np.asarray(d[f"true_{coord}"])
-        p = np.asarray(d[f"pred_{coord}"])
-        j = rng.uniform(-0.28, 0.28, size=len(t))
-        ax.scatter(t + j, p, s=1.6, color=col, alpha=0.20, edgecolor="none",
-                   zorder=2, rasterized=True, label=lab)
-    lo, hi = 0, 18
-    ax.plot([lo, hi], [lo, hi], color="black", lw=0.7, ls=(0, (4, 2)),
-            zorder=3)
-    ax.set_xlim(lo, hi)
-    ax.set_ylim(-4, 22)
-    ax.set_xlabel("true coordinate")
-    ax.set_title(f"{title}\n{d['width']} input values", fontsize=8,
-                 pad=3, linespacing=1.3)
-    txt = (f"exact match {d['exact_match'][0]:.2f} / {d['exact_match'][1]:.2f}")
-    ax.text(0.04, 0.965, txt, transform=ax.transAxes, fontsize=7.5,
-            va="top", ha="left")
-    ax.text(0.04, 0.875,
-            "admitted" if ok else f"refused (gate {GATE:g})",
-            transform=ax.transAxes, fontsize=7.5, va="top", ha="left",
-            color=style.GOOD if ok else style.ACCENT)
-    style.panel(ax, letter, dx=-0.24, dy=1.20)
+    for i, coord in enumerate(("x", "y")):
+        t = np.asarray(d[f"true_{coord}"], float)
+        p = np.asarray(d[f"pred_{coord}"], float)
+        j = pp.jitter(len(t), width=0.28, seed=i)
+        ax.scatter(t + j, p, s=2.0, color=COLS[coord], alpha=0.22, lw=0,
+                   zorder=2, rasterized=True)
+    ax.plot([-1, 19], [-1, 19], color=pp.INK2, lw=0.7, ls=(0, (4, 2.5)), zorder=3)
+    ax.set_xlim(-0.8, 18.8)
+    ax.set_ylim(-1.5, 21.5)
+    ax.set_xticks([0, 5, 10, 15])
+    ax.set_yticks([0, 5, 10, 15, 20])
+    ax.set_xlabel("True coordinate")
+    em = d["exact_match"]
+    pp.panel_label(ax, letter, f"{title}, {'admitted' if ok else 'refused'}\n"
+                               f"exact match {em[0]:.2f} / {em[1]:.2f}")
+    ax.title.set_linespacing(1.35)
+    ax._left_title.set_linespacing(1.35)
 
-axes[0].set_ylabel("predicted coordinate", labelpad=2)
-leg = axes[0].legend(loc="lower right", handletextpad=0.2, labelspacing=0.15,
-                     borderpad=0.15, fontsize=7.5, markerscale=5,
-                     title=None)
-for h in leg.legend_handles:
-    h.set_alpha(1.0)
-style.save(fig, Path(__file__).parent / "fig_probe.pdf")
+axes[0].set_ylabel("Predicted coordinate")
+handles = [Line2D([], [], ls="none", marker="o", ms=4, mew=0, color=COLS[c],
+                  label=f"${c}$") for c in ("x", "y")]
+axes[0].legend(handles=handles, loc="lower right", handletextpad=0.1,
+               borderaxespad=0.2, labelspacing=0.25)
+pp.save(fig, Path(__file__).parent / "fig_probe.pdf")

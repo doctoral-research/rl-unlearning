@@ -1,81 +1,103 @@
-"""The scope of a label against random label noise.
+"""Figure 4: the scope of a label against random label noise, in four
+domains and under two unlearning methods.
 
-Each arm is compared with the run that labels matching steps only, seed by
-seed. (a) How often the two policies choose the same action on a common
-set of states. Random flips of 1% of the labels already move the policy
-about as far as unlearning itself did (dashed line), so agreement alone
-cannot attribute a difference to the specification. (b, c) The shift in
-the forget metric, which random flips leave centred on zero. The two
-domains get separate scales because CartPole's seed-to-seed spread is an
-order of magnitude larger.
+A dot table: one row of panels per domain and one column per measure.
+Within a domain, the rows are grouped by method. Each arm is compared with
+the run of the same method that labels matching steps only, seed by seed.
+Agreement is how often the two policies choose the same action on a common
+set of states. Random label flips already move the policy about as far as
+unlearning itself did (dashed segment). The shifts in final forget-region
+occupancy and return are differences to the matching-steps run, on a
+separate scale for each domain, because their spreads and return ranges
+differ by orders of magnitude. Crafter has no PPO-Lagrangian rows: its cost
+limit at 2.5% of the step limit never binds there.
 """
 from __future__ import annotations
-import json, sys
+
+import json
+import sys
 from pathlib import Path
-import matplotlib.pyplot as plt
+
 import numpy as np
-from scipy import stats
+
 sys.path.insert(0, str(Path(__file__).parent))
-import style  # noqa: E402
+import paperplot as pp  # noqa: E402
 
-style.setup()
+pp.setup("iclr")
 DATA = Path(__file__).resolve().parents[1] / "data"
-D = json.loads((DATA / "measurements.json").read_text())["drift"]
+M = json.loads((DATA / "measurements.json").read_text())
+METHODS = [("Reward penalty", M["drift"]), ("PPO-Lagrangian", M["drift_lag"])]
 
-NAME = {"wt": "scope", "n1": "1%", "n10": "10%"}
-COL = {"wt": style.ACCENT, "n1": style.INK, "n10": style.INK}
-rng = np.random.default_rng(0)
-
-
-def ci(v):
-    v = np.asarray(v, float)
-    return v.mean(), stats.t.ppf(0.975, len(v) - 1) * v.std(ddof=1) / np.sqrt(len(v))
-
-
-def strip(ax, xs, items, key):
-    for x, (dom, arm) in zip(xs, items):
-        v = D[dom]["arms"][arm][key]
-        ax.scatter(x + rng.uniform(-0.15, 0.15, len(v)), v, s=6, color=style.MUTE,
-                   alpha=0.55, edgecolor="none", zorder=2)
-        m, h = ci(v)
-        ax.errorbar(x, m, yerr=h, fmt="o", ms=4.2, color=COL[arm], ecolor=COL[arm],
-                    elinewidth=1.2, capsize=2.4, zorder=4)
-    ax.set_xticks(xs)
-    ax.set_xticklabels([NAME[a] for _, a in items], fontsize=7.5)
-    ax.tick_params(axis="x", length=0, pad=2)
-    style.ygrid(ax)
+NAME = {"wt": "Other scope", "n1": "1% flips", "n10": "10% flips"}
+COL = {"wt": pp.VERMILION, "n1": pp.BLUE, "n10": pp.BLUE}
+DOMS = ["FourRooms", "CartPole", "LunarLander", "Crafter"]
+MEASURES = [("agreement", "Action agreement"),
+            ("occupancy_shift", "Occupancy shift"),
+            ("return_shift", "Return shift")]
 
 
-fig, axes = plt.subplots(1, 3, figsize=(style.TEXTWIDTH, 1.9),
-                         gridspec_kw={"width_ratios": [1.62, 0.95, 0.70],
-                                      "wspace": 0.80})
+def rows(dom):
+    """Top-to-bottom rows of one domain: (label, method data or None, arm)."""
+    out = []
+    for mname, d in METHODS:
+        if dom not in d:
+            continue
+        out.append((mname, None, None))
+        out += [(NAME[a], d[dom], a) for a in ("wt", "n1", "n10") if a in d[dom]["arms"]]
+    return out
 
-ax = axes[0]
-items = [("FourRooms", "wt"), ("FourRooms", "n1"), ("FourRooms", "n10"),
-         ("CartPole", "wt"), ("CartPole", "n1")]
-xs = [0, 1.2, 2.25, 3.95, 5.15]
-strip(ax, xs, items, "agreement")
-for (lo, hi), dom in (((-0.45, 2.7), "FourRooms"), ((3.5, 5.6), "CartPole")):
-    b = np.mean(D[dom]["baseline_agreement"])
-    ax.plot([lo, hi], [b, b], color=style.MUTE, lw=0.9, ls="--", zorder=1)
-ax.text(-0.42, np.mean(D["FourRooms"]["baseline_agreement"]) - 0.03, "vs. baseline",
-        ha="left", va="top", fontsize=6.6, color=style.MUTE)
-ax.axvline(3.1, color=style.MUTE, lw=0.5, ls=":", zorder=0)
-for x0, dom in ((1.125, "FourRooms"), (4.55, "CartPole")):
-    ax.text(x0, 1.015, dom, transform=ax.get_xaxis_transform(), ha="center",
-            va="bottom", fontsize=8)
-ax.set_xlim(-0.55, 5.7)
-ax.set_ylim(0.3, 1.0)
-ax.set_ylabel("action agreement with\nmatching-steps run", linespacing=1.2)
-style.panel(ax, "a", dx=-0.30, dy=1.13)
 
-for ax, dom, letter in ((axes[1], "FourRooms", "b"), (axes[2], "CartPole", "c")):
-    arms = [a for a in ("wt", "n1", "n10") if a in D[dom]["arms"]]
-    strip(ax, [1.15 * i for i in range(len(arms))], [(dom, a) for a in arms], "occupancy_shift")
-    ax.axhline(0, color="black", lw=0.6, zorder=1)
-    ax.set_xlim(-0.6, 1.15 * (len(arms) - 1) + 0.6)
-    ax.set_title(dom, fontsize=8, pad=3)
-    style.panel(ax, letter, dx=-0.55 if dom == "FourRooms" else -0.72, dy=1.13)
-axes[1].set_ylabel("shift in forget-region\noccupancy", linespacing=1.2)
+def values(d, arm, key):
+    a = d["arms"][arm]
+    if key == "return_shift":
+        return np.asarray(a["return"]) - np.asarray(d["reference_return"])
+    return np.asarray(a[key])
 
-style.save(fig, Path(__file__).parent / "fig_drift.pdf")
+
+assert all(dom in M["drift"] for dom in DOMS), [d for d in DOMS if d not in M["drift"]]
+n_rows = [len(rows(dom)) for dom in DOMS]
+fig, axes = pp.figure(width="text", height=5.9, nrows=len(DOMS), ncols=3,
+                      gridspec_kw={"height_ratios": [n + 2.2 for n in n_rows],
+                                   "width_ratios": [1.15, 1, 1]})
+fig.get_layout_engine().set(hspace=0.03, wspace=0.04)
+for r, dom in enumerate(DOMS):
+    rr = rows(dom)
+    ys = np.arange(len(rr))[::-1].astype(float)
+    for c, (key, xlabel) in enumerate(MEASURES):
+        ax = axes[r, c]
+        group = []
+        for i, (y, (label, d, arm)) in enumerate(zip(ys, rr)):
+            if d is None:
+                group = []
+                continue
+            pp.seed_strip(ax, y, values(d, arm, key), color=COL[arm],
+                          horizontal=True, seed=31 * r + 7 * c + i)
+            group.append(y)
+            last_of_group = i + 1 == len(rr) or rr[i + 1][1] is None
+            if key == "agreement" and last_of_group:
+                # Agreement of this method's matching-steps run with its
+                # baseline, over the rows of the method.
+                b = float(np.mean(d["baseline_agreement"]))
+                ax.plot([b, b], [min(group) - 0.4, max(group) + 0.4],
+                        color=pp.INK2, lw=0.9, ls=(0, (3, 2)), zorder=1)
+        if key == "agreement":
+            ax.set_xlim(0.0, 1.0)
+        else:
+            pp.zero_line(ax, axis="x")
+        ax.set_yticks(ys)
+        ax.set_ylim(-0.6, len(rr) - 0.4)
+        ax.tick_params(axis="y", length=0)
+        ax.spines["left"].set_visible(False)
+        if c == 0:
+            ax.set_yticklabels([lab for lab, _, _ in rr])
+            for t, (_, d, _) in zip(ax.get_yticklabels(), rr):
+                if d is None:
+                    t.set_fontweight("bold")
+                    t.set_color(pp.INK)
+            pp.panel_label(ax, "abcd"[r], dom)
+        else:
+            ax.set_yticklabels([])
+        ax.set_xlabel(xlabel)
+        pp.xgrid(ax)
+
+pp.save(fig, Path(__file__).parent / "fig_drift.pdf")

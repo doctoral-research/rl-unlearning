@@ -32,11 +32,13 @@ import yaml
 
 RT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RT / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from paper_corpus import in_paper, paper_round  # noqa: E402,F401
 from scenarios.corpus import (load_corpus, resolve_views,          # noqa: E402
                               register_contrib_providers)
 
 register_contrib_providers()
-ENTRIES = {e.id: e for e in load_corpus(str(RT / "benchmark/behaviours"))}
+ENTRIES = {e.id: e for e in in_paper(load_corpus(str(RT / "benchmark/behaviours")))}
 LABELS = RT / "benchmark/labels"
 
 

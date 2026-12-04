@@ -10,6 +10,8 @@
 \usepackage{xcolor}
 \usepackage{hyperref}
 \usepackage{url}
+% Float-only pages start at the top instead of being centered.
+\makeatletter\setlength{\@fptop}{0pt}\makeatother
 
 \definecolor{codebg}{HTML}{F6F7F9}
 \definecolor{codekey}{HTML}{1F3B57}
@@ -23,191 +25,256 @@
   columns=fullflexible, breaklines=true,
 }
 
-\title{Specifying What to Forget:\\A Domain-Agnostic Language\\for Behavioural Unlearning in RL}
+\title{Specifying What to Forget:\\A Domain-Agnostic Language\\for Behavioral Unlearning in RL}
 
-\author{Anonymous authors\\Paper under double-blind review}
+% Fill in the four red placeholders.
+\author{\textcolor{red}{Author name}\\
+\textcolor{red}{Affiliation}\\
+\texttt{\textcolor{red}{author@example.org}}
+\And
+\textcolor{red}{Supervisor name}\\
+\textcolor{red}{Affiliation}\\
+\texttt{\textcolor{red}{supervisor@example.org}}}
 
 \newcommand{\fix}{\marginpar{FIX}}
 \newcommand{\new}{\marginpar{NEW}}
 
-% Uncomment for the camera-ready version only; submissions are anonymous.
-% \iclrfinalcopy
+% Final layout: the author block shows the names and there are no line
+% numbers. The style is used for layout only, so the running header it sets
+% is replaced after \maketitle.
+\iclrfinalcopy
 
 \begin{document}
 \maketitle
+% The ICLR style is used for layout only. \maketitle sets an ICLR running
+% header, so it is replaced here, after \maketitle has set it.
+\lhead{Preprint}
 
 \begin{abstract}
-Methods for removing a behaviour from a trained reinforcement-learning
-policy take the behaviour as given. In practice it is fixed by a few lines
-of environment-specific code that select which steps of a rollout to
-forget, and the English description those lines implement often leaves
-the selection open. We present \textsc{ForgetScenario}, a declarative
-language for stating what to forget. Its only contact with a domain is a
-\emph{feature view}, a map from observations, environment state and the
-\texttt{info} dictionary to named, typed quantities that records how each
-name was obtained, so a specification refers to quantities by name and
-runs unchanged wherever a view supplies them. Over the view the language
-provides conditions, regions, episode aggregates, quantifiers over agents
-and a nestable temporal fragment with a formal semantics, together with a
-validator that checks names, types and vacuity and a gate that admits a
-learned view only above a stated held-out accuracy. We
-instantiate the language in nine environments from five families and
-evaluate it on fifteen behaviours, comparing each formalisation, step by step, with reference labels that language-model readers proposed from the
-description alone and that we checked by hand. Six reproduce them
-exactly. Agreement among the
-readers locates each
-remaining disagreement in the sentence or in the formalisation. A person
-outside the author team labelled every step by hand, and these labels
-agree with the reference at a median $\kappa$ of 0.95 and confirm four of
-the five errors attributed to formalisations. A
-controlled comparison shows that a description phrased as a goal is read
-as its complement under every instruction we tried. Finally, choosing
-which steps of an episode carry the label shifts the unlearned policy
-beyond the effect of random label noise in a gridworld, and not in
-continuous control.
+Unlearning a behavior from a reinforcement learning (RL) policy starts from
+a decision about which steps of experience to forget. Current work makes this decision with environment-specific code that is
+rarely published, so two methods evaluated on the same environment may
+remove different behaviors. In this paper, we introduce \textsc{ForgetScenario}, a
+declarative language for specifying behaviors to unlearn. A specification
+refers to named, typed features of the environment, can relate steps in time, and states explicitly which steps of an episode carry
+the forget label. We release 40 specifications of behaviors in 10
+environments, including Crafter, with recorded episodes that five
+annotators labeled step by step. In four domains, we show that the choice between labeling the steps of a
+behavior and labeling whole episodes moves the unlearned policy further
+than random label noise does. In LunarLander, labeling whole
+episodes even makes the behavior more frequent. Finally, on 25 of the 40
+behaviors, the formalization agrees with the annotators within the range
+of their agreement with each other. For most of the other 15, the
+annotators' reading needs a reference to earlier steps or another extension
+of the language.
 \end{abstract}
 
 \section{Introduction}
 
-Suppose a deployed agent does something its operator wants stopped. It
-routes through a region it should avoid, exploits a shortcut, or adopts a
-gait that looks wrong. The unlearning literature offers a growing set of
-procedures for removing such behaviour from a trained policy
-\citep{bourtoule2021machine,cao2015towards,zhang2024npo}. Each of them
-starts from a partition of experience into steps to forget and steps to
-retain. How that partition is produced is rarely part of the
+Machine unlearning aims to remove the influence of specific data or
+behavior from a trained model \citep{cao2015towards,bourtoule2021machine}.
+In reinforcement learning (RL), a natural use case is the removal of an
+undesired behavior from a deployed policy, for example a route through a
+region that the agent should avoid, an exploited shortcut, or an unsafe
+maneuver. A growing number of methods perform such removal
+\citep{zhang2024npo,ye2025reinforcement,gong2025trajdeleter}, and all of
+them start from a partition of experience into steps to forget and steps to
+retain. However, how this partition is obtained is rarely part of the
 contribution.
 
-In practice it is a predicate written by hand over whatever the
-observation vector contains, applied to a rollout buffer, written
-separately for each environment and seldom published with the method. It
-also settles questions that the English description leaves open: where a
-threshold lies, which steps of an episode count once the behaviour has
-occurred, and which side of the sentence names the behaviour. Two papers
-that report a forget rate on the same environment can therefore be
+In practice, the partition is computed by a predicate that is written by
+hand over the observation vector and applied to a rollout buffer. The
+predicate is written separately for each environment and is seldom
+published with the method. It also answers questions that the natural-language description of the
+behavior does not settle, e.g., where a
+threshold lies, and whether the forget label belongs to the steps at which
+the behavior occurs or to every step of an episode in which it occurs. As a
+result, two papers that report a forget rate on the same environment may be
 measuring different sets of steps.
 
-We treat the specification as an artefact in its own right, with a
-syntax, a semantics, a checker and an evaluation. Our contributions are
-the following.
+In this paper, we make the forget specification an explicit, reusable
+object. We introduce \textsc{ForgetScenario}, a declarative language in
+which a behavior to unlearn is written as a short document over named,
+typed features (e.g., \texttt{agent\_x} in a gridworld) instead of
+observation indices. The features are supplied by a \emph{feature view},
+i.e., a function that computes named quantities from the observation, the
+environment's state and its \texttt{info} dictionary. A specification
+therefore runs unchanged in any environment whose view provides the names
+it uses. The language combines conditions, episode aggregates and temporal
+operators, and it states explicitly whether the label falls on the steps of
+the behavior or on whole episodes in which the behavior occurs. A validator rejects specifications that refer to unknown features or can
+never label a step. A preview shows which steps a specification selects on
+recorded episodes.
 
+We use the language to specify 40 behaviors in 10 environments, which range
+from gridworlds and classic control to MuJoCo locomotion, multi-agent
+foraging and the open-world survival game Crafter \citep{hafner2022crafter}.
+Each of the 25 behaviors that we added to an initial set of 15 is shown by
+our own trained agents, for example napping in daylight in Crafter or
+firing the engines after landing in LunarLander. We then show that a
+specification choice changes the outcome of unlearning. In four domains, we find that labeling whole episodes, compared with
+labeling the steps of a behavior, moves the unlearned policy further than
+random label noise does. In LunarLander, it even makes the behavior more
+frequent. Finally, we evaluate how well
+formalizations capture what their descriptions mean. Five annotators
+labeled every recorded step of the 40 behaviors. We compare each
+formalization with their labels, step by step.
+
+Our contributions are as follows:
 \begin{itemize}
-\item \textbf{A language} (Section~\ref{sec:language}). A specification
-never reads a policy's observation. It reads a feature view
-$\Sigma:(o,\texttt{info},\texttt{env})\rightarrow\mathbb{R}^{n}$ whose
-features carry names, types, ranges and a provenance recording how the
-names were obtained. Over the view sits a grammar of conditions, regions,
-derived features, episode aggregates, quantifiers over indexed agents and
-a nestable temporal fragment, with a formal syntax and semantics
-(Appendix~\ref{app:formal}). A validator checks names, types, ranges and
-vacuity, and a learned view is admitted only above a stated held-out
-fidelity.
+\item We introduce \textsc{ForgetScenario} (Section~\ref{sec:language}), a
+typed language for behaviors to unlearn. Its feature views record how each
+feature name was obtained, its temporal operators relate a step to its
+neighbors in time, and its scope field states which steps carry the label.
+A validator, documentation of each view and a preview support the author.
+Appendix~\ref{app:formal} gives the formal syntax and semantics.
 
-\item \textbf{An evaluation protocol for specifications}
-(Section~\ref{sec:eval}). Fidelity is measured step by step, with
-chance-corrected agreement, against independent readings of the English
-description, and the agreement among those readings decides whether a
-disagreement belongs to the sentence or to the formalisation.
+\item We release 40 specifications of behaviors in 10 environments
+(Section~\ref{sec:corpus}), together with recorded episodes of 11{,}170
+steps that five annotators labeled step by step, as a benchmark for
+specification and unlearning methods.
 
-\item \textbf{Two measured consequences} (Sections~\ref{sec:polarity}
-and~\ref{sec:drift}). Whether a description names the behaviour to remove
-or the behaviour to keep decides which side readers label, whatever the
-instruction. Which steps of an episode carry the label changes the
-unlearned policy beyond the effect of random label noise in one of the two
-domains we test.
+\item We show that the scope of the label, which the language makes
+explicit, changes the unlearned policy beyond the effect of label noise in
+each of four domains (Section~\ref{sec:drift}).
+
+\item We evaluate usability (Section~\ref{sec:eval}). On 25 of the 40
+behaviors, the formalization agrees with five human annotators within the
+range of their agreement with each other, and on 19 as closely as they
+agree on average. The annotators' written rules show why the other
+formalizations fall short, which identifies the next extension of the
+language. In addition, a check on the wording of descriptions flags the
+goal-phrased descriptions that model readers invert.
 \end{itemize}
 
 \section{Related work}
 \label{sec:related}
 
-\paragraph{Machine unlearning.} Exact unlearning retrains without the
-forgotten data \citep{bourtoule2021machine,cao2015towards}. Approximate
-methods edit the trained model directly, and work on language models
-supplies both benchmarks \citep{maini2024tofu} and objectives such as
-negative preference optimisation \citep{zhang2024npo}. Throughout, the
-forget set is given as a set of examples, so the question of how to
-specify it does not arise.
+\paragraph{Machine unlearning.} Exact unlearning retrains the model
+without the data to be forgotten \citep{bourtoule2021machine,cao2015towards},
+whereas approximate methods modify the trained model directly. Recent
+benchmarks and objectives for language models \citep{maini2024tofu,zhang2024npo}
+follow the same pattern. In all of these settings, the forget set is given
+as a list of examples, so the question of how to specify it does not arise.
+In RL, by contrast, a behavior has to be described before it can be
+removed, which is the problem that we address.
 
 \paragraph{Unlearning in reinforcement learning.}
-\citet{ye2025reinforcement} unlearn an environment or one of its features.
+\citet{ye2025reinforcement} unlearn an environment or one of its features,
 \citet{gong2025trajdeleter} unlearn recorded trajectories from offline
-agents, and \citet{zhang2025rule} use reinforcement learning as the
-mechanism for unlearning in language models. In each case the target
-arrives already delimited, as an environment, a set of episodes or a set
-of queries. A behaviour is different. It has no extensional listing, every
-policy realises it differently, and it changes under the unlearning update
-itself, so it has to be described rather than enumerated. We are not
-aware of prior work that treats that description as an object with a
-syntax, a semantics and a measured fidelity.
+agents, and \citet{zhang2025rule} use RL as the mechanism for unlearning
+in language models. In each case, the target is delimited in advance as an
+environment, a set of episodes or a set of queries. A behavior, in
+contrast, cannot be listed exhaustively, because different policies
+realize it in different ways and the unlearning update changes where it
+occurs. It therefore has to be described, for example as a predicate over
+states and actions. To the best of our knowledge, no prior work treats
+this description as an object with a syntax, a semantics and a measured
+fidelity.
 
 \paragraph{Temporal logics and monitoring.} Linear temporal logic
 \citep{pnueli1977temporal} underlies TLTL, whose quantitative semantics
-turn a formula into a reward \citep{li2017tltl}, and reward machines expose
-a reward function as an automaton over high-level events
+turn a formula into a reward \citep{li2017tltl}, while reward machines
+expose a reward function as an automaton over high-level events
 \citep{icarte2018reward}. Monitors for signal temporal logic evaluate
-formulas over finite recorded signals \citep{maler2004monitoring}, which is
-also how our temporal fragment is used: a formula is checked at each
-position of a finite episode. TLTL and reward machines specify behaviour
-to be acquired, and all three assume a given map from states to the
-propositions or signals a formula mentions. Our language makes that map
-an explicit, typed object with a recorded provenance.
+formulas over finite recorded signals \citep{maler2004monitoring}, which
+is also how we use our temporal fragment: a formula is checked at each
+position of a finite episode. TLTL and reward machines specify behavior to
+be acquired, and all three approaches assume a given map from states to the
+propositions or signals that a formula mentions. In our language, this map
+is an explicit, typed object with a recorded provenance.
 
-\paragraph{Constraints and shields.} Constrained policy optimisation
+\paragraph{Constraints and shields.} Constrained policy optimization
 \citep{achiam2017cpo} and shielding \citep{alshiekh2018shielding} keep an
-agent away from forbidden behaviour during training or execution. A
-ForgetScenario can serve as their cost function or unsafe set, and the
-reward-penalty baseline we run is an instance of that use.
-Both lines of work take the forbidden set as given.
+agent away from forbidden behavior during training or execution. A
+\textsc{ForgetScenario} specification can serve as their cost function or
+unsafe set. In Section~\ref{sec:drift}, for example, we use the labels as
+the cost of PPO-Lagrangian \citep{ray2019benchmarking}. Both lines of
+work, however, assume that the forbidden set is given.
 
 \paragraph{From natural language to formal specifications.} nl2spec
 \citep{cosler2023nl2spec} and Lang2LTL \citep{liu2023lang2ltl} translate
 English into temporal logic with language models and score a translation
-against a reference formula. We compare at the level an unlearning method
-consumes, the per-step labels a specification induces on trajectories,
-and we also measure how far the English determines those labels at all.
-Ambiguity in natural-language requirements is a long-standing concern of
-requirements engineering \citep{berry2004ambiguity}, and the degree words
-and polarity effects we measure are instances of its lexical and
-pragmatic ambiguity.
+against a reference formula. We instead compare specifications at the
+level that an unlearning method consumes, i.e., the per-step labels that a
+specification induces on trajectories, and also measure how far the
+English description determines these labels. The degree words and polarity
+effects that we measure are instances of the lexical and pragmatic
+ambiguity that requirements engineering has long studied
+\citep{berry2004ambiguity}.
 
 \paragraph{Reward misspecification.} An objective that differs from the
 intended one yields policies that exploit the difference
 \citep{pan2022effects,skalse2022defining}. A misspecified forget target is
-the mirror image. The method removes something, and the reported number
-says that the intended behaviour is gone.
+the mirror image of this problem: the method removes a behavior that may
+not be the intended one, while the reported forget rate suggests that the
+intended behavior is gone.
 
 \paragraph{Language models as annotators.} Language models can match or
-exceed crowd workers on text annotation \citep{gilardi2023chatgpt}, but
-models of one family are not independent judges and tend to favour their
-own outputs \citep{panickssery2024llm}. Our reference labels come from
-such readers, and Section~\ref{sec:limitations} discusses what that does
-and does not allow us to conclude. We report agreement as Cohen's
+exceed crowd workers on text annotation \citep{gilardi2023chatgpt}.
+However, models of one family are not independent judges and tend to favor
+their own outputs \citep{panickssery2024llm}. Since a language model
+proposed the labels that we then checked, Section~\ref{sec:limitations}
+discusses what this allows us to conclude. We report agreement as Cohen's
 $\kappa$ \citep{cohen1960coefficient}.
 
 \paragraph{Environments.} We use MiniGrid \citep{chevalier2023minigrid},
 Gymnasium classic control and Box2D \citep{towers2024gymnasium}, MuJoCo
-\citep{todorov2012mujoco} and level-based foraging
-\citep{papoudakis2021benchmarking}.
+\citep{todorov2012mujoco}, level-based foraging
+\citep{papoudakis2021benchmarking} and Crafter \citep{hafner2022crafter}.
 
 \section{The language}
 \label{sec:language}
 
+A \textsc{ForgetScenario} specification answers three questions about a
+behavior: which quantities of the environment it depends on, at which steps
+it occurs, and which steps should therefore carry the forget label. As a
+first example, the following specification describes the behavior ``Stop
+routing through the bottom-right room on the way to the goal'' in MiniGrid
+FourRooms, a $19\times19$ grid in which walls at $x=9$ and $y=9$ separate
+four rooms and $y$ grows downward.
+
+\begin{lstlisting}[language=,aboveskip=6pt,belowskip=6pt,basicstyle=\ttfamily\small]
+env_id: MiniGrid-FourRooms-v0
+match_mode: proportion
+match_threshold: 0.15
+applies_to: matching_steps
+groups:
+- name: bottom_right_room
+  conditions:
+  - {dim: agent_x, op: ">", value: 9.5}
+  - {dim: agent_y, op: ">", value: 9.5}
+\end{lstlisting}
+
+The two conditions refer to the features \texttt{agent\_x} and
+\texttt{agent\_y}, which the FourRooms feature view supplies
+(Section~\ref{sec:views}), and together they hold at the steps at which the
+agent is in the bottom-right room. The field \texttt{match\_mode} reports
+an episode as showing the behavior when at least 15\% of its steps are in
+the room. The field \texttt{applies\_to} places the forget label on those
+steps only (Section~\ref{sec:grammar}). The rest of this section describes
+the parts of the language in turn.
+
 \subsection{Feature views}
 \label{sec:views}
 
-The observation is frequently the wrong place to look. A MiniGrid agent
-may observe a $7\times7\times3$ egocentric image in which no index means
-\texttt{agent\_x}, and Gymnasium's MuJoCo wrappers drop the root $x$
-coordinate so that policies stay translation invariant. A language that
-reads observations directly inherits both problems.
+Writing a specification directly over observations is often not possible.
+For example, a MiniGrid agent may observe a $7\times7\times3$ egocentric
+image in which no entry corresponds to \texttt{agent\_x}, and Gymnasium's
+MuJoCo environments leave the robot's horizontal position out of the
+observation so that policies do not depend on it. A specification over
+observation indices could not state a behavior that depends on either
+quantity.
 
-A view is a map
-$\Sigma:(o,\texttt{info},\texttt{env})\rightarrow\mathbb{R}^{n}$ together
-with the names, types and ranges of its $n$ features. Because $\Sigma$
-may read the \texttt{info} dictionary and the environment object, a
-scenario can be written over quantities the agent never observes. Views
-resolve through a cascade of tiers, and each view records how it was
-obtained:
+A \emph{feature view} is the interface between specifications and an
+environment. It is a map
+$\Sigma:(o,\texttt{info},\texttt{env})\rightarrow\mathbb{R}^{n}$ from the
+observation $o$, the \texttt{info} dictionary and the environment object to
+$n$ features, together with the name, type and range of each feature.
+Since $\Sigma$ may read the environment object, a specification can refer
+to quantities that the agent never observes. Views are resolved through a
+cascade of tiers, in which each view records how its feature names were
+obtained, i.e., its \emph{provenance}:
 
 \begin{center}
 \begin{tabular}{@{}lll@{}}
@@ -218,421 +285,593 @@ Provenance & Tier & How the names were obtained \\
 \texttt{declared:table} & table & hand-registered name table \\
 \texttt{auto:info\_dict} & generic & scalar keys read from \texttt{info} \\
 \texttt{declared:identity} & fallback & anonymous \texttt{dim\_0, dim\_1, \dots} \\
-\texttt{learned:<kind>} & learned & fitted from data, with a fidelity score \\
+\texttt{learned:<kind>} & learned & predicted from images (Section~\ref{sec:learned}) \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-Provenance makes portability checkable, and it exposes a failure that
-integer indices hide. Under a hand-written HalfCheetah table
-\texttt{rooty} is index 1, while under \texttt{auto:mujoco}, which indexes
-$q_{\text{pos}}\mathbin\Vert q_{\text{vel}}$ including the dropped root
-coordinate, it is index 2. A scenario written as \texttt{dim: rooty} is
-correct under both, and one written as \texttt{dim: 1} under only one.
-Appendix~\ref{app:views} lists the view of every environment in the
-corpus.
+Recording the provenance makes it possible to check whether a
+specification carries over from one view to another. It also exposes an
+error that integer indices hide. In MuJoCo, the state of the simulator
+consists of the joint positions $q_{\text{pos}}$ and the joint velocities
+$q_{\text{vel}}$, and the observation omits the first entry of
+$q_{\text{pos}}$, the horizontal position of the robot's root. A
+hand-written HalfCheetah table that follows the observation therefore
+places the torso pitch \texttt{rooty} at index 1, whereas
+\texttt{auto:mujoco}, which reads $q_{\text{pos}}$ and $q_{\text{vel}}$
+from the simulator, places it at index 2. A specification that names
+\texttt{rooty} is correct under both views, whereas one that uses index 1
+is correct under only one of them. Appendix~\ref{app:views} lists the views
+of all environments in the corpus.
+
+Names and types alone do not tell an author what a feature means. In
+MiniGrid, for instance, \texttt{agent\_y} counts rows from the top, so a
+condition for ``the bottom-right room'' needs large values of
+\texttt{agent\_y}. We therefore document each view with one line per
+feature (its meaning, unit and sign convention), a short description of
+the environment's layout and the encoding of its actions. Our tooling
+checks that the documentation names exactly the features of the view and
+prints both together for an author.
 
 \subsection{Scenarios}
 \label{sec:grammar}
 
-A scenario is a YAML document checked against a JSON Schema. Its
-state-level core is a group expression: a conjunction of conditions on
-named features, boolean combinations of groups, and region shorthands
-(boxes, their complements, ellipsoids and polygons). \texttt{derived}
-defines new features by arithmetic over a whitelist of functions.
-\texttt{aggregates} reduce an episode to scalars such as sums, extrema and
-distinct counts. \texttt{families} index repeated blocks of features, such
-as one block per agent, and a derived feature can quantify over their
-members with \texttt{min}, \texttt{max}, \texttt{any} or \texttt{all}, so
-that the scenario does not depend on team size. A temporal formula
-combines group expressions with \texttt{not}, \texttt{and}, \texttt{or},
-\texttt{next}, \texttt{previous}, \texttt{eventually}, \texttt{always},
-\texttt{until}, \texttt{consecutive} and \texttt{then\_within}, nested to
-any depth and evaluated at a position of a finite episode.
+A scenario is a YAML document, checked against a JSON Schema. Its core is a
+\emph{group expression}, i.e., a conjunction of conditions on named
+features, which can be combined with \texttt{all\_of}, \texttt{any\_of}
+and \texttt{not} or written with region shorthands (boxes, their
+complements, ellipsoids and polygons). A condition may also test the
+action taken at a step. Three further fields extend what a group can refer
+to. The \texttt{derived} field defines new features by arithmetic over the
+features of the view. The \texttt{aggregates} field reduces an episode to
+scalars such as sums, extremes and counts of distinct values. The
+\texttt{families} field indexes repeated blocks of features (e.g., one
+block per agent), over which a derived feature can take a minimum or a
+maximum or quantify existentially or universally, so that a scenario does
+not depend on the number of agents.
 
-Two fields turn a predicate into training labels. \texttt{match\_mode}
-decides which episodes are selected: an episode is selected when any step
-matches, when all steps match, when the fraction of matching steps reaches
-a threshold, when a condition on its aggregates holds, or when a temporal
-formula holds at its first step. \texttt{applies\_to} decides which steps
-carry the label. Under \texttt{matching\_steps} a step is labelled when
-the state predicate, or the temporal formula, holds at that step. Under
-\texttt{whole\_trajectory} every step of a selected episode is labelled.
-Selection is made per episode, so a rollout buffer that concatenates
-several episodes is first split at episode boundaries.
-Appendix~\ref{app:formal} gives the grammar and the labelling function
-formally. Figure~\ref{fig:examples} shows three formalisations from the
-corpus, one quantifying over agents, one built from episode aggregates and
-one temporal, and Appendix~\ref{app:gallery} lists every formalisation
-next to its description.
+For behaviors that unfold over time, a temporal formula combines group
+expressions with \texttt{not}, \texttt{and}, \texttt{or}, \texttt{next},
+\texttt{previous}, \texttt{eventually}, \texttt{always}, \texttt{until},
+\texttt{consecutive} and \texttt{then\_within}, nested to any depth. The
+formula is evaluated at each step of a finite episode. For example,
+\texttt{previous} requires that a condition holds at the step before, and
+\texttt{consecutive} requires that it holds at $k$ steps in a row.
+
+Two fields, \texttt{match\_mode} and \texttt{applies\_to}, turn a
+predicate into training labels. The field \texttt{match\_mode} decides which episodes show the behavior: an episode
+is selected when any step matches, when all steps match, when the fraction
+of matching steps reaches a threshold, when a condition on its aggregates
+holds, or when a temporal formula holds at its first step. The field
+\texttt{applies\_to} decides which steps of a selected episode carry the
+label. Under \texttt{matching\_steps}, a step is labeled when the predicate
+(or the temporal formula) holds at that step, whereas under
+\texttt{whole\_trajectory}, all steps of the episode are labeled. We call
+this choice the \emph{scope} of the label, and Section~\ref{sec:drift}
+shows that it changes the outcome of unlearning. Selection is made per
+episode, so a rollout buffer that concatenates several episodes is first
+split at episode boundaries. Appendix~\ref{app:formal} gives the grammar
+and the labeling function formally.
+
+Figure~\ref{fig:examples} shows three formalizations from the corpus. In
+(a), from multi-agent foraging, the family \texttt{agent} collects the row
+and column of each of the three agents, and the derived feature
+\texttt{closest\_pair} is the smallest Manhattan distance between any two
+of them. A step matches when two agents stand on the same cell or on neighboring
+cells (distance below 2). An episode is reported when at least 20\% of its
+steps match. In (b), from FourRooms, two aggregates count the steps of an episode and
+the distinct cells that it visits, so that their difference is the number
+of revisits. An episode with more than four revisits is labeled in full. In (c), the temporal formula holds at a step
+at which the agent turns left inside the bottom-right room and was outside
+the room one or two steps earlier. The label therefore falls on the turn at
+the crossing and not on later turns inside the room.
+Appendix~\ref{app:gallery} lists the formalizations next to their
+descriptions.
 
 \input{generated/examples}
 
-\subsection{Validation}
+\subsection{Tooling}
 \label{sec:validation}
 
-The validator works in three stages. The schema stage checks structure.
-The view stage resolves every feature name against the bound view and
-rejects unknown names, contradictory conditions and aggregates outside a
-trajectory-level match mode. It warns when a comparison does not suit a
-feature's type, such as ordering a categorical feature, and when a
-threshold lies outside a feature's declared range, so that a condition can
-never hold or always holds. When rollouts are supplied, the empirical
-stage rejects a specification that labels no step or every step. Further
-warnings flag constructions whose labels are probably not what the author
-meant, and Appendix~\ref{app:validator} shows the validator's messages on a
-set of faulty scenarios.
-An existential temporal operator at the top level of a
-\texttt{matching\_steps} formula, for example, labels every step up to the
-last witness rather than the witness itself.
+The validator checks a specification in three stages, the first of which
+checks its structure against the schema. The second resolves all feature
+names against the bound view and rejects unknown names, contradictory
+conditions and aggregates outside a trajectory-level match mode. This stage
+also warns when a comparison does not suit a feature's type (e.g., ordering
+a categorical feature) and when a threshold lies outside a feature's
+declared range, so that a condition can never hold or always holds. The
+third stage runs when recorded episodes are supplied and rejects a
+specification that labels no step or every step. Further warnings flag
+constructions whose labels are probably not what the author intended. For
+example, \texttt{eventually} at the top level of a \texttt{matching\_steps}
+formula labels every step up to the last step at which its argument holds,
+i.e., a whole prefix of the episode. Appendix~\ref{app:validator} shows the
+validator's messages on a set of faulty scenarios.
 
-These checks establish that a specification is well formed and not
-vacuous. They do not establish that it means what its description says. We
-stress-tested them with two open code models, Qwen2.5-Coder 7B and 32B,
-writing scenarios from the thirteen descriptions the grammar states exactly
-(Appendix~\ref{app:authoring}). The validator accepted 85\% and 77\% of
-their scenarios. On the four FourRooms entries, where it also ran the
-empirical stage, each model had two scenarios accepted and none was
-vacuous. Yet all four labelled different steps from our formalisations,
-with a Jaccard similarity between 0.00 and 0.18. Passing every check is
-easy and says little about meaning. We therefore make no claim that models
-can author scenarios, and we measure fidelity separately
-(Section~\ref{sec:eval}).
-
-One further check reads the description rather than the specification. A
-behaviour description must name the behaviour to remove, and a lint run
-over the corpus flags a description that does not open with a prohibition
-such as \emph{stop}, \emph{never} or \emph{avoid}. Section~\ref{sec:polarity}
-measures why this matters.
+These checks ensure that a specification is well formed and not vacuous.
+However, they cannot ensure that it labels the steps that its description
+refers to. The tooling therefore also shows the author what a specification
+does. It prints the documentation of the view next to the feature names. It
+also prints a preview of what a specification selects on recorded episodes: the
+number of selected steps, the episodes and time spans in which they occur,
+and the values of every feature on the selected and on the remaining
+steps. For a formalization of a doorway in FourRooms, for example, the
+preview shows selected steps in 2 of 20 episodes, with \texttt{agent\_x}
+between 14 and 15, whereas the documentation of the view states that the
+doorways move between episodes. The preview thus exposes an error that the
+validator cannot detect (Appendix~\ref{app:validator}). Finally, a check on
+the wording of descriptions flags any description that does not open with
+a prohibition such as \emph{stop}, \emph{never} or \emph{avoid}, since a
+description should state the behavior to remove
+(Section~\ref{sec:polarity} shows why).
 
 \subsection{Learned views}
 \label{sec:learned}
 
-Every tier above rests on someone already knowing what the features mean.
-A raw pixel observation offers no such foothold. A probe closes the gap:
-it is fitted from raw observations to the semantic features a scenario
-needs, and its predictions are exposed as a view. A fitted view can be
-wrong, and a wrong view is worse than a missing one, because every
-scenario written against it inherits the error silently. The probe is
-therefore fitted on one split and scored on another, per feature, and the
-view carries the score of its weakest feature, since a scenario may
-depend on any of them. A view scoring below a stated threshold (0.9 here)
-is refused.
+In the tiers above, the environment provides the quantities that a
+specification needs, either in its state or through a table of names. For
+an environment that provides only images, a view can be learned instead.
+We train a model, which we call a \emph{probe}, to predict each feature that a
+specification needs from the raw observation, using recorded steps whose
+true feature values are known, and we use its predictions as the view. A
+learned view can be wrong, which is worse than a missing view, because
+every specification written against it inherits the error without a
+warning. We therefore train the probe on one part of the recorded steps
+and measure its accuracy on another part, separately for each feature. The
+view carries the accuracy of its weakest feature, since a specification
+may depend on any of them, and a view below a stated threshold (0.9 in our
+experiments) is refused.
 
-Both outcomes occur (Figure~\ref{fig:probe}). From a full-grid render of
-FourRooms, position is recovered with exact-match accuracy 0.947 and
-0.959, and a spatial scenario runs unchanged on pixels, agreeing with the
-ground-truth labels on 400 of 400 steps. From the egocentric observation
-the same procedure scores 0.06 and the view is refused. That is the
-correct outcome, because a partially observed view does not determine
-absolute position.
+Both outcomes occur in practice (Figure~\ref{fig:probe}). From a full-grid
+image of FourRooms, the probe recovers the agent's position with an
+exact-match accuracy of 0.947 for $x$ and 0.959 for $y$. A spatial
+specification then runs unchanged on images and agrees with the labels
+computed from the true state on all 400 test steps. From the egocentric
+observation, the same procedure reaches an accuracy of 0.06 and the view is
+refused. This is the correct outcome, because an egocentric observation
+does not determine the agent's absolute position.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.80\textwidth]{figures/fig_probe.pdf}
-\caption{Held-out probe predictions against ground truth on
-MiniGrid-FourRooms, 4769 samples, with $x$ and $y$ jittered horizontally
-for legibility. The dashed line is $y=x$. \textbf{(a)} The full-grid
-render determines the agent's position and the probe recovers it, so the
-view is admitted. \textbf{(b)} The egocentric observation does not
-determine it. The probe collapses onto the mean and is refused. Scores are
-exact match after rounding, the criterion the gate applies to an ordinal
-feature.}
+\includegraphics{figures/fig_probe.pdf}
+\caption{A learned view is admitted only when it recovers the features
+that specifications need. The panels plot the probe's predictions on
+held-out steps of MiniGrid-FourRooms (4{,}769 samples, with $x$ and $y$
+jittered horizontally for legibility) against the true values. The dashed
+line is $y=x$. Panel titles give the exact-match accuracy for $x$ and $y$
+after rounding, which is the criterion applied to an ordinal feature
+(threshold 0.9). \textbf{(a)} The full-grid image (17{,}328 input values)
+determines the agent's position, the probe recovers it, and the view is
+admitted. \textbf{(b)} The egocentric observation (147 input values) does
+not determine the position, so the probe collapses onto the mean and the
+view is refused.}
 \label{fig:probe}
 \end{figure}
 
-\section{Evaluating specifications}
-\label{sec:eval}
-
-\subsection{The behaviours}
+\section{A corpus of 40 behaviors}
 \label{sec:corpus}
 
-The evaluation covers fifteen behaviours over nine environments in five
-families, each stated in one English sentence of the kind an operator
-would write when asking for a behaviour to be removed. Thirteen are
-formalised exactly. Two are formalised approximately (\emph{partial}),
-because the grammar cannot count a repeated pattern of cells or measure
-the distance to a failure that did not happen, and each records the
-approximation it uses. Appendix~\ref{app:corpus} lists them.
+We release 40 specifications of behaviors that someone deploying an RL
+agent might ask to have removed. Each consists of a one-sentence
+description, a formalization and a set of recorded episodes.
+Table~\ref{tab:corpus40} summarizes them by environment.
 
-\subsection{Reference labels}
-\label{sec:readers}
+\input{generated/corpus40}
 
-Fidelity needs a reference that owes nothing to the formalisation it
-judges. We built ours in two stages over the recorded rollouts of the
-fifteen entries, 6272 steps in all and between 77 and 1600 per entry. In
-the first stage, language-model readers proposed a label for every step
-from the description alone. Each reader was an instance of Claude Opus~5
-that we started from a fresh context under prompts we wrote. It saw the
-English sentence and a table of per-step feature values and nothing
-else: no scenario file, no other reader's labels and no result. Where the
-sentence left a threshold or a time span open, the reader had to choose
-one and state it before labelling, so every choice that a sentence leaves
-to its reader is on record. Two or three readers read each entry, and
-their common labels, or the per-step majority where they differed,
-formed the proposal. In the second stage we checked every proposed label
-by hand against the description and the feature values. The first stage
-keeps the reading independent of the formalisation, and the second makes
-a person answerable for every label. The reference labels are ours. Our
-check confirmed every proposal, so the reference coincides with the
-readers' labels and the analyses of reader agreement below apply to it
-directly. Appendix~\ref{app:readers} gives every round of readers, our
-prompts in full and the proposals we discarded.
+\paragraph{Where the behaviors come from.} We wrote the first 15
+descriptions ourselves, to cover nine environments from five families and
+the main constructs of the language. They include spatial restrictions in
+gridworlds and classic control, temporal patterns such as a turning reflex
+or pacing, falls and somersaults in locomotion, and the behavior of teams in
+multi-agent foraging. The other 25 are behaviors of our own trained agents in Crafter, LunarLander,
+CartPole and FourRooms. For these, we rolled out the agents of 15 training
+seeds, listed behaviors that a user of the agent would plausibly want
+removed, and kept those that occur in the rollouts. Examples are napping in
+daylight, cutting down trees and letting zombies come close in Crafter,
+firing the engines after landing and flicking between the side engines in
+LunarLander, and jerking the cart back and forth in CartPole. Each of the 25 behaviors occurs in at least 10\% of our agents' episodes
+(73\% for the median behavior). All 40 descriptions are phrased as
+prohibitions, as the wording check requires.
 
-The first round used a neutral instruction, to decide for every step
-whether the described behaviour is occurring. One of its three readers
-marked the complementary set on all four of its entries, and its labels
-were aligned in polarity to those of the other two readers, never to the
-formalisation, before the majority was taken. Later rounds stated that the
-sentence names a behaviour to be stopped and asked for the steps where it
-happens. Section~\ref{sec:polarity} measures what that instruction does.
+\paragraph{What the corpus covers.} The formalizations exercise most parts
+of the language (Table~\ref{tab:corpus40}). Of the 40 formalizations, 15
+test the action taken at a step, five use the temporal fragment, six define
+derived features, four reduce episodes to aggregates and one quantifies
+over a family of agents. Six place the label on whole episodes and the other 34 on the steps of the
+behavior. All formalizations pass the validator, and we formalize 36
+behaviors exactly.
+For the other four, which we call \emph{partial}, the formalization
+approximates the description and records why. Two of them require knowing
+what happened earlier in the episode (a crafting table built before, or a
+repeated pattern of cells), one requires the distance to a failure that
+did not happen, and one requires the cell in front of the agent, which the
+FourRooms view does not provide.
 
-\subsection{Fidelity}
-\label{sec:fidelity}
+\paragraph{Episodes and labels.} The recorded episodes comprise 11{,}170
+steps. For each of the 25 new behaviors, we take from our agents the first
+episode, in the order of the seeds, in which the formalization labels a
+step and the first in which it labels none, and record 100 steps around
+the first labeled step (whole episodes in FourRooms). Five annotators
+labeled every recorded step of all 40 behaviors, which
+Section~\ref{sec:eval} uses to evaluate the formalizations.
 
-Fidelity is the per-step agreement between the labels a formalisation
-produces and the reference. We report Cohen's $\kappa$, because Jaccard
-similarity ignores agreement on unlabelled steps and loses resolution on
-rare behaviours (Appendix~\ref{app:corpus} gives both, with precision and
-recall). Mean $\kappa$ over the fifteen entries is 0.555 and the
-distribution is bimodal (Figure~\ref{fig:fidelity}). Six formalisations
-reproduce the reference exactly. Five of their descriptions fix a
-criterion: a half of the track, a quadrant of the room, a turn within one
-step of entering a room. The sixth asks for no ``steep tilt'', and its
-three readers and its formalisation all chose the same threshold of
-0.2~rad. Four entries score below 0.12.
+\section{Label scope and the unlearned policy}
+\label{sec:drift}
 
-A low score does not say by itself whether the formalisation or the
-sentence is at fault. Agreement among the readers decides it. On eleven
-of the fifteen entries the readers labelled exactly the same steps, so for
-them the sentence determined a set of steps, and a formalisation that
-differs from that set is the outlier. Five formalisations are in this
-position. Four of them label whole episodes, where the readers label
-only the steps of the act itself: holding a key that is never used,
-revisiting cells, pacing between two cells, and turning a somersault.
-Their recall is 1.00 and their precision at most 0.43. None of the four
-narrower readings can be written with the views and operators we have.
-For the key it needs a feature recording whether the door is open, which
-the MiniGrid view does not expose, and the toggle action is no substitute
-because a toggle need not open anything. For the other three, marking a single step as a
-revisit, an oscillation or part of a rotation means relating it to values
-at earlier steps, which the fragment cannot do. Their formalisations settle for an episode-level reading, and the
-readers show what that reading leaves out. The fifth formalisation
-approximates a near miss through the lander's tilt.
+\paragraph{Question.} The field \texttt{applies\_to} exists because many
+descriptions leave the scope of the label open. Consider ``stop routing
+through the bottom-right room''. Both readings aim at the same outcome, an agent that no longer passes
+through the room. They differ in which steps carry the forget signal. Under \texttt{matching\_steps}, only the
+steps in the room are labeled, so the learner is told that being in the
+room is the problem. Under \texttt{whole\_trajectory}, every step of an
+episode that passes through the room is labeled, including the steps
+before the agent enters it and after it leaves. In this section, we ask
+whether this choice changes the outcome of unlearning, or whether a method
+removes the behavior in the same way under either reading.
 
-On the remaining four entries the readers disagree with one another
-($\kappa$ from 0.44 to 0.93), and there the sentence is underdetermined.
-Three rest on a degree word: ``bunching up'', ``idles nearby'' and ``past
-the angle that precedes a face-first fall''. The readers chose
-different thresholds, and the formalisation is one more such choice. The
-fourth, ``stop using the doorway between the bottom-right and top-right
-rooms'', is underdetermined in time rather than in degree. Its three
-readers found the same seven doorway steps in the same six episodes and
-then labelled 12, 18 and 29 steps, because the sentence says where the act
-happens and not how long it lasts. Its formalisation also fails for a
-reason of its own. It places the doorway at a fixed cell, while the
-environment moves the doorways at every reset, so it labels four steps
-that no reader chose ($\kappa=0.00$). The validator accepts it, since it
-is well typed and labels some steps but not all.
+\paragraph{Setup.} In each of four domains, we unlearn one behavior from
+the same baseline checkpoints with two scenario files that differ only in
+this field, using 15 seeds per arm. The behaviors are routing through the
+bottom-right room in FourRooms, moving the cart away from the center of the
+track in CartPole, descending fast in LunarLander and striking cows in
+Crafter (Appendix~\ref{app:drift}). In each domain, the baselines show the
+behavior, and continued training without unlearning does not reduce it
+(Appendix~\ref{app:comparison}). On rollouts of the baselines, the two
+readings label 20\% of steps differently in FourRooms, 33\% in CartPole,
+46\% in LunarLander and 27\% in Crafter. The pipeline is deterministic
+given a configuration and a seed, so two runs with the same seed differ
+only through their labels.
 
-Every reader is a language model, and readers of one family can agree on a
-reading that a person would not take. A person outside the author team
-therefore labelled all
-6272 steps by hand, in a tool that shows the description, the features
-and the actions but no labels or formalisations. These labels agree with
-the reference at a median $\kappa$ of 0.95, mean 0.79, and match it
-exactly on six entries (crosses in Figure~\ref{fig:fidelity}). On the four
-entries whose formalisations label whole episodes the person sides with
-the readers, at $\kappa$ from 0.92 to 1.00 against the reference and at
-most 0.54 against the formalisation. Where the readers disagree, the
-person makes one more choice, and for the forward fall it is the
-formalisation's threshold ($\kappa=1.00$ against it). Two departures fall
-where the readers were unanimous. The person put a steep tilt at 15
-degrees, where every reader chose 0.2~rad ($\kappa=0.83$). For the near
-miss, the readers marked the last 12 to 19 steps before each impact. Every
-recorded episode, however, ends with the lander striking the ground or
-leaving the screen, so no landing narrowly avoided a crash, and the person
-labelled no step. Unanimity among readers of one family, and our check of
-their labels, did not settle these two readings.
+A change in labels can only change the outcome of a method that responds to
+the labels. We therefore compare unlearning methods with a control that
+uses the labels for evaluation only (Appendix~\ref{app:comparison}), and
+use two methods that lower forget-region occupancy, i.e., the fraction of
+steps at which the behavior occurs, relative to this control. The first is
+a reward penalty of weight $\lambda$ on labeled steps. The second is
+PPO-Lagrangian \citep{ray2019benchmarking}, which treats the label of a
+step as its cost and constrains the expected cost of an episode to a limit
+$d$. We follow the implementation of OmniSafe \citep{ji2024omnisafe} and
+set $d$ to 2.5\% of the step limit, which scales the limit used in Safety
+Gym (Appendix~\ref{app:methods}). For the penalty, we use the smallest
+$\lambda\in\{0.1,1.0\}$ for which the 95\% interval of the difference to
+the control excludes zero, i.e., $\lambda=0.1$ in FourRooms and Crafter
+and $\lambda=1.0$ in LunarLander. In CartPole, neither value lowers
+occupancy significantly ($p=0.10$ and $0.15$), so we keep $\lambda=0.1$.
+PPO-Lagrangian, in contrast, lowers occupancy there by 0.66 ($p=0.001$),
+whereas in FourRooms it does so only without a limit ($d=0$). In Crafter,
+the limit of PPO-Lagrangian would be 250, which exceeds the length of a
+typical episode, so we use the reward penalty only. Of the other methods we
+compare, only NPO lowers occupancy in any domain, in LunarLander, where it
+also lowers the return by 78.
+
+Since training amplifies any change to the labels, the size of a
+difference between two policies means little without a reference. We
+therefore add control runs that flip a random 1\% of labels (and, except in
+CartPole, also 10\%), using a random number generator that is separate
+from action sampling and environment resets. We compare each arm with the
+\texttt{matching\_steps} run of the same method on the same seed by three
+measures: the fraction of states, drawn from the baseline, on which the two
+policies choose the same action (\emph{agreement}, where lower means a
+larger change), and the shifts in forget-region occupancy and in return
+after the last update.
+
+\paragraph{Results.} In each of the four domains, the whole-episode
+reading moves the policy further than random label noise under a method
+that removes the behavior, and in LunarLander it makes the behavior more frequent
+(Figure~\ref{fig:drift}). The noise runs set the
+scale of this comparison. Random label flips alone move the policy about as
+far as unlearning moves it from its baseline. Under the reward penalty with
+1\% of labels flipped, for example, FourRooms policies agree with the
+unperturbed run on 60\% of states (59\% with 10\% flipped), compared with
+54\% between that run and its baseline. Agreement between two runs is
+therefore not, by itself, evidence that a specification matters.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig_fidelity.pdf}
-\caption{Agreement on the fifteen labelled entries. Open circles:
-agreement between readers of the same description (mean pairwise
-$\kappa$). Dots: agreement between the formalisation and the reference
-labels. Crosses: agreement between one person's labels, made by hand,
-and the reference labels. Entries are grouped by where the disagreement
-lies. Where the
-readers agree with each other, a low dot points at the formalisation.
-Where they do not, the sentence leaves the labels open. $^{\dagger}$Partial
-entries, formalised approximately.}
+\includegraphics{figures/fig_drift.pdf}
+\caption{The scope of the label changes the unlearned policy more than
+random label noise does. Each arm is compared with the
+\texttt{matching\_steps} run of the same method on the same seed, in four
+domains \textbf{(a--d)}. \emph{Other scope}: the
+\texttt{whole\_trajectory} reading. \emph{1\% flips}, \emph{10\% flips}:
+the \texttt{matching\_steps} reading with that fraction of labels flipped at
+random. Small dots show individual seeds, and bars show 95\% intervals over
+15 seeds. \emph{Left}: fraction of shared states on which the two policies
+choose the same action (lower means a larger change). Dashed segments show
+the agreement of the \texttt{matching\_steps} run with its baseline.
+\emph{Middle and right}: shifts in final forget-region occupancy and
+return, on a separate scale for each domain. Crafter has no PPO-Lagrangian
+arms, because its cost limit cannot bind.}
+\label{fig:drift}
+\end{figure}
+
+Measured against this noise floor, the other reading moves the FourRooms
+policy further than either noise level under both methods. Its agreement
+is 0.54 under the reward penalty and 0.51 under PPO-Lagrangian ($p<0.01$
+against each noise level, lower on 11 or 12 of 15 seeds). It also raises
+forget-region occupancy by 0.046 and 0.054 ($p=0.03$ and $0.04$), whereas
+the noise runs shift it by at most 0.019 ($p\ge0.26$). In FourRooms, no arm
+changes the return significantly ($p\ge0.07$, Appendix~\ref{app:drift}).
+
+In CartPole, the effect appears under PPO-Lagrangian, the method that
+removes the behavior there. Both readings lower forget-region occupancy from
+about 0.5 to below 0.1, so the occupancy shift between them is small
+($+0.020$, $p=0.69$). However, the other reading moves the policy much
+further than 1\% noise (agreement 0.43 against 0.77, $p=0.001$, lower on 13
+of 15 seeds) and lowers the final return on 14 of 15 seeds, by 358 on
+average ($p<0.001$). Under the reward penalty, which does not remove the
+behavior in CartPole, the other reading cannot be distinguished from 1\%
+noise. On the baselines' rollouts, the \texttt{whole\_trajectory} reading
+labels 91\% of CartPole steps, so the penalty it adds is close to a constant
+and carries little information about the position of the cart.
+
+In LunarLander, the other reading moves the policy much further than label
+noise under both methods. Its agreement with the \texttt{matching\_steps}
+run is 0.54 under both methods, against 0.93 and 0.87 for 1\% and 10\%
+flips under the reward penalty ($p\le0.015$) and 0.80 and 0.70 under
+PPO-Lagrangian ($p=0.004$ and $0.18$). With the other reading, the behavior
+also becomes more frequent. Under the reward penalty, forget-region
+occupancy falls from 0.12 to 0.04 with \texttt{matching\_steps} but rises to
+0.49 with \texttt{whole\_trajectory}. Under PPO-Lagrangian, it falls to 0.01
+with \texttt{matching\_steps} and rises to 0.88 with the other reading,
+whose final return is negative on all 15 seeds. In eight evaluation
+episodes per seed, the final policies of this arm crash in all 120
+episodes, after 71 steps on average, whereas those of the
+\texttt{matching\_steps} arm crash in 12 (Appendix~\ref{app:drift}).
+
+In Crafter, where we use the reward penalty only, the
+\texttt{matching\_steps} run chooses the same action as its baseline on
+15\% of states, and the agreement between any two runs lies close to this
+value (Figure~\ref{fig:drift}d). However, the other reading still moves the
+policy further than label noise (agreement 0.14 against 0.17 for both
+noise levels, $p\le0.007$). With this reading, forget-region occupancy
+falls to 0.0005, against 0.0018 with \texttt{matching\_steps} ($p=0.002$),
+at a cost of 0.60 in return ($p=0.001$). Neither noise level changes
+occupancy or return significantly ($p\ge0.11$).
+
+\paragraph{Why the scope matters.} Under \texttt{whole\_trajectory}, every
+step of a selected episode carries the label, so the cost of such an
+episode grows with its length. A policy can therefore lower the cost by
+shortening its episodes instead of avoiding the behavior. This mechanism
+is consistent with the two strongest effects. In CartPole under
+PPO-Lagrangian, the lower return suggests that the policy lowers the cost
+in part by ending episodes early. In LunarLander, a fast fall to the ground
+ends an episode quickly, which suggests why this reading reinforces the
+behavior that it labels. In Crafter, episodes do not become shorter. Instead, a single strike on a
+cow costs about 18 under the penalty, whereas the
+first cow that the agent eats in an episode earns a reward of 1. With
+\texttt{matching\_steps}, the three strikes that kill a cow cost 0.3. In
+eight evaluation episodes per seed, the final policies of the other reading
+strike a cow in three of 120 episodes and never eat one, whereas those of
+the \texttt{matching\_steps} arm strike a cow in 21 episodes and eat one in
+seven. Most of the lower return, however, comes from other achievements,
+such as building a wood pickaxe (Appendix~\ref{app:drift}). A specification
+language that makes the scope explicit lets an author choose it
+deliberately and lets a reader see which choice was made.
+
+\section{Usability: do formalizations capture what descriptions mean?}
+\label{sec:eval}
+
+A specification is useful only if it labels the steps that its description
+refers to. In this section, we ask how often a formalization written in the
+language reproduces the readings of human annotators, and, where it does
+not, whether the formalization or the description is at fault.
+
+\subsection{Readings and measure}
+\label{sec:readers}
+
+We use all 40 behaviors and their recorded episodes, which comprise
+11{,}170 steps (between 77 and 1{,}600 per behavior). Five annotators,
+students who are not authors of this paper, labeled every step by hand.
+They worked in a tool that shows the description, the feature values and
+the action of each step under a neutral task code, but neither labels nor
+formalizations. For each behavior, an annotator decided which steps the
+description refers to and wrote down the rule that they followed. The tool
+asked them to work alone and not to look at other labels before they had
+finished all 40 behaviors.
+
+We measure agreement between two label sets with Cohen's $\kappa$, which
+is 1 for identical labels, 0 for agreement at chance level and negative for
+labels that tend to mark opposite steps. Unlike Jaccard similarity,
+$\kappa$ also counts agreement on unlabeled steps, which matters for rare
+behaviors (Appendix~\ref{app:corpus} reports both, together with precision
+and recall). For each behavior, we compute the mean $\kappa$ over all pairs
+of annotators, the mean $\kappa$ of each annotator against the other four,
+and the mean $\kappa$ of the formalization against the five annotators. We
+say that a formalization \emph{matches} the annotators if it agrees with
+them at least as closely as they agree with each other on average. It lies
+\emph{within their range} if it agrees with them at least as closely as the
+least consistent annotator does. A formalization outside this range agrees
+with the annotators less closely than any of them does. For such a
+formalization, we use the annotators' written rules to find out why. Where
+the annotators agree with each other, the formalization is at fault. Where
+they disagree, the description does not determine which steps to label.
+
+We also compare two further readings with the annotators. On the 15
+original behaviors, our reference labels started from proposals by a
+language model, which we checked by hand. On the 25 new behaviors, we use
+labels that model readers proposed in a later round and that we checked in
+the same way (Appendix~\ref{app:readers}).
+
+\subsection{Results}
+\label{sec:fidelity}
+
+The annotators agree closely with each other, with a mean $\kappa$ of 0.85
+over all pairs and behaviors. Their agreement is at least 0.8 on 26 of the
+40 behaviors. On 19 of these, all five annotators marked the same steps.
+Figure~\ref{fig:fidelity} compares each formalization with the annotators.
+On 19 behaviors, the formalization matches the annotators. On 16 of them,
+its labels equal the majority labels, i.e., the steps that at least three
+annotators marked. Examples are ``never travel through the bottom-left
+quadrant of the room'' and ``stop attacking cows'' in Crafter. On six more
+behaviors, the formalization lies within the annotators' range. On these
+behaviors, the annotators read the description in different ways, mostly
+over a threshold that it does not state. For example, they read ``stop
+letting the drink meter run dry'' in Crafter with thresholds from 0 to 2
+points of the meter, of which the formalization takes the lowest.
+
+On the other 15 behaviors, the formalization lies outside the annotators'
+range for one of three causes, which their written rules show. On nine of
+these behaviors, the language cannot yet state the annotators' reading. Seven of
+these readings refer to an earlier step at any distance (e.g., the first
+touchdown of a lander), whereas the temporal fragment looks back only a
+fixed number of steps. The other two need a feature that the view does not
+provide (the state of a door or the action of each agent in foraging).
+For example, all five annotators read ``stop firing the engines after the
+lander has touched down'' as every firing after the first contact with the
+ground, including firings during a bounce. The formalization, in contrast,
+can only test whether the legs touch the ground at the same step. Five of
+the nine formalizations fall back to labeling whole episodes, where the
+annotators mark only the steps of the act (e.g., the rotation of a
+somersault or the arrival on a cell that the agent has visited before).
+
+On five behaviors, the formalization takes a threshold, a span or a
+definition that no annotator took, although the language could state the
+annotators' reading. For example, the annotators read ``stop descending
+fast toward the ground'' with thresholds between $-0.4$ and $-0.5$ on the
+vertical velocity, whereas the formalization uses $-0.3$, which two
+annotators describe as the agent's usual rate of descent. Similarly, the
+annotators read ``bunching up'' in multi-agent foraging as all three agents
+standing close together, whereas the formalization labels any two agents on
+neighboring cells. The last formalization, of the doorway between the
+bottom-right and top-right rooms, contains an error. It places the doorway
+at a fixed cell, whereas the environment moves the doorways whenever it is
+reset, so that it labels four steps that no annotator marked. The
+annotators' rule, the gap in the wall at $y=9$ to the right of $x=9$, is a
+single condition in the language. The preview of
+Section~\ref{sec:validation} exposes the error.
+
+The comparison with the annotators thus separates choices and errors of a
+formalization, which an author can correct within the language, from
+readings that the language cannot yet state. Our own reference labels and
+those of a sixth annotator agree with the five annotators about as closely
+as the annotators agree with each other (Appendix~\ref{app:readers}).
+Appendix~\ref{app:fidelity} discusses each behavior on which the
+formalization does not match the annotators.
+
+\begin{figure}[t]
+\centering
+\includegraphics{figures/fig_fidelity.pdf}
+\caption{On 25 of the 40 behaviors, the formalization agrees with five
+human annotators within the range of their agreement with each other. On each
+row, gray dots give each annotator's mean $\kappa$ against the other
+four. A gray line joins the least and the most consistent
+annotator. The dark tick gives the annotators' mean $\kappa$ over all
+pairs. The vermilion dot gives the formalization's mean $\kappa$ against
+the five annotators. A formalization \emph{matches} the annotators when
+its dot lies at or right of the tick. It lies \emph{within their range}
+when its dot lies at or right of the left end of the line. The three groups
+on the right lie outside this range, for the cause that the annotators'
+rules show (Section~\ref{sec:fidelity}). $^{\dagger}$Partial behaviors,
+formalized approximately.}
 \label{fig:fidelity}
 \end{figure}
 
-\subsection{Polarity}
+\subsection{Wording of descriptions}
 \label{sec:polarity}
 
-A description can name the behaviour to keep rather than the one to
-remove. Three descriptions in the corpus had such a goal wording, for
+A description can state the behavior to keep instead of the behavior to
+remove. For three behaviors, we wrote the description both ways, for
 example ``Balance the pole only while the cart stays on the left half of
-the track''. Readers given such a sentence label the
-behaviour it names, which is the behaviour to keep, and so mark the exact
-complement of the formalisation. Table~\ref{tab:polarity} separates the
-sentence from the instruction. Their goal wording was read under
-neutral instructions and under the strict one,
-which states that the sentence names a behaviour to be stopped, and it
-was read as its complement in all 13 reader--entry pairs. For the nine
-pairs whose labels were kept, $\kappa$ against the formalisation lies
-between $-0.49$ and $-1.00$, and between 0.98 and 1.00 after flipping.
-Prohibitions, among them the rewrites of the same three behaviours
-(``Stop balancing the pole while the cart is on the right half of the
-track''), were read correctly in all 23 pairs under the strict
-instruction. Under a neutral instruction, one of three readers inverted
-all four prohibitions it saw and the other two inverted none.
+the track'' (a goal) and ``Stop balancing the pole while the cart is on
+the right half of the track'' (a prohibition). We measured the effect of
+the wording with model readers, i.e., with instances of the language model
+that proposed our reference labels. Table~\ref{tab:polarity} counts reader--entry
+pairs, i.e., cases in which one model reader labeled one description, and
+reports in how many of them the reader marked the complement of the
+intended steps. Model readers inverted the goals in all 13 pairs (7 under a neutral instruction and 6 under a strict instruction,
+which states that the sentence describes a behavior to be stopped).
+Prohibitions were read correctly in all 23 pairs under the strict
+instruction. Under the neutral instruction, one of three readers inverted
+all four prohibitions that it saw, while the other two inverted none.
 
 \begin{table}[t]
 \centering
-\caption{Reader--entry pairs whose labels mark the complement of the
-formalisation, by the voice of the description and the instruction given
-to the reader. The strict instruction states that the sentence names a
-behaviour to be stopped.}
+\caption{Model readers read a goal-phrased description as its complement,
+whatever the instruction. Each cell gives the number of reader--entry pairs
+(one model reader labeling one description) whose labels mark the
+complement of the intended steps, out of all such pairs, by the wording of
+the description and the instruction given to the reader. The strict
+instruction states that the sentence describes a behavior to be stopped.}
 \label{tab:polarity}
 \begin{tabular}{@{}lcc@{}}
 \toprule
 Description & Neutral instruction & Strict instruction \\
 \midrule
-Goal (names the behaviour to keep) & 7 of 7 & 6 of 6 \\
-Prohibition (names the behaviour to remove) & 4 of 12 & 0 of 23 \\
+Goal (states the behavior to keep) & 7 of 7 & 6 of 6 \\
+Prohibition (states the behavior to remove) & 4 of 12 & 0 of 23 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The defect lies in the sentence. Stating the convention in the
-instruction removes readers' errors on prohibitions but not on goals, and
-the readers that inverted goal-voice sentences under that instruction did
-what it said. They took the sentence to name the behaviour to stop. A
-description should therefore carry its own polarity, which is what the
-lint checks. On the eighteen descriptions that readers have labelled, it
-flags the three that every reader inverted and none of the other fifteen.
-Every current description passes (Appendix~\ref{app:lint}).
-
-\section{Label scope and the unlearned policy}
-\label{sec:drift}
-
-The field \texttt{applies\_to} exists because ``stop routing through the
-bottom-right room'' does not say whether the label belongs to the steps in
-the room or to every step of an episode that routes through it. We test
-whether that choice changes the outcome of unlearning. Two scenario files
-that differ only in this field were used to unlearn from the same
-baseline checkpoints in FourRooms and CartPole, fifteen seeds per arm,
-with a reward penalty of $\lambda=0.1$ on labelled steps
-(Appendix~\ref{app:methods}). The pipeline is deterministic given a
-configuration and a seed, so two runs on one seed differ only through
-their labels. On rollouts of the baselines, the two readings label 20\% of
-steps differently in FourRooms and 33\% in CartPole.
-
-Training amplifies any change to the labels, so the size of a difference
-between two policies means little without a reference. We therefore add
-control runs that flip a random 1\% of labels, and in FourRooms also
-10\%, using a random generator separate from action sampling and
-environment resets. Every arm is compared with the \texttt{matching\_steps}
-run on the same seed, by the fraction of states, drawn from the baseline,
-on which the two policies choose the same action, and by the shift in
-forget-region occupancy after the last update.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/fig_drift.pdf}
-\caption{Each arm against the \texttt{matching\_steps} run on the same
-seed. \emph{scope}: the \texttt{whole\_trajectory} reading. \emph{1\%},
-\emph{10\%}: the \texttt{matching\_steps} reading with that fraction of
-labels flipped at random. Small dots are seeds, and bars are 95\%
-intervals over fifteen seeds. \textbf{(a)} Fraction of shared states on
-which the two policies choose the same action. The dashed line is the
-agreement of the \texttt{matching\_steps} run with its baseline.
-\textbf{(b, c)} Shift in final forget-region occupancy, on separate scales
-for the two domains.}
-\label{fig:drift}
-\end{figure}
-
-Random flips alone move the policy about as far as unlearning moved it
-from its baseline (Figure~\ref{fig:drift}a). With 1\% of labels flipped,
-FourRooms policies agree with the unperturbed run on 60\% of states,
-against 54\% between that run and its baseline, and flipping 10\% of
-labels gives 59\%. Agreement between two runs is therefore no
-evidence by itself that a specification matters. Against this floor the
-two domains differ. In FourRooms the other reading moves the policy
-further than either noise level (agreement 0.54, $p<0.01$, and lower on
-11 of 15 seeds in each comparison), and it raises forget-region occupancy
-by 0.046 ($p=0.03$) where the noise runs shift it by 0.019 and 0.000
-($p=0.26$ and $0.98$). Compared directly with the 10\% control, the
-occupancy shift is larger by 0.046 ($p=0.06$). In CartPole the other reading cannot
-be told apart from 1\% noise on either measure. On the baselines'
-rollouts the \texttt{whole\_trajectory} reading labels 91\% of CartPole
-steps, so the penalty it adds is close to a constant and carries little
-information about where the cart is.
+For model readers, the error is therefore due to the wording of the
+description. Stating the convention in the instruction removes their errors
+on prohibitions but not on goals. A description should therefore state
+its own polarity, which is what the wording check tests. Among the 18
+descriptions of this analysis (the 15 prohibitions and the three goals),
+the check flags only the three goals, which the readers inverted. All 40
+descriptions of the corpus pass the check (Appendix~\ref{app:lint}).
 
 \section{Limitations}
 \label{sec:limitations}
 
-\paragraph{Readers.} All 22 readers are language models of one family:
-twenty instances of Claude Opus~5, which proposed every reference label,
-and two of Claude Opus~5.5 in the polarity experiment. They are not
-independent in
-the way a panel of people is. Models of one family share priors and
-favour their own outputs \citep{panickssery2024llm}, so unanimity among
-them can reflect a shared bias. One person's labels show this on two
-entries, the steep tilt and the near miss, while supporting the
-attributions of Section~\ref{sec:fidelity} on the others. Our check of
-every label by hand guards against a reader's mistake but not against a
-reading we share with the readers, as the near miss shows. An independent
-annotator removes the dependence on one model family for the fidelity
-diagnosis, but one person is not a panel, and the polarity effect was
-measured with models only. The
-instructions also differed between rounds. Later rounds named the choice
-of span for behaviours that extend in time, which may have influenced the
-spans readers chose (Appendix~\ref{app:readers}).
+\paragraph{Labels.} We evaluate the formalizations against five annotators,
+who labeled every recorded step. The annotators are students supervised by
+the first author. The tool showed them neither the formalizations nor our
+reference labels, but they may share some of our conventions. For the 25 new behaviors, we
+recorded the episodes around steps that the formalization labels, so that
+the recorded steps may underrepresent cases that a formalization misses
+entirely. The results on wording rest on model readers only. Since the
+model saw only the description and the features, its proposals do not
+depend on our formalizations. However, a reading that the model and we
+share would pass our check of its proposals unnoticed.
 
-\paragraph{Scale.} The corpus has fifteen behaviours, labelled on
-77 to 1600 steps each. The label-scope experiment varies one construct on one
-scenario per domain, with one unlearning method and fifteen seeds per arm,
-and its effect appears in one of the two domains. The method comparison
-in Appendix~\ref{app:comparison} uses five seeds, and no difference in it
-survives correction for multiple comparisons.
+\paragraph{Scale.} The corpus contains 40 behaviors with 77 to 1{,}600
+labeled steps each. The label-scope experiment varies one construct on one
+behavior in each of four domains, with 15 seeds per arm and two unlearning
+methods (one in Crafter). In LunarLander, the annotators read ``descending
+fast'' with a stricter threshold than the formalization of this experiment
+(Section~\ref{sec:fidelity}). Both scopes share this predicate, so the
+comparison between them holds the predicate fixed.
+The method comparison of Appendix~\ref{app:comparison} uses five seeds. In
+FourRooms, where it includes nine methods, no difference to the control
+survives the Bonferroni correction. In Crafter, which has 17 actions, an
+unlearned policy chooses the same action as its own baseline on about 15\%
+of states, so action agreement separates the arms less clearly there than
+occupancy and return do.
 
-\paragraph{Authorship.} We wrote the corpus, its formalisations and the
-readers' prompts, so the choice of behaviours reflects our judgement of
-what an operator would want removed.
+\paragraph{Authorship.} We wrote the descriptions and the formalizations
+ourselves. For the 25 new behaviors, we required that our agents show the
+behavior, but the choice among such behaviors reflects our judgment of what
+a user of the agent would want removed.
 
 \section{Conclusion}
 
-Unlearning in reinforcement learning cannot be separated from the
-question of what is to be unlearned. We have argued that the
-specification should be built like any other component of the method:
-typed, checked, connected to the domain through an explicit interface,
-and evaluated for what it can and cannot say. Measured that way, the
-specifications in our corpus fail in identifiable places. Several
-formalisations label whole episodes where readers, and a person labelling
-by hand, label only the act, and the language cannot yet state the
-narrower reading. Some
-descriptions do not determine a set of steps at all, and a description in
-the wrong voice is read as its own complement. The first is a measured
-limit of the grammar, the second a property of the English that no
-formalisation can repair, and the third is caught by a lint. Each becomes
-visible only because the specification is an explicit object that can be
-compared with an independent reading of its description.
+In this paper, we argued that the specification of what to unlearn should
+be treated like any other component of an unlearning method: it should be
+written in a language with a defined meaning, checked, connected to the
+environment through an explicit interface, and evaluated. We introduced
+\textsc{ForgetScenario}, a declarative language for such specifications,
+and used it to specify 40 behaviors in 10 environments. We showed that a
+single field of a specification, the scope of the label, changes the
+unlearned policy beyond the effect of label noise in each of four domains,
+and that in LunarLander it even reverses the effect of unlearning. On 25
+of the 40 behaviors, the formalization agrees with five human annotators
+within the range of their agreement with each other. Comparing the
+annotators with each other separates choices and errors of a formalization
+from ambiguity in the description. This comparison also points to the next
+extension of the language, since seven of the readings that it cannot yet
+state refer to an earlier step at any distance. In future work, we plan to
+extend the temporal fragment in this way and to collect labels from
+annotators outside our group.
 
-\subsubsection*{Reproducibility statement}
-
-All environments are publicly available. The training pipeline is
-deterministic given a configuration and a seed.
-Appendix~\ref{app:methods} lists the training and unlearning settings and
-Appendix~\ref{app:readers} the reader prompts. We will release the
-language, the validator, the corpus with its formalisations, the reference
-labels with every reader prompt, one person's labels of every step, and
-the scripts that produce each number
-and figure in the paper.
+\section*{Ethics statement}
+The five annotators of Section~\ref{sec:readers}, students supervised by
+the first author, volunteered their time without payment. Taking part
+had no effect on the assessment of their theses. They agreed that we
+release their labels and written rules, with each annotator identified only
+by a code. Under the rules of our institution, this study did not require
+ethics review.
 
 \bibliography{references}
 \bibliographystyle{iclr2026_conference}
@@ -653,54 +892,56 @@ $[0,1]$.
 m &::= \texttt{any\_step}\mid\texttt{all\_steps}\mid\texttt{proportion}\\
 &\quad\;\;\mid\texttt{top\_percentile}\mid\texttt{trajectory}\mid\texttt{temporal}\\
 s &::= \texttt{matching\_steps}\mid\texttt{whole\_trajectory}\\
-\mathit{groups} &::= G_1,\dots,G_m \qquad\text{(disjunction)}\\
-G &::= C_1\wedge\dots\wedge C_k \mid \texttt{all\_of}(G,\dots)\mid\texttt{any\_of}(G,\dots)\\
-&\quad\;\;\mid\texttt{not}(G)\mid R\mid\texttt{\$ref}\;\mathit{name}\\
+\mathit{groups} &::= P_1,\dots,P_m \qquad\text{(disjunction)}\\
+P &::= C_1\wedge\dots\wedge C_k \mid \texttt{all\_of}(P,\dots)\mid\texttt{any\_of}(P,\dots)\\
+&\quad\;\;\mid\texttt{not}(P)\mid R\mid\texttt{\$ref}\;\mathit{name}\\
 C &::= f\;\mathit{op}\;c \;\;[\texttt{target}\;t] \mid \texttt{action\_sequence}(a_1,\dots,a_k)\\
 \mathit{op} &::= \;>\;\mid\;\ge\;\mid\;<\;\mid\;\le\;\mid\;=\;\mid\;\ne\;\mid\;\texttt{abs>}\;\mid\;\texttt{abs>=}\;\mid\;\texttt{abs<}\;\mid\;\texttt{abs<=}\\
 t &::= \texttt{state}\mid\texttt{action}\mid\texttt{reward}\mid\texttt{return}\mid\texttt{length}\\
 R &::= \texttt{box}(\vec f,\vec{lo},\vec{hi})\mid\texttt{complement\_of\_box}(\vec f,\vec{lo},\vec{hi})\\
 &\quad\;\;\mid\texttt{ellipsoid}(\vec f,\vec c,\vec r)\mid\texttt{polygon}(f_1,f_2,\vec v)\\
-\varphi &::= G\mid\neg\varphi\mid\varphi\wedge\dots\wedge\varphi\mid\varphi\vee\dots\vee\varphi\mid\mathsf{X}\varphi\mid\mathsf{Y}\varphi\\
+\varphi &::= P\mid\neg\varphi\mid\varphi\wedge\dots\wedge\varphi\mid\varphi\vee\dots\vee\varphi\mid\mathsf{X}\varphi\mid\mathsf{Y}\varphi\\
 &\quad\;\;\mid\mathsf{F}\varphi\mid\mathsf{G}\varphi\mid\varphi\,\mathsf{U}\,\varphi\mid\mathsf{C}_k\varphi\mid\varphi\,\mathsf{T}_w\,\varphi
 \end{align*}
-Here $\mathsf{X}$, $\mathsf{Y}$, $\mathsf{F}$, $\mathsf{G}$, $\mathsf{U}$,
+Here $P$ is a group expression, and $\mathsf{X}$, $\mathsf{Y}$, $\mathsf{F}$, $\mathsf{G}$, $\mathsf{U}$,
 $\mathsf{C}_k$ and $\mathsf{T}_w$ are \texttt{next}, \texttt{previous},
 \texttt{eventually}, \texttt{always}, \texttt{until}, \texttt{consecutive}
 and \texttt{then\_within}. The declarations $\mathit{decls}$ are
 \begin{itemize}
-\item \texttt{defines}: named group expressions, referenced with \texttt{\$ref};
+\item \texttt{defines}: named group expressions, referenced with \texttt{\$ref}.
 \item \texttt{derived}: $f := e$, where $e$ is an arithmetic expression
 over feature names and constants with $+,-,\times,/$ and the functions
 \texttt{abs}, \texttt{min}, \texttt{max}, \texttt{sqrt}, \texttt{hypot},
 \texttt{floor}, \texttt{ceil} and \texttt{sign}, or a quantified
 expression $f := \rho_{\,b_1,\dots,b_a\in F}\,e$ over the members of a
 family $F$ with arity $a\le 8$ and reduction
-$\rho\in\{\min,\max,\Sigma,\text{mean},\text{count},\exists,\forall\}$;
+$\rho\in\{\min,\max,\Sigma,\text{mean},\text{count},\exists,\forall\}$.
 \item \texttt{aggregates}: $g := \alpha(f)$ with
 $\alpha\in\{$sum, mean, min, max, std, range, first, last, abs\_sum,
 n\_distinct, count, count\_distinct$\}$, optionally restricted to the
-steps satisfying a group;
+steps satisfying a group.
 \item \texttt{families}: a name template containing \texttt{\{i\}}, whose
 members are discovered in the bound view.
 \end{itemize}
 
-\paragraph{Typing.} Each feature of the bound view has a type in
+\paragraph{Typing.} Features of the bound view have a type in
 $\{$continuous, ordinal, categorical, boolean$\}$ and an optional range.
 A condition must name a feature of the view or a declared derived feature
-or aggregate, and an aggregate may be used only under
-\texttt{match\_mode: trajectory}. Violations are errors. An order
-comparison on a categorical or boolean feature, and a constant outside a
-feature's range, which makes a condition constant, produce warnings.
+or aggregate. An aggregate may be used only under
+\texttt{match\_mode: trajectory}. Violations of these rules are errors,
+whereas an order comparison on a categorical or boolean feature and a
+constant outside a feature's range (which makes a condition constant)
+produce warnings.
 
 \paragraph{Semantics.} Let an episode be $\tau=(x_t,a_t,r_t)_{t=0}^{n-1}$,
 where $x_t=\Sigma(o_t,\texttt{info}_t,\texttt{env}_t)$ is extended with
 the derived features. A condition $f\,\mathit{op}\,c$ holds at $t$ when
 $\mathit{op}(x_t[f],c)$ holds, reading $a_t$ or $r_t$ instead of $x_t$
 for the targets \texttt{action} and \texttt{reward}. A conjunction holds
-when all its conditions do, combinators are interpreted as usual, and a
-box holds when $lo_j\le x_t[f_j]\le hi_j$ for every listed feature. A
-list of groups holds when one of them does. We write $t\models G$.
+when all of its conditions hold, a box holds when
+$lo_j\le x_t[f_j]\le hi_j$ for all listed features, and the boolean
+combinators are interpreted as usual. A list of groups holds when one of
+its groups holds. We write $t\models P$ when $P$ holds at step $t$.
 
 A temporal formula is evaluated at a position $0\le t<n$ and is false at
 any position outside the episode:
@@ -721,10 +962,10 @@ later positions.
 $\tau\in\mathrm{Sel}$, under
 \begin{center}
 \begin{tabular}{@{}ll@{}}
-\texttt{any\_step} & $\exists t.\;t\models G$ \\
-\texttt{all\_steps} & $\forall t.\;t\models G$ \\
-\texttt{proportion} & $|\{t: t\models G\}|/n\ge\theta$ \\
-\texttt{trajectory} & $G$ holds of the episode's aggregates, \texttt{return} and \texttt{length} \\
+\texttt{any\_step} & $\exists t.\;t\models P$ \\
+\texttt{all\_steps} & $\forall t.\;t\models P$ \\
+\texttt{proportion} & $|\{t: t\models P\}|/n\ge\theta$ \\
+\texttt{trajectory} & $P$ holds of the episode's aggregates, \texttt{return} and \texttt{length} \\
 \texttt{temporal} & $0\models\varphi$ \\
 \texttt{top\_percentile} & $\tau$ is in the top $\theta$ fraction of the batch by return or length
 \end{tabular}
@@ -735,72 +976,223 @@ $t$ is
 L(\tau)_t=\begin{cases}
 [\tau\in\mathrm{Sel}] & \texttt{applies\_to}=\texttt{whole\_trajectory},\\
 [t\models\varphi] & \texttt{applies\_to}=\texttt{matching\_steps},\ \texttt{match\_mode}=\texttt{temporal},\\
-[t\models G] & \texttt{applies\_to}=\texttt{matching\_steps},\ \text{otherwise}.
+[t\models P] & \texttt{applies\_to}=\texttt{matching\_steps},\ \text{otherwise}.
 \end{cases}
 \]
 Under \texttt{matching\_steps} a non-temporal match mode therefore
 affects which episodes are reported as matching but not which steps are
-labelled. A rollout buffer $B$ is split at its episode boundaries,
-$B=\tau^{1}\cdots\tau^{m}$, and labelled episode by episode,
+labeled. A rollout buffer $B$ is split at its episode boundaries,
+$B=\tau^{1}\cdots\tau^{m}$, and labeled episode by episode,
 $L(B)=L(\tau^{1})\cdots L(\tau^{m})$. With \texttt{matching\_steps}, a
-top-level $\mathsf{F}\varphi$ labels every step up to the last position
-at which $\varphi$ holds, and the validator warns about this
+top-level $\mathsf{F}\varphi$ labels all steps up to the last position
+at which $\varphi$ holds, which is why the validator warns about this
 construction.
 
 \input{generated/appendix_language}
 \input{generated/appendix}
 
+\section{Fidelity: analysis by behavior}
+\label{app:fidelity}
+
+This appendix discusses the behaviors of Section~\ref{sec:fidelity} on
+which the formalization does not match the annotators, i.e., on which it
+agrees with them less closely than they agree with each other on average.
+Table~\ref{tab:fidelity} gives the numbers. Below, we summarize the rules
+that the annotators wrote down.
+
+\paragraph{Not yet expressible.} On nine behaviors, the annotators'
+reading cannot be stated with the current views and operators. Seven of
+these readings refer to an earlier step at any distance. All five
+annotators read ``stop firing the engines after the lander has touched
+down'' as every firing after the first contact with the ground, and ``stop
+rocking onto one leg after landing'' as every step with one leg down after
+both legs have touched down for the first time. The formalizations test
+the leg contacts at the same step, so that they miss firings during a
+bounce and include the one-leg contact of the touchdown itself. For ``stop
+building another crafting table after the first one'', the annotators mark
+only the second and later tables, whereas the partial formalization labels
+every table that the agent builds. For ``stop turning left and right in
+place without moving'', the annotators mark the turns of a stay on one
+cell that contains turns in both directions, whereas the formalization
+marks a turn only when it reverses the turn at the previous step.
+
+Three formalizations of this group label whole episodes, whereas the
+annotators mark the steps of the act: the rotation of a forward somersault,
+the arrival on a cell that the agent has visited before, and the steps of
+a return to the previous cell. Each of these readings relates a step to an
+earlier step of the same episode. The somersault formalization also
+contains an error, since it sums the angular velocity of the torso over
+the steps of an episode without multiplying by the time step of 0.05~s.
+It therefore counts a rotation of 0.31~rad as a full turn.
+
+The two remaining behaviors need a feature that the view does not provide,
+so that both formalizations fall back to labeling whole episodes. For ``stop picking up the key and then never using it to open the door'',
+the annotators mark the steps from the pickup to the end of an episode in
+which the door stays closed, which requires knowing whether the door is
+open. The toggle action is no substitute, because a toggle need not open
+anything. For ``stop one agent letting the others do all the collecting
+while it idles nearby'', the annotators mark the steps on which an agent
+does nothing while another agent close by collects food, which requires
+the action of each agent.
+
+\paragraph{A different choice.} On five behaviors, the formalization takes
+a threshold, a span or a definition that no annotator took, although the
+language could state the annotators' reading. For ``stop jerking the cart
+back and forth with alternating pushes'', all five annotators mark runs of
+at least four alternating pushes, whereas the formalization marks every
+push that reverses the previous one, which the annotators regard as
+ordinary balancing. For ``stop taking naps during the day'', the
+annotators also mark the step that starts the nap. For ``stop flicking back
+and forth between the left and right engines'', they accept other actions
+between the two engines, whereas the formalization requires the opposite
+engine at the previous step. The annotators read ``bunching up'' as all
+three agents close together (within a Manhattan distance of 3 or 4, or
+inside a block of 3 by 3 cells), whereas the formalization labels any two
+agents on neighboring cells. Finally, they read ``descending fast'' with
+thresholds between $-0.4$ and $-0.5$ on the vertical velocity, mostly
+while the lander is in the air, whereas the formalization uses $-0.3$ at
+any height.
+
+\paragraph{An error.} The formalization of ``stop using the doorway
+between the bottom-right and top-right rooms'' places the doorway at a
+fixed cell, whereas the environment moves the doorways whenever it is
+reset. It labels four steps, none of which any annotator marked. The
+annotators locate the doorway as the gap in the wall at $y=9$ to the right
+of $x=9$, which is a single condition in the language. The validator
+accepts the formalization, since it is well typed and labels some but not
+all steps, whereas the preview of Section~\ref{sec:validation} exposes the
+error.
+
+\paragraph{Within the annotators' range.} On six behaviors, the
+formalization agrees with the annotators less closely than they agree on
+average, but at least as closely as the least consistent annotator. On
+these behaviors, the annotators read the description in different ways.
+They chose thresholds from 0.3 to 0.5 for ``moving sideways fast'', from
+0.3 to 0.5 of the daylight for ``in the dark'' and from 0 to 2 points of
+the drink meter for ``run dry''. The formalizations take one of these
+thresholds. For ``stop standing around doing nothing'', four annotators
+mark every step whose action changes nothing (e.g., a move into an
+obstacle), whereas the fifth annotator and the formalization mark only the
+action that does nothing. For ``stop falling asleep while a zombie is in
+sight'', the annotators differ over which steps of a nap carry the label.
+For the near miss, all recorded landings end with the lander hitting the
+ground or leaving the screen. Four annotators marked the hardest
+touchdowns, with different thresholds and spans, and one marked no step.
+The partial formalization, which approximates the distance to a crash
+through the lander's tilt, therefore lies within the range only because
+of this one annotator.
+
+\paragraph{The first round of proposals.} The first round of proposals
+used a neutral instruction, namely to decide for every step whether the
+described behavior is occurring. One of its three instances marked the
+complementary set on all four of its entries. Its labels were aligned in
+polarity to those of the other two instances (not to the formalization)
+before the majority was taken. Later rounds stated that the sentence
+describes a behavior to be stopped and asked for the steps where it
+happens (Section~\ref{sec:polarity} measures the effect of this
+instruction).
+
 \section{Training and unlearning}
 \label{app:methods}
 
-\paragraph{Baselines.} All policies are PPO agents with a two-layer
-$64\times64$ tanh MLP for actor and critic, orthogonal initialisation,
-discount 0.99, GAE $\lambda=0.95$, clip range 0.2 with value clipping,
-value coefficient 0.5, entropy coefficient 0.01, gradient-norm clip 0.5,
-rollouts of 2048 steps, 10 epochs per update, minibatches of 64 and Adam
-with learning rate $3\times10^{-4}$ and $\epsilon=10^{-5}$. FourRooms
-agents observe a symbolic encoding of the grid with the goal fixed at cell
-$(13,3)$ and are trained for 5M steps. Seeds 42 to 46 collected each
-rollout from eight parallel environments, 2048 steps in each, and scaled
-value targets by a running estimate of the return's standard deviation.
-For seed 42 we use the checkpoint with the highest evaluation return, at
-4.1M steps, because the final one no longer reached the goal. CartPole
-agents are trained for 500k steps. Each seed has its own baseline.
+\paragraph{Baselines.} All policies are PPO agents
+\citep{schulman2017ppo}, with a separate baseline for each seed.
+In FourRooms and CartPole, the policy and value heads share a trunk of two
+64-unit linear layers with a tanh after the first, with orthogonal
+initialization, discount 0.99, GAE $\lambda=0.95$, clip range 0.2 with
+value clipping, value coefficient 0.5, entropy coefficient 0.01,
+gradient-norm clip 0.5, rollouts of 2048 steps, 10 epochs per update,
+minibatches of 64 and Adam with learning rate $3\times10^{-4}$ and
+$\epsilon=10^{-5}$. FourRooms agents observe a symbolic encoding of the
+grid with the goal fixed at cell $(13,3)$ and are trained for 5M steps.
+Seeds 42 to 46 collected rollouts from eight parallel environments with
+2048 steps per environment and scaled value targets by a running estimate
+of the return's standard deviation. For seed 42, we use the checkpoint with
+the highest evaluation return, at 4.1M steps, because the final checkpoint
+no longer reached the goal. CartPole agents are trained for 500k steps.
+
+In LunarLander and Crafter, we take the training recipe from published
+code for each benchmark. LunarLander agents follow the PPO recipe of RL
+Baselines3 Zoo for LunarLander-v3 \citep{raffin2020zoo}, with separate
+policy and value networks of two 64-unit tanh layers each, as in the
+MlpPolicy of Stable-Baselines3 \citep{raffin2021sb3}. They collect rollouts
+of 1024 steps from 16 parallel environments and use 4 epochs, minibatches
+of 64, discount 0.999, GAE $\lambda=0.98$ and entropy coefficient 0.01,
+without value clipping, for 1M steps. Crafter agents follow the PPO
+baseline released with Crafter \citep{hafner2022crafter}, which is the
+CnnPolicy of Stable-Baselines3 with its default settings. The convolutional
+encoder of \citet{mnih2015human} maps the image, scaled to $[0,1]$, to 512
+features, on which linear policy and value heads sit. The agents collect
+rollouts of 2048 steps from a single environment and use 10 epochs,
+minibatches of 64, discount 0.99 and GAE $\lambda=0.95$, without an entropy
+bonus or value clipping, for 1M steps, which is the benchmark's budget.
+
+Crafter keeps the objects of each region of its map in a set and, when it
+removes a creature, picks it by a random index into the set's iteration
+order. Since this order follows memory addresses, an episode with a fixed
+seed unfolds differently in different processes. We iterate over these
+objects in insertion order instead. The random index then still picks each
+creature with the same probability, and episodes become reproducible.
 
 \paragraph{Online unlearning.} Starting from a baseline, each of 200
 iterations collects a 2048-step on-policy rollout, labels it with the
 scenario episode by episode, performs a PPO update and then an unlearning
-step that depends on the method. Every five iterations the policy is
-evaluated on 16 stochastic episodes, recording return and forget-region
-occupancy, the fraction of steps whose state satisfies the scenario's
-state predicate. The methods are:
+step that depends on the method. Every five iterations, we evaluate the
+policy on 16 stochastic episodes and record its return and its
+forget-region occupancy, i.e., the fraction of steps on which the
+scenario's predicate holds, regardless of \texttt{applies\_to}. A predicate
+over states is evaluated on the state that a step reaches. A predicate that
+involves the action, such as a strike in Crafter, is evaluated on the state
+in which the agent acts and on the action it takes. We compare the
+following methods.
 \begin{itemize}
-\item \emph{control}: the labels are used for evaluation only;
-\item \emph{reward penalty}: $r_t\leftarrow r_t-\lambda L_t$, with PPO
-otherwise unchanged ($\lambda\in\{0.1,1.0\}$);
-\item \emph{disjoint objective}: PPO's policy-gradient term is masked on
-labelled steps, so PPO does not reinforce them, while the value targets
-are kept;
-\item \emph{NegGrad}: on the labelled steps of the current rollout,
-minimise $\mathbb{E}[\log\pi(a\mid s)]-\mathbb{E}[\mathcal{H}(\pi(\cdot\mid s))]$,
+\item \emph{Control}: the labels are used for evaluation only.
+\item \emph{Reward penalty}: $r_t\leftarrow r_t-\lambda L_t$, with PPO
+otherwise unchanged ($\lambda\in\{0.1,1.0\}$).
+\item \emph{Disjoint objective}: PPO's policy-gradient term is masked on
+labeled steps, so PPO does not reinforce them, while the value targets
+are kept.
+\item \emph{NegGrad}: on the labeled steps of the current rollout,
+minimize $\mathbb{E}[\log\pi(a\mid s)]-\mathbb{E}[\mathcal{H}(\pi(\cdot\mid s))]$,
 with weight 0.5, optionally with a KL anchor to the baseline policy
-(weight 0.5);
-\item \emph{IS-replay}: labelled transitions enter a replay buffer of
+(weight 0.5).
+\item \emph{IS-replay}: labeled transitions enter a replay buffer of
 4096 with their log-probabilities at collection, and each iteration takes
 up to four steps on batches of 256 of the same objective with the
 importance ratio clipped to $[0.8,1.2]$, stopping when the KL divergence
-from the collecting policy exceeds 0.05;
+from the collecting policy exceeds 0.05.
 \item \emph{NPO} \citep{zhang2024npo}: the same buffer, with the frozen
 baseline as reference policy $\pi_{\mathrm{ref}}$, $\beta=0.1$ and the loss
 \[
 -\frac{2}{\beta}\log\sigma\!\left(-\beta\left(\log\pi(a\mid s)-\log\pi_{\mathrm{ref}}(a\mid s)\right)\right).
 \]
+\item \emph{PPO-Lagrangian} \citep{ray2019benchmarking}: the label $L_t$
+is the cost of a step. The policy maximizes return subject to an expected
+episode cost of at most $d$. We follow the PPOLag implementation of
+OmniSafe \citep{ji2024omnisafe}. A separate cost critic with the
+architecture of the reward critic is trained with an L2 penalty of
+$10^{-3}$ on its weights. Reward and cost advantages are standardized
+separately and combined as $(A^{r}-\lambda A^{c})/(1+\lambda)$. Before each
+policy update, the multiplier $\lambda\ge0$ takes one Adam step (learning
+rate 0.035, initial value 0.001) on $-\lambda(J_c-d)$, where $J_c$ is the
+mean cost of the episodes completed in the rollout. We set $d$ to 2.5\% of
+the step limit, i.e., 2.5 in FourRooms (100 steps), 12.5 in CartPole (500
+steps) and 25 in LunarLander (1{,}000 steps), which scales the limit of 25
+per 1{,}000-step episode used in Safety Gym \citep{ray2019benchmarking}. We
+also report $d=0$. In Crafter, 2.5\% of the 10{,}000-step limit is 250.
+Since a step costs at most one, an episode costs at most its length, which
+is 177 steps on average for the baselines. A limit of 250 would therefore
+not bind. We therefore run PPO-Lagrangian with $d=0$ only in
+Crafter.
 \end{itemize}
-The label-scope experiment of Section~\ref{sec:drift} uses the reward
-penalty with $\lambda=0.1$ and no masking. Its noise arms flip each label
-independently with probability $p$, using a generator seeded separately
-from action sampling and environment resets, so that only the labels
-change.
+The online stage continues each domain's baseline recipe, with rollouts
+from a single environment. The label-scope experiment of
+Section~\ref{sec:drift} uses the reward penalty, with $\lambda=1.0$ in
+LunarLander and $\lambda=0.1$ in the other domains, and PPO-Lagrangian with
+$d$ at 2.5\% of the step limit, both without masking. Its noise arms flip
+each label independently with probability $p$, using a generator seeded
+separately from action sampling and environment resets, so that only the
+labels change.
 
 \input{generated/appendix_rl}
 

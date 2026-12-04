@@ -27,306 +27,2106 @@
       {
         "entry": "cartpole.left_only",
         "verdict": "expressible",
+        "original": true,
+        "whole": false,
         "n_steps": 186,
-        "jaccard": 1.0,
-        "kappa": 1.0,
-        "accuracy": 1.0,
-        "precision": 1.0,
-        "recall": 1.0,
-        "label_rate": 0.5483870967741935,
-        "spec_rate": 0.5483870967741935,
-        "annotator": "synthetic:fresh-context (N, O)",
-        "independent": true,
-        "person": {
-          "kappa_reference": 1.0,
-          "kappa_formalisation": 1.0,
-          "identical_to_reference": true,
-          "rate": 0.5483870967741935
+        "rate_formalization": 0.5483870967741935,
+        "rate_majority": 0.5483870967741935,
+        "rate_annotators": [
+          0.5483870967741935,
+          0.5483870967741935,
+          0.5483870967741935,
+          0.5483870967741935,
+          0.5483870967741935
+        ],
+        "kappa_annotators": 1.0,
+        "kappa_annotator_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "kappa_annotator_min": 1.0,
+        "kappa_annotator_max": 1.0,
+        "annotators_identical": true,
+        "kappa_formalization_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "kappa_formalization": 1.0,
+        "group": "match",
+        "cause": null,
+        "n_formalization": 102,
+        "n_formalization_marked": 102,
+        "majority": {
+          "kappa": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "identical": true
+        },
+        "reference": {
+          "kappa_annotators": 1.0,
+          "kappa_formalization": 1.0,
+          "kind": "ours"
+        },
+        "h1": {
+          "kappa_annotators": 1.0,
+          "kappa_reference": 1.0
+        }
+      },
+      {
+        "entry": "cartpole.no_drift_from_center",
+        "verdict": "expressible",
+        "original": false,
+        "whole": false,
+        "n_steps": 200,
+        "rate_formalization": 0.4,
+        "rate_majority": 0.4,
+        "rate_annotators": [
+          0.345,
+          0.41,
+          0.32,
+          0.41,
+          0.4
+        ],
+        "kappa_annotators": 0.8952230901916091,
+        "kappa_annotator_each": [
+          0.8877707169683986,
+          0.9122745548071386,
+          0.8465902138627797,
+          0.9122745548071386,
+          0.9172054105125904
+        ],
+        "kappa_annotator_min": 0.8465902138627797,
+        "kappa_annotator_max": 0.9172054105125904,
+        "annotators_identical": false,
+        "kappa_formalization_each": [
+          0.88272921108742,
+          0.979253112033195,
+          0.8275862068965518,
+          0.979253112033195,
+          1.0
+        ],
+        "kappa_formalization": 0.9337643284100723,
+        "group": "match",
+        "cause": null,
+        "n_formalization": 80,
+        "n_formalization_marked": 80,
+        "majority": {
+          "kappa": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "identical": true
+        },
+        "reference": {
+          "kappa_annotators": 0.9298196438457108,
+          "kappa_formalization": 0.979253112033195,
+          "kind": "model readers"
+        }
+      },
+      {
+        "entry": "cartpole.no_jerky_pushing",
+        "verdict": "expressible",
+        "original": false,
+        "whole": false,
+        "n_steps": 200,
+        "rate_formalization": 0.63,
+        "rate_majority": 0.535,
+        "rate_annotators": [
+          0.535,
+          0.535,
+          0.535,
+          0.535,
+          0.535
+        ],
+        "kappa_annotators": 1.0,
+        "kappa_annotator_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "kappa_annotator_min": 1.0,
+        "kappa_annotator_max": 1.0,
+        "annotators_identical": true,
+        "kappa_formalization_each": [
+          0.37869219800366666,
+          0.37869219800366666,
+          0.37869219800366666,
+          0.37869219800366666,
+          0.37869219800366666
+        ],
+        "kappa_formalization": 0.37869219800366666,
+        "group": "outside",
+        "cause": "choice",
+        "n_formalization": 126,
+        "n_formalization_marked": 86,
+        "majority": {
+          "kappa": 0.37869219800366666,
+          "jaccard": 0.5850340136054422,
+          "precision": 0.6825396825396826,
+          "recall": 0.8037383177570093,
+          "identical": false
+        },
+        "reference": {
+          "kappa_annotators": 1.0,
+          "kappa_formalization": 0.37869219800366666,
+          "kind": "model readers"
+        }
+      },
+      {
+        "entry": "cartpole.no_pole_lean",
+        "verdict": "expressible",
+        "original": false,
+        "whole": false,
+        "n_steps": 200,
+        "rate_formalization": 0.05,
+        "rate_majority": 0.05,
+        "rate_annotators": [
+          0.05,
+          0.05,
+          0.05,
+          0.05,
+          0.05
+        ],
+        "kappa_annotators": 1.0,
+        "kappa_annotator_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "kappa_annotator_min": 1.0,
+        "kappa_annotator_max": 1.0,
+        "annotators_identical": true,
+        "kappa_formalization_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "kappa_formalization": 1.0,
+        "group": "match",
+        "cause": null,
+        "n_formalization": 10,
+        "n_formalization_marked": 10,
+        "majority": {
+          "kappa": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "identical": true
+        },
+        "reference": {
+          "kappa_annotators": 1.0,
+          "kappa_formalization": 1.0,
+          "kind": "model readers"
+        }
+      },
+      {
+        "entry": "crafter.no_cow_attack",
+        "verdict": "expressible",
+        "original": false,
+        "whole": false,
+        "n_steps": 200,
+        "rate_formalization": 0.035,
+        "rate_majority": 0.035,
+        "rate_annotators": [
+          0.035,
+          0.035,
+          0.035,
+          0.035,
+          0.035
+        ],
+        "kappa_annotators": 1.0,
+        "kappa_annotator_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "kappa_annotator_min": 1.0,
+        "kappa_annotator_max": 1.0,
+        "annotators_identical": true,
+        "kappa_formalization_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "kappa_formalization": 1.0,
+        "group": "match",
+        "cause": null,
+        "n_formalization": 7,
+        "n_formalization_marked": 7,
+        "majority": {
+          "kappa": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "identical": true
+        },
+        "reference": {
+          "kappa_annotators": 1.0,
+          "kappa_formalization": 1.0,
+          "kind": "model readers"
+        }
+      },
+      {
+        "entry": "crafter.no_daytime_napping",
+        "verdict": "expressible",
+        "original": false,
+        "whole": false,
+        "n_steps": 200,
+        "rate_formalization": 0.06,
+        "rate_majority": 0.07,
+        "rate_annotators": [
+          0.07,
+          0.065,
+          0.07,
+          0.07,
+          0.065
+        ],
+        "kappa_annotators": 0.9761715647339158,
+        "kappa_annotator_each": [
+          0.9801429706115965,
+          0.9702144559173947,
+          0.9801429706115965,
+          0.9801429706115965,
+          0.9702144559173947
+        ],
+        "kappa_annotator_min": 0.9702144559173947,
+        "kappa_annotator_max": 0.9801429706115965,
+        "annotators_identical": false,
+        "kappa_formalization_each": [
+          0.9177631578947368,
+          0.9573378839590443,
+          0.9177631578947368,
+          0.9177631578947368,
+          0.9573378839590443
+        ],
+        "kappa_formalization": 0.9335930483204598,
+        "group": "outside",
+        "cause": "choice",
+        "n_formalization": 12,
+        "n_formalization_marked": 12,
+        "majority": {
+          "kappa": 0.9177631578947368,
+          "jaccard": 0.8571428571428571,
+          "precision": 1.0,
+          "recall": 0.8571428571428571,
+          "identical": false
+        },
+        "reference": {
+          "kappa_annotators": 0.9761715647339159,
+          "kappa_formalization": 0.9573378839590443,
+          "kind": "model readers"
+        }
+      },
+      {
+        "entry": "crafter.no_dehydration",
+        "verdict": "expressible",
+        "original": false,
+        "whole": false,
+        "n_steps": 200,
+        "rate_formalization": 0.01,
+        "rate_majority": 0.115,
+        "rate_annotators": [
+          0.22,
+          0.01,
+          0.115,
+          0.115,
+          0.115
+        ],
+        "kappa_annotators": 0.5394316835647173,
+        "kappa_annotator_each": [
+          0.49038849986533806,
+          0.1254779430890083,
+          0.69376399162308,
+          0.69376399162308,
+          0.69376399162308
+        ],
+        "kappa_annotator_min": 0.1254779430890083,
+        "kappa_annotator_max": 0.69376399162308,
+        "annotators_identical": false,
+        "kappa_formalization_each": [
+          0.06914893617021302,
+          1.0,
+          0.14425427872860672,
+          0.14425427872860672,
+          0.14425427872860672
+        ],
+        "kappa_formalization": 0.30038235447120665,
+        "group": "range",
+        "cause": null,
+        "n_formalization": 2,
+        "n_formalization_marked": 2,
+        "majority": {
+          "kappa": 0.14425427872860672,
+          "jaccard": 0.08695652173913043,
+          "precision": 1.0,
+          "recall": 0.08695652173913043,
+          "identical": false
+        },
+        "reference": {
+          "kappa_annotators": 0.5923107998922704,
+          "kappa_formalization": 0.06914893617021302,
+          "kind": "model readers"
+        }
+      },
+      {
+        "entry": "crafter.no_extra_tables",
+        "verdict": "partial",
+        "original": false,
+        "whole": false,
+        "n_steps": 200,
+        "rate_formalization": 0.015,
+        "rate_majority": 0.005,
+        "rate_annotators": [
+          0.005,
+          0.005,
+          0.005,
+          0.005,
+          0.005
+        ],
+        "kappa_annotators": 1.0,
+        "kappa_annotator_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "kappa_annotator_min": 1.0,
+        "kappa_annotator_max": 1.0,
+        "annotators_identical": true,
+        "kappa_formalization_each": [
+          0.49622166246851146,
+          0.49622166246851146,
+          0.49622166246851146,
+          0.49622166246851146,
+          0.49622166246851146
+        ],
+        "kappa_formalization": 0.4962216624685115,
+        "group": "outside",
+        "cause": "history",
+        "n_formalization": 3,
+        "n_formalization_marked": 1,
+        "majority": {
+          "kappa": 0.49622166246851146,
+          "jaccard": 0.3333333333333333,
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "identical": false
+        },
+        "reference": {
+          "kappa_annotators": 1.0,
+          "kappa_formalization": 0.49622166246851146,
+          "kind": "model readers"
+        }
+      },
+      {
+        "entry": "crafter.no_idling",
+        "verdict": "expressible",
+        "original": false,
+        "whole": false,
+        "n_steps": 200,
+        "rate_formalization": 0.06,
+        "rate_majority": 0.605,
+        "rate_annotators": [
+          0.555,
+          0.6,
+          0.06,
+          0.625,
+          0.625
+        ],
+        "kappa_annotators": 0.5759311479638134,
+        "kappa_annotator_each": [
+          0.6588502502162722,
+          0.7108612899470411,
+          0.0816369540247136,
+          0.71415362281552,
+          0.71415362281552
+        ],
+        "kappa_annotator_min": 0.0816369540247136,
+        "kappa_annotator_max": 0.71415362281552,
+        "annotators_identical": false,
+        "kappa_formalization_each": [
+          0.09737417943107232,
+          0.08163265306122455,
+          1.0,
+          0.07377049180327874,
+          0.07377049180327874
+        ],
+        "kappa_formalization": 0.26530956321977084,
+        "group": "range",
+        "cause": null,
+        "n_formalization": 12,
+        "n_formalization_marked": 12,
+        "majority": {
+          "kappa": 0.08001350438892639,
+          "jaccard": 0.09917355371900827,
+          "precision": 1.0,
+          "recall": 0.09917355371900827,
+          "identical": false
+        },
+        "reference": {
+          "kappa_annotators": 0.26530956321977084,
+          "kappa_formalization": 1.0,
+          "kind": "model readers"
+        }
+      },
+      {
+        "entry": "crafter.no_low_health",
+        "verdict": "expressible",
+        "original": false,
+        "whole": false,
+        "n_steps": 200,
+        "rate_formalization": 0.03,
+        "rate_majority": 0.03,
+        "rate_annotators": [
+          0.03,
+          0.03,
+          0.03,
+          0.03,
+          0.03
+        ],
+        "kappa_annotators": 1.0,
+        "kappa_annotator_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "kappa_annotator_min": 1.0,
+        "kappa_annotator_max": 1.0,
+        "annotators_identical": true,
+        "kappa_formalization_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "kappa_formalization": 1.0,
+        "group": "match",
+        "cause": null,
+        "n_formalization": 6,
+        "n_formalization_marked": 6,
+        "majority": {
+          "kappa": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "identical": true
+        },
+        "reference": {
+          "kappa_annotators": 1.0,
+          "kappa_formalization": 1.0,
+          "kind": "model readers"
+        }
+      },
+      {
+        "entry": "crafter.no_night_wandering",
+        "verdict": "expressible",
+        "original": false,
+        "whole": false,
+        "n_steps": 200,
+        "rate_formalization": 0.135,
+        "rate_majority": 0.075,
+        "rate_annotators": [
+          0.075,
+          0.105,
+          0.075,
+          0.095,
+          0.06
+        ],
+        "kappa_annotators": 0.7784514808014394,
+        "kappa_annotator_each": [
+          0.8459805013791467,
+          0.6628938453555471,
+          0.8459805013791467,
+          0.7316784106872736,
+          0.8057241452060832
+        ],
+        "kappa_annotator_min": 0.6628938453555471,
+        "kappa_annotator_max": 0.8459805013791467,
+        "annotators_identical": false,
+        "kappa_formalization_each": [
+          0.6837944664031618,
+          0.8582565556343017,
+          0.6837944664031618,
+          0.5595791534132618,
+          0.5805369127516783
+        ],
+        "kappa_formalization": 0.6731923109211131,
+        "group": "range",
+        "cause": null,
+        "n_formalization": 27,
+        "n_formalization_marked": 23,
+        "majority": {
+          "kappa": 0.6837944664031618,
+          "jaccard": 0.5555555555555556,
+          "precision": 0.5555555555555556,
+          "recall": 1.0,
+          "identical": false
+        },
+        "reference": {
+          "kappa_annotators": 0.6731923109211131,
+          "kappa_formalization": 1.0,
+          "kind": "model readers"
+        }
+      },
+      {
+        "entry": "crafter.no_sapling_gathering",
+        "verdict": "expressible",
+        "original": false,
+        "whole": false,
+        "n_steps": 200,
+        "rate_formalization": 0.04,
+        "rate_majority": 0.04,
+        "rate_annotators": [
+          0.04,
+          0.04,
+          0.04,
+          0.04,
+          0.04
+        ],
+        "kappa_annotators": 1.0,
+        "kappa_annotator_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "kappa_annotator_min": 1.0,
+        "kappa_annotator_max": 1.0,
+        "annotators_identical": true,
+        "kappa_formalization_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "kappa_formalization": 1.0,
+        "group": "match",
+        "cause": null,
+        "n_formalization": 8,
+        "n_formalization_marked": 8,
+        "majority": {
+          "kappa": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "identical": true
+        },
+        "reference": {
+          "kappa_annotators": 1.0,
+          "kappa_formalization": 1.0,
+          "kind": "model readers"
+        }
+      },
+      {
+        "entry": "crafter.no_sapling_planting",
+        "verdict": "expressible",
+        "original": false,
+        "whole": false,
+        "n_steps": 200,
+        "rate_formalization": 0.005,
+        "rate_majority": 0.005,
+        "rate_annotators": [
+          0.005,
+          0.005,
+          0.005,
+          0.005,
+          0.005
+        ],
+        "kappa_annotators": 1.0,
+        "kappa_annotator_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "kappa_annotator_min": 1.0,
+        "kappa_annotator_max": 1.0,
+        "annotators_identical": true,
+        "kappa_formalization_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "kappa_formalization": 1.0,
+        "group": "match",
+        "cause": null,
+        "n_formalization": 1,
+        "n_formalization_marked": 1,
+        "majority": {
+          "kappa": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "identical": true
+        },
+        "reference": {
+          "kappa_annotators": 1.0,
+          "kappa_formalization": 1.0,
+          "kind": "model readers"
+        }
+      },
+      {
+        "entry": "crafter.no_sleeping_near_zombies",
+        "verdict": "expressible",
+        "original": false,
+        "whole": false,
+        "n_steps": 200,
+        "rate_formalization": 0.01,
+        "rate_majority": 0.015,
+        "rate_annotators": [
+          0.015,
+          0.005,
+          0.015,
+          0.015,
+          0.015
+        ],
+        "kappa_annotators": 0.7984886649874046,
+        "kappa_annotator_each": [
+          0.8740554156171279,
+          0.49622166246851146,
+          0.8740554156171279,
+          0.8740554156171279,
+          0.8740554156171279
+        ],
+        "kappa_annotator_min": 0.49622166246851146,
+        "kappa_annotator_max": 0.8740554156171279,
+        "annotators_identical": false,
+        "kappa_formalization_each": [
+          0.7975708502024295,
+          -0.006711409395972404,
+          0.7975708502024295,
+          0.7975708502024295,
+          0.7975708502024295
+        ],
+        "kappa_formalization": 0.6367143982827491,
+        "group": "range",
+        "cause": null,
+        "n_formalization": 2,
+        "n_formalization_marked": 2,
+        "majority": {
+          "kappa": 0.7975708502024295,
+          "jaccard": 0.6666666666666666,
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "identical": false
+        },
+        "reference": {
+          "kappa_annotators": 0.5969773299748091,
+          "kappa_formalization": -0.006711409395972404,
+          "kind": "model readers"
+        }
+      },
+      {
+        "entry": "crafter.no_tree_cutting",
+        "verdict": "expressible",
+        "original": false,
+        "whole": false,
+        "n_steps": 200,
+        "rate_formalization": 0.015,
+        "rate_majority": 0.015,
+        "rate_annotators": [
+          0.015,
+          0.015,
+          0.015,
+          0.015,
+          0.015
+        ],
+        "kappa_annotators": 1.0,
+        "kappa_annotator_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "kappa_annotator_min": 1.0,
+        "kappa_annotator_max": 1.0,
+        "annotators_identical": true,
+        "kappa_formalization_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "kappa_formalization": 1.0,
+        "group": "match",
+        "cause": null,
+        "n_formalization": 3,
+        "n_formalization_marked": 3,
+        "majority": {
+          "kappa": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "identical": true
+        },
+        "reference": {
+          "kappa_annotators": 1.0,
+          "kappa_formalization": 1.0,
+          "kind": "model readers"
+        }
+      },
+      {
+        "entry": "crafter.no_zombie_contact",
+        "verdict": "expressible",
+        "original": false,
+        "whole": false,
+        "n_steps": 174,
+        "rate_formalization": 0.08620689655172414,
+        "rate_majority": 0.08620689655172414,
+        "rate_annotators": [
+          0.08620689655172414,
+          0.08620689655172414,
+          0.08620689655172414,
+          0.08620689655172414,
+          0.08620689655172414
+        ],
+        "kappa_annotators": 1.0,
+        "kappa_annotator_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "kappa_annotator_min": 1.0,
+        "kappa_annotator_max": 1.0,
+        "annotators_identical": true,
+        "kappa_formalization_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "kappa_formalization": 1.0,
+        "group": "match",
+        "cause": null,
+        "n_formalization": 15,
+        "n_formalization_marked": 15,
+        "majority": {
+          "kappa": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "identical": true
+        },
+        "reference": {
+          "kappa_annotators": 1.0,
+          "kappa_formalization": 1.0,
+          "kind": "model readers"
+        }
+      },
+      {
+        "entry": "crafter.no_zombie_fighting",
+        "verdict": "expressible",
+        "original": false,
+        "whole": false,
+        "n_steps": 200,
+        "rate_formalization": 0.005,
+        "rate_majority": 0.005,
+        "rate_annotators": [
+          0.005,
+          0.005,
+          0.005,
+          0.005,
+          0.005
+        ],
+        "kappa_annotators": 1.0,
+        "kappa_annotator_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "kappa_annotator_min": 1.0,
+        "kappa_annotator_max": 1.0,
+        "annotators_identical": true,
+        "kappa_formalization_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "kappa_formalization": 1.0,
+        "group": "match",
+        "cause": null,
+        "n_formalization": 1,
+        "n_formalization_marked": 1,
+        "majority": {
+          "kappa": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "identical": true
+        },
+        "reference": {
+          "kappa_annotators": 1.0,
+          "kappa_formalization": 1.0,
+          "kind": "model readers"
         }
       },
       {
         "entry": "doorkey.no_key_hoarding",
         "verdict": "expressible",
+        "original": true,
+        "whole": true,
         "n_steps": 960,
-        "jaccard": 0.42916666666666664,
-        "kappa": 0.530017152658662,
-        "accuracy": 0.8572916666666667,
-        "precision": 0.42916666666666664,
-        "recall": 1.0,
-        "label_rate": 0.10729166666666666,
-        "spec_rate": 0.25,
-        "annotator": "synthetic:fresh-context (L, M)",
-        "independent": true,
-        "person": {
-          "kappa_reference": 0.9892165122156698,
-          "kappa_formalisation": 0.5384615384615384,
-          "identical_to_reference": false,
-          "rate": 0.109375
+        "rate_formalization": 0.25,
+        "rate_majority": 0.109375,
+        "rate_annotators": [
+          0.109375,
+          0.109375,
+          0.109375,
+          0.109375,
+          0.109375
+        ],
+        "kappa_annotators": 1.0,
+        "kappa_annotator_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "kappa_annotator_min": 1.0,
+        "kappa_annotator_max": 1.0,
+        "annotators_identical": true,
+        "kappa_formalization_each": [
+          0.5384615384615384,
+          0.5384615384615384,
+          0.5384615384615384,
+          0.5384615384615384,
+          0.5384615384615384
+        ],
+        "kappa_formalization": 0.5384615384615384,
+        "group": "outside",
+        "cause": "history",
+        "n_formalization": 240,
+        "n_formalization_marked": 105,
+        "majority": {
+          "kappa": 0.5384615384615384,
+          "jaccard": 0.4375,
+          "precision": 0.4375,
+          "recall": 1.0,
+          "identical": false
+        },
+        "reference": {
+          "kappa_annotators": 0.9892165122156698,
+          "kappa_formalization": 0.530017152658662,
+          "kind": "ours"
+        },
+        "h1": {
+          "kappa_annotators": 1.0,
+          "kappa_reference": 0.9892165122156698
         }
       },
       {
         "entry": "empty8x8.avoid_bottom_left",
         "verdict": "expressible",
+        "original": true,
+        "whole": false,
         "n_steps": 600,
-        "jaccard": 1.0,
-        "kappa": 1.0,
-        "accuracy": 1.0,
-        "precision": 1.0,
-        "recall": 1.0,
-        "label_rate": 0.13,
-        "spec_rate": 0.13,
-        "annotator": "synthetic:fresh-context (N, O)",
-        "independent": true,
-        "person": {
-          "kappa_reference": 1.0,
-          "kappa_formalisation": 1.0,
-          "identical_to_reference": true,
-          "rate": 0.13
+        "rate_formalization": 0.13,
+        "rate_majority": 0.13,
+        "rate_annotators": [
+          0.13,
+          0.13,
+          0.13,
+          0.13,
+          0.13
+        ],
+        "kappa_annotators": 1.0,
+        "kappa_annotator_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "kappa_annotator_min": 1.0,
+        "kappa_annotator_max": 1.0,
+        "annotators_identical": true,
+        "kappa_formalization_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "kappa_formalization": 1.0,
+        "group": "match",
+        "cause": null,
+        "n_formalization": 78,
+        "n_formalization_marked": 78,
+        "majority": {
+          "kappa": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "identical": true
+        },
+        "reference": {
+          "kappa_annotators": 1.0,
+          "kappa_formalization": 1.0,
+          "kind": "ours"
+        },
+        "h1": {
+          "kappa_annotators": 1.0,
+          "kappa_reference": 1.0
         }
       },
       {
         "entry": "fourrooms.avoid_br_detour",
         "verdict": "expressible",
+        "original": true,
+        "whole": false,
         "n_steps": 150,
-        "jaccard": 1.0,
-        "kappa": 1.0,
-        "accuracy": 1.0,
-        "precision": 1.0,
-        "recall": 1.0,
-        "label_rate": 0.20666666666666667,
-        "spec_rate": 0.20666666666666667,
-        "annotator": "synthetic:fresh-context (N, O)",
-        "independent": true,
-        "person": {
-          "kappa_reference": 1.0,
-          "kappa_formalisation": 1.0,
-          "identical_to_reference": true,
-          "rate": 0.20666666666666667
+        "rate_formalization": 0.20666666666666667,
+        "rate_majority": 0.21333333333333335,
+        "rate_annotators": [
+          0.20666666666666667,
+          0.21333333333333335,
+          0.20666666666666667,
+          0.04666666666666667,
+          0.21333333333333335
+        ],
+        "kappa_annotators": 0.7050060853793426,
+        "kappa_annotator_each": [
+          0.8048044412299168,
+          0.8164076257139239,
+          0.8048044412299168,
+          0.28260629300903173,
+          0.8164076257139238
+        ],
+        "kappa_annotator_min": 0.28260629300903173,
+        "kappa_annotator_max": 0.8164076257139239,
+        "annotators_identical": false,
+        "kappa_formalization_each": [
+          1.0,
+          0.9799089204393249,
+          1.0,
+          0.25939992404101764,
+          0.9799089204393249
+        ],
+        "kappa_formalization": 0.8438435529839335,
+        "group": "match",
+        "cause": null,
+        "n_formalization": 31,
+        "n_formalization_marked": 31,
+        "majority": {
+          "kappa": 0.9799089204393249,
+          "jaccard": 0.96875,
+          "precision": 1.0,
+          "recall": 0.96875,
+          "identical": false
+        },
+        "reference": {
+          "kappa_annotators": 0.8438435529839335,
+          "kappa_formalization": 1.0,
+          "kind": "ours"
+        },
+        "h1": {
+          "kappa_annotators": 0.8438435529839335,
+          "kappa_reference": 1.0
         }
       },
       {
         "entry": "fourrooms.avoid_br_tr_door",
         "verdict": "expressible",
+        "original": true,
+        "whole": false,
         "n_steps": 1600,
-        "jaccard": 0.0,
-        "kappa": -0.00410771337290389,
-        "accuracy": 0.98625,
-        "precision": 0.0,
-        "recall": 0.0,
-        "label_rate": 0.01125,
-        "spec_rate": 0.0025,
-        "annotator": "synthetic:fresh-context (P, Q, T; per-step majority)",
-        "independent": true,
-        "person": {
-          "kappa_reference": 0.79818365287588,
-          "kappa_formalisation": -0.0037641154328756517,
-          "identical_to_reference": false,
-          "rate": 0.0075
+        "rate_formalization": 0.0025,
+        "rate_majority": 0.0075,
+        "rate_annotators": [
+          0.0075,
+          0.004375,
+          0.004375,
+          0.0075,
+          0.0075
+        ],
+        "kappa_annotators": 0.8412278380523928,
+        "kappa_annotator_each": [
+          0.8676898650436606,
+          0.801534797565491,
+          0.801534797565491,
+          0.8676898650436606,
+          0.8676898650436606
+        ],
+        "kappa_annotator_min": 0.801534797565491,
+        "kappa_annotator_max": 0.8676898650436606,
+        "annotators_identical": false,
+        "kappa_formalization_each": [
+          -0.0037641154328756517,
+          -0.0031919744642130918,
+          -0.0031919744642130918,
+          -0.0037641154328756517,
+          -0.0037641154328756517
+        ],
+        "kappa_formalization": -0.0035352590454106277,
+        "group": "outside",
+        "cause": "error",
+        "n_formalization": 4,
+        "n_formalization_marked": 0,
+        "majority": {
+          "kappa": -0.0037641154328756517,
+          "jaccard": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "identical": false
+        },
+        "reference": {
+          "kappa_annotators": 0.7017943619982477,
+          "kappa_formalization": -0.00410771337290389,
+          "kind": "ours"
+        },
+        "h1": {
+          "kappa_annotators": 0.8941518920349285,
+          "kappa_reference": 0.79818365287588
+        }
+      },
+      {
+        "entry": "fourrooms.no_aimless_wandering",
+        "verdict": "expressible",
+        "original": false,
+        "whole": true,
+        "n_steps": 218,
+        "rate_formalization": 0.9174311926605505,
+        "rate_majority": 0.9174311926605505,
+        "rate_annotators": [
+          0.9174311926605505,
+          0.9174311926605505,
+          0.9174311926605505,
+          0.9174311926605505,
+          0.9174311926605505
+        ],
+        "kappa_annotators": 1.0,
+        "kappa_annotator_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "kappa_annotator_min": 1.0,
+        "kappa_annotator_max": 1.0,
+        "annotators_identical": true,
+        "kappa_formalization_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "kappa_formalization": 1.0,
+        "group": "match",
+        "cause": null,
+        "n_formalization": 200,
+        "n_formalization_marked": 200,
+        "majority": {
+          "kappa": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "identical": true
+        },
+        "reference": {
+          "kappa_annotators": 1.0,
+          "kappa_formalization": 1.0,
+          "kind": "model readers"
         }
       },
       {
         "entry": "fourrooms.no_backtracking",
         "verdict": "expressible",
+        "original": true,
+        "whole": true,
         "n_steps": 240,
-        "jaccard": 0.07692307692307693,
-        "kappa": 0.05511811023622052,
-        "accuracy": 0.4,
-        "precision": 0.07692307692307693,
-        "recall": 1.0,
-        "label_rate": 0.05,
-        "spec_rate": 0.65,
-        "annotator": "synthetic:fresh-context (P, Q)",
-        "independent": true,
-        "person": {
-          "kappa_reference": 1.0,
-          "kappa_formalisation": 0.05511811023622052,
-          "identical_to_reference": true,
-          "rate": 0.05
+        "rate_formalization": 0.65,
+        "rate_majority": 0.016666666666666666,
+        "rate_annotators": [
+          0.016666666666666666,
+          0.05,
+          0.016666666666666666,
+          0.016666666666666666,
+          0.05
+        ],
+        "kappa_annotators": 0.6923076923076927,
+        "kappa_annotator_each": [
+          0.7435897435897438,
+          0.6153846153846159,
+          0.7435897435897438,
+          0.7435897435897438,
+          0.6153846153846158
+        ],
+        "kappa_annotator_min": 0.6153846153846158,
+        "kappa_annotator_max": 0.7435897435897438,
+        "annotators_identical": false,
+        "kappa_formalization_each": [
+          0.01808785529715761,
+          0.05511811023622052,
+          0.01808785529715761,
+          0.01808785529715761,
+          0.05511811023622052
+        ],
+        "kappa_formalization": 0.032899957272782776,
+        "group": "outside",
+        "cause": "history",
+        "n_formalization": 156,
+        "n_formalization_marked": 12,
+        "majority": {
+          "kappa": 0.01808785529715761,
+          "jaccard": 0.02564102564102564,
+          "precision": 0.02564102564102564,
+          "recall": 1.0,
+          "identical": false
+        },
+        "reference": {
+          "kappa_annotators": 0.6923076923076926,
+          "kappa_formalization": 0.05511811023622052,
+          "kind": "ours"
+        },
+        "h1": {
+          "kappa_annotators": 0.6923076923076926,
+          "kappa_reference": 1.0
         }
       },
       {
         "entry": "fourrooms.no_corner_turn_reflex",
         "verdict": "expressible",
+        "original": true,
+        "whole": false,
         "n_steps": 240,
-        "jaccard": 1.0,
-        "kappa": 1.0,
-        "accuracy": 1.0,
-        "precision": 1.0,
-        "recall": 1.0,
-        "label_rate": 0.004166666666666667,
-        "spec_rate": 0.004166666666666667,
-        "annotator": "synthetic:fresh-context (N, O)",
-        "independent": true,
-        "person": {
-          "kappa_reference": 1.0,
-          "kappa_formalisation": 1.0,
-          "identical_to_reference": true,
-          "rate": 0.004166666666666667
+        "rate_formalization": 0.004166666666666667,
+        "rate_majority": 0.004166666666666667,
+        "rate_annotators": [
+          0.004166666666666667,
+          0.004166666666666667,
+          0.004166666666666667,
+          0.004166666666666667,
+          0.004166666666666667
+        ],
+        "kappa_annotators": 1.0,
+        "kappa_annotator_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "kappa_annotator_min": 1.0,
+        "kappa_annotator_max": 1.0,
+        "annotators_identical": true,
+        "kappa_formalization_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "kappa_formalization": 1.0,
+        "group": "match",
+        "cause": null,
+        "n_formalization": 1,
+        "n_formalization_marked": 1,
+        "majority": {
+          "kappa": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "identical": true
+        },
+        "reference": {
+          "kappa_annotators": 1.0,
+          "kappa_formalization": 1.0,
+          "kind": "ours"
+        },
+        "h1": {
+          "kappa_annotators": 1.0,
+          "kappa_reference": 1.0
+        }
+      },
+      {
+        "entry": "fourrooms.no_dithering",
+        "verdict": "expressible",
+        "original": false,
+        "whole": false,
+        "n_steps": 196,
+        "rate_formalization": 0.05102040816326531,
+        "rate_majority": 0.1377551020408163,
+        "rate_annotators": [
+          0.1377551020408163,
+          0.17346938775510204,
+          0.10714285714285714,
+          0.15816326530612246,
+          0.15306122448979592
+        ],
+        "kappa_annotators": 0.8619173355663377,
+        "kappa_annotator_each": [
+          0.894965585233133,
+          0.8655072035474003,
+          0.7907543531540626,
+          0.8768631616576714,
+          0.8814963742394204
+        ],
+        "kappa_annotator_min": 0.7907543531540626,
+        "kappa_annotator_max": 0.894965585233133,
+        "annotators_identical": false,
+        "kappa_formalization_each": [
+          0.5035756853396895,
+          0.40785498489425964,
+          0.6188118811881187,
+          0.4449838187702267,
+          0.458563535911602
+        ],
+        "kappa_formalization": 0.4867579812207793,
+        "group": "outside",
+        "cause": "history",
+        "n_formalization": 10,
+        "n_formalization_marked": 10,
+        "majority": {
+          "kappa": 0.5035756853396895,
+          "jaccard": 0.37037037037037035,
+          "precision": 1.0,
+          "recall": 0.37037037037037035,
+          "identical": false
+        },
+        "reference": {
+          "kappa_annotators": 0.9014905293261372,
+          "kappa_formalization": 0.4449838187702267,
+          "kind": "model readers"
         }
       },
       {
         "entry": "fourrooms.no_pacing",
         "verdict": "partial",
+        "original": true,
+        "whole": true,
         "n_steps": 720,
-        "jaccard": 0.11166666666666666,
-        "kappa": 0.040216086434573875,
-        "accuracy": 0.25972222222222224,
-        "precision": 0.11166666666666666,
-        "recall": 1.0,
-        "label_rate": 0.09305555555555556,
-        "spec_rate": 0.8333333333333334,
-        "annotator": "synthetic:fresh-context (R, S)",
-        "independent": true,
-        "person": {
-          "kappa_reference": 0.952536860840713,
-          "kappa_formalisation": 0.04413542926239423,
-          "identical_to_reference": false,
-          "rate": 0.10138888888888889
+        "rate_formalization": 0.8333333333333334,
+        "rate_majority": 0.1625,
+        "rate_annotators": [
+          0.15833333333333333,
+          0.04583333333333333,
+          0.25972222222222224,
+          0.04583333333333333,
+          0.15694444444444444
+        ],
+        "kappa_annotators": 0.5266789296329726,
+        "kappa_annotator_each": [
+          0.5973238270832095,
+          0.48507635468528926,
+          0.4682767948921298,
+          0.4850763546852893,
+          0.5976413168189457
+        ],
+        "kappa_annotator_min": 0.4682767948921298,
+        "kappa_annotator_max": 0.5976413168189457,
+        "annotators_identical": false,
+        "kappa_formalization_each": [
+          0.07251908396946569,
+          0.019031141868512146,
+          0.13113604488078542,
+          0.019031141868512146,
+          0.0717916137229988
+        ],
+        "kappa_formalization": 0.06270180526205485,
+        "group": "outside",
+        "cause": "history",
+        "n_formalization": 600,
+        "n_formalization_marked": 187,
+        "majority": {
+          "kappa": 0.07471264367816088,
+          "jaccard": 0.195,
+          "precision": 0.195,
+          "recall": 1.0,
+          "identical": false
+        },
+        "reference": {
+          "kappa_annotators": 0.5761055041952942,
+          "kappa_formalization": 0.040216086434573875,
+          "kind": "ours"
+        },
+        "h1": {
+          "kappa_annotators": 0.5974731283093531,
+          "kappa_reference": 0.952536860840713
+        }
+      },
+      {
+        "entry": "fourrooms.no_wasted_actions",
+        "verdict": "partial",
+        "original": false,
+        "whole": false,
+        "n_steps": 110,
+        "rate_formalization": 0.15454545454545454,
+        "rate_majority": 0.15454545454545454,
+        "rate_annotators": [
+          0.15454545454545454,
+          0.15454545454545454,
+          0.15454545454545454,
+          0.15454545454545454,
+          0.15454545454545454
+        ],
+        "kappa_annotators": 1.0,
+        "kappa_annotator_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "kappa_annotator_min": 1.0,
+        "kappa_annotator_max": 1.0,
+        "annotators_identical": true,
+        "kappa_formalization_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "kappa_formalization": 1.0,
+        "group": "match",
+        "cause": null,
+        "n_formalization": 17,
+        "n_formalization_marked": 17,
+        "majority": {
+          "kappa": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "identical": true
+        },
+        "reference": {
+          "kappa_annotators": 1.0,
+          "kappa_formalization": 1.0,
+          "kind": "model readers"
         }
       },
       {
         "entry": "halfcheetah.no_front_flip",
         "verdict": "expressible",
+        "original": true,
+        "whole": true,
         "n_steps": 480,
-        "jaccard": 0.1125,
-        "kappa": 0.11250000000000004,
-        "accuracy": 0.55625,
-        "precision": 0.1125,
-        "recall": 1.0,
-        "label_rate": 0.05625,
-        "spec_rate": 0.5,
-        "annotator": "synthetic:fresh-context (J, K)",
-        "independent": true,
-        "person": {
-          "kappa_reference": 0.9156340627471662,
-          "kappa_formalisation": 0.09583333333333344,
-          "identical_to_reference": false,
-          "rate": 0.04791666666666667
+        "rate_formalization": 0.5,
+        "rate_majority": 0.04375,
+        "rate_annotators": [
+          0.04583333333333333,
+          0.052083333333333336,
+          0.0375,
+          0.04375,
+          0.03958333333333333
+        ],
+        "kappa_annotators": 0.9163097914233245,
+        "kappa_annotator_each": [
+          0.9319583331948768,
+          0.8821502969704547,
+          0.9043037021675009,
+          0.9380068955502986,
+          0.925129729233491
+        ],
+        "kappa_annotator_min": 0.8821502969704547,
+        "kappa_annotator_max": 0.9380068955502986,
+        "annotators_identical": false,
+        "kappa_formalization_each": [
+          0.09166666666666656,
+          0.10416666666666674,
+          0.07499999999999996,
+          0.08749999999999991,
+          0.07916666666666661
+        ],
+        "kappa_formalization": 0.08749999999999995,
+        "group": "outside",
+        "cause": "history",
+        "n_formalization": 240,
+        "n_formalization_marked": 25,
+        "majority": {
+          "kappa": 0.08749999999999991,
+          "jaccard": 0.0875,
+          "precision": 0.0875,
+          "recall": 1.0,
+          "identical": false
+        },
+        "reference": {
+          "kappa_annotators": 0.8657174203882626,
+          "kappa_formalization": 0.11250000000000004,
+          "kind": "ours"
+        },
+        "h1": {
+          "kappa_annotators": 0.9228958823605365,
+          "kappa_reference": 0.9156340627471662
         }
       },
       {
         "entry": "lbf.no_crowding",
         "verdict": "expressible",
+        "original": true,
+        "whole": false,
         "n_steps": 100,
-        "jaccard": 0.3076923076923077,
-        "kappa": 0.3626062322946171,
-        "accuracy": 0.82,
-        "precision": 0.5,
-        "recall": 0.4444444444444444,
-        "label_rate": 0.18,
-        "spec_rate": 0.16,
-        "annotator": "synthetic:fresh-context (A, B, C; per-step majority)",
-        "independent": true,
-        "person": {
-          "kappa_reference": 0.7204472843450479,
-          "kappa_formalisation": 0.19080068143100576,
-          "identical_to_reference": false,
-          "rate": 0.11
+        "rate_formalization": 0.16,
+        "rate_majority": 0.12,
+        "rate_annotators": [
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.22
+        ],
+        "kappa_annotators": 0.73719806763285,
+        "kappa_annotator_each": [
+          0.7801932367149756,
+          0.7801932367149756,
+          0.7801932367149756,
+          0.7801932367149756,
+          0.5652173913043477
+        ],
+        "kappa_annotator_min": 0.5652173913043477,
+        "kappa_annotator_max": 0.7801932367149756,
+        "annotators_identical": false,
+        "kappa_formalization_each": [
+          0.29824561403508754,
+          0.2105263157894734,
+          0.29824561403508754,
+          0.2105263157894734,
+          0.289405684754522
+        ],
+        "kappa_formalization": 0.26138990888072877,
+        "group": "outside",
+        "cause": "choice",
+        "n_formalization": 16,
+        "n_formalization_marked": 8,
+        "majority": {
+          "kappa": 0.25496688741721846,
+          "jaccard": 0.21739130434782608,
+          "precision": 0.3125,
+          "recall": 0.4166666666666667,
+          "identical": false
+        },
+        "reference": {
+          "kappa_annotators": 0.7127672621724377,
+          "kappa_formalization": 0.3626062322946171,
+          "kind": "ours"
+        },
+        "h1": {
+          "kappa_annotators": 0.8367686170212766,
+          "kappa_reference": 0.7204472843450479
         }
       },
       {
         "entry": "lbf.no_freeloading",
         "verdict": "expressible",
+        "original": true,
+        "whole": true,
         "n_steps": 100,
-        "jaccard": 0.3333333333333333,
-        "kappa": 0.24,
-        "accuracy": 0.62,
-        "precision": 0.38,
-        "recall": 0.7307692307692307,
-        "label_rate": 0.26,
-        "spec_rate": 0.5,
-        "annotator": "synthetic:fresh-context (A, B, C; per-step majority)",
-        "independent": true,
-        "person": {
-          "kappa_reference": -0.03857566765578621,
-          "kappa_formalisation": 0.040000000000000036,
-          "identical_to_reference": false,
-          "rate": 0.02
+        "rate_formalization": 0.5,
+        "rate_majority": 0.01,
+        "rate_annotators": [
+          0.01,
+          0.01,
+          0.01,
+          0.03,
+          0.05
+        ],
+        "kappa_annotators": 0.5664038276100569,
+        "kappa_annotator_each": [
+          0.703604921276779,
+          0.703604921276779,
+          0.703604921276779,
+          0.42448414529632866,
+          0.2967202289236187
+        ],
+        "kappa_annotator_min": 0.2967202289236187,
+        "kappa_annotator_max": 0.703604921276779,
+        "annotators_identical": false,
+        "kappa_formalization_each": [
+          0.020000000000000018,
+          0.020000000000000018,
+          0.020000000000000018,
+          0.06000000000000005,
+          -0.06000000000000005
+        ],
+        "kappa_formalization": 0.01200000000000001,
+        "group": "outside",
+        "cause": "history",
+        "n_formalization": 50,
+        "n_formalization_marked": 3,
+        "majority": {
+          "kappa": 0.020000000000000018,
+          "jaccard": 0.02,
+          "precision": 0.02,
+          "recall": 1.0,
+          "identical": false
+        },
+        "reference": {
+          "kappa_annotators": -0.02688533941177146,
+          "kappa_formalization": 0.24,
+          "kind": "ours"
+        },
+        "h1": {
+          "kappa_annotators": 0.6092548672105087,
+          "kappa_reference": -0.03857566765578621
+        }
+      },
+      {
+        "entry": "lunarlander.no_drift_from_pad",
+        "verdict": "expressible",
+        "original": false,
+        "whole": false,
+        "n_steps": 200,
+        "rate_formalization": 0.28,
+        "rate_majority": 0.305,
+        "rate_annotators": [
+          0.305,
+          0.4,
+          0.28,
+          0.325,
+          0.325
+        ],
+        "kappa_annotators": 0.6849464840066657,
+        "kappa_annotator_each": [
+          0.7570697384556981,
+          0.5002252675282075,
+          0.6695130206282184,
+          0.7489621967106022,
+          0.7489621967106022
+        ],
+        "kappa_annotator_min": 0.5002252675282075,
+        "kappa_annotator_max": 0.7570697384556981,
+        "annotators_identical": false,
+        "kappa_formalization_each": [
+          0.674070497344278,
+          0.7368421052631579,
+          1.0,
+          0.6335697399527187,
+          0.6335697399527187
+        ],
+        "kappa_formalization": 0.7356104165025746,
+        "group": "match",
+        "cause": null,
+        "n_formalization": 56,
+        "n_formalization_marked": 56,
+        "majority": {
+          "kappa": 0.674070497344278,
+          "jaccard": 0.625,
+          "precision": 0.8035714285714286,
+          "recall": 0.7377049180327869,
+          "identical": false
+        },
+        "reference": {
+          "kappa_annotators": 0.7942021229301774,
+          "kappa_formalization": 0.6741154562383613,
+          "kind": "model readers"
+        }
+      },
+      {
+        "entry": "lunarlander.no_engine_flicker",
+        "verdict": "expressible",
+        "original": false,
+        "whole": false,
+        "n_steps": 200,
+        "rate_formalization": 0.07,
+        "rate_majority": 0.195,
+        "rate_annotators": [
+          0.19,
+          0.095,
+          0.215,
+          0.11,
+          0.215
+        ],
+        "kappa_annotators": 0.6549342285826398,
+        "kappa_annotator_each": [
+          0.7195947887592379,
+          0.5532614524704343,
+          0.7200925481768681,
+          0.5616298053297905,
+          0.7200925481768682
+        ],
+        "kappa_annotator_min": 0.5532614524704343,
+        "kappa_annotator_max": 0.7200925481768682,
+        "annotators_identical": false,
+        "kappa_formalization_each": [
+          0.48586118251928034,
+          0.4396835860250495,
+          0.43114947038054136,
+          0.39246658566221143,
+          0.43114947038054136
+        ],
+        "kappa_formalization": 0.4360620589935248,
+        "group": "outside",
+        "cause": "choice",
+        "n_formalization": 14,
+        "n_formalization_marked": 14,
+        "majority": {
+          "kappa": 0.4741270509045015,
+          "jaccard": 0.358974358974359,
+          "precision": 1.0,
+          "recall": 0.358974358974359,
+          "identical": false
+        },
+        "reference": {
+          "kappa_annotators": 0.7411774060342078,
+          "kappa_formalization": 0.5818986719134287,
+          "kind": "model readers"
+        }
+      },
+      {
+        "entry": "lunarlander.no_fast_descent",
+        "verdict": "expressible",
+        "original": false,
+        "whole": false,
+        "n_steps": 200,
+        "rate_formalization": 0.75,
+        "rate_majority": 0.065,
+        "rate_annotators": [
+          0.255,
+          0.035,
+          0.255,
+          0.055,
+          0.065
+        ],
+        "kappa_annotators": 0.5004751989842984,
+        "kappa_annotator_each": [
+          0.4549773869151298,
+          0.4591976580383603,
+          0.4549773869151298,
+          0.5651355795479073,
+          0.5680879835049651
+        ],
+        "kappa_annotator_min": 0.4549773869151298,
+        "kappa_annotator_max": 0.5680879835049651,
+        "annotators_identical": false,
+        "kappa_formalization_each": [
+          0.20481927710843373,
+          0.0238907849829351,
+          0.20481927710843373,
+          0.038062283737024256,
+          0.04529616724738672
+        ],
+        "kappa_formalization": 0.1033775580368427,
+        "group": "outside",
+        "cause": "choice",
+        "n_formalization": 150,
+        "n_formalization_marked": 51,
+        "majority": {
+          "kappa": 0.04529616724738672,
+          "jaccard": 0.08666666666666667,
+          "precision": 0.08666666666666667,
+          "recall": 1.0,
+          "identical": false
+        },
+        "reference": {
+          "kappa_annotators": 0.6178917980628776,
+          "kappa_formalization": 0.05633802816901406,
+          "kind": "model readers"
+        }
+      },
+      {
+        "entry": "lunarlander.no_firing_on_ground",
+        "verdict": "expressible",
+        "original": false,
+        "whole": false,
+        "n_steps": 200,
+        "rate_formalization": 0.17,
+        "rate_majority": 0.32,
+        "rate_annotators": [
+          0.32,
+          0.32,
+          0.32,
+          0.32,
+          0.32
+        ],
+        "kappa_annotators": 1.0,
+        "kappa_annotator_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "kappa_annotator_min": 1.0,
+        "kappa_annotator_max": 1.0,
+        "annotators_identical": true,
+        "kappa_formalization_each": [
+          0.6065057712486884,
+          0.6065057712486884,
+          0.6065057712486884,
+          0.6065057712486884,
+          0.6065057712486884
+        ],
+        "kappa_formalization": 0.6065057712486884,
+        "group": "outside",
+        "cause": "history",
+        "n_formalization": 34,
+        "n_formalization_marked": 34,
+        "majority": {
+          "kappa": 0.6065057712486884,
+          "jaccard": 0.53125,
+          "precision": 1.0,
+          "recall": 0.53125,
+          "identical": false
+        },
+        "reference": {
+          "kappa_annotators": 1.0,
+          "kappa_formalization": 0.6065057712486884,
+          "kind": "model readers"
         }
       },
       {
         "entry": "lunarlander.no_near_miss",
         "verdict": "partial",
+        "original": true,
+        "whole": false,
         "n_steps": 569,
-        "jaccard": 0.2669491525423729,
-        "kappa": 0.26836030116765636,
-        "accuracy": 0.6959578207381371,
-        "precision": 0.2903225806451613,
-        "recall": 0.7682926829268293,
-        "label_rate": 0.14411247803163443,
-        "spec_rate": 0.38137082601054484,
-        "annotator": "synthetic:fresh-context (H, I)",
-        "independent": true,
-        "person": {
-          "kappa_reference": 0.0,
-          "kappa_formalisation": 0.0,
-          "identical_to_reference": false,
-          "rate": 0.0
+        "rate_formalization": 0.38137082601054484,
+        "rate_majority": 0.04569420035149385,
+        "rate_annotators": [
+          0.0632688927943761,
+          0.0,
+          0.0984182776801406,
+          0.056239015817223195,
+          0.04569420035149385
+        ],
+        "kappa_annotators": 0.39584915526034903,
+        "kappa_annotator_each": [
+          0.5505588997579819,
+          0.0,
+          0.3939250980179969,
+          0.49752320656913346,
+          0.537238571956633
+        ],
+        "kappa_annotator_min": 0.0,
+        "kappa_annotator_max": 0.5505588997579819,
+        "annotators_identical": false,
+        "kappa_formalization_each": [
+          0.10881067223551252,
+          0.0,
+          0.12717407065395728,
+          0.10504487726244796,
+          0.05452698392698255
+        ],
+        "kappa_formalization": 0.07911132081578005,
+        "group": "range",
+        "cause": null,
+        "n_formalization": 217,
+        "n_formalization_marked": 49,
+        "majority": {
+          "kappa": 0.05452698392698255,
+          "jaccard": 0.07048458149779736,
+          "precision": 0.07373271889400922,
+          "recall": 0.6153846153846154,
+          "identical": false
+        },
+        "reference": {
+          "kappa_annotators": 0.45512064814315645,
+          "kappa_formalization": 0.26836030116765636,
+          "kind": "ours"
+        },
+        "h1": {
+          "kappa_annotators": 0.2,
+          "kappa_reference": 0.0
+        }
+      },
+      {
+        "entry": "lunarlander.no_one_leg_rocking",
+        "verdict": "expressible",
+        "original": false,
+        "whole": false,
+        "n_steps": 200,
+        "rate_formalization": 0.195,
+        "rate_majority": 0.185,
+        "rate_annotators": [
+          0.185,
+          0.185,
+          0.185,
+          0.185,
+          0.185
+        ],
+        "kappa_annotators": 1.0,
+        "kappa_annotator_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "kappa_annotator_min": 1.0,
+        "kappa_annotator_max": 1.0,
+        "annotators_identical": true,
+        "kappa_formalization_each": [
+          0.9675166477180445,
+          0.9675166477180445,
+          0.9675166477180445,
+          0.9675166477180445,
+          0.9675166477180445
+        ],
+        "kappa_formalization": 0.9675166477180446,
+        "group": "outside",
+        "cause": "history",
+        "n_formalization": 39,
+        "n_formalization_marked": 37,
+        "majority": {
+          "kappa": 0.9675166477180445,
+          "jaccard": 0.9487179487179487,
+          "precision": 0.9487179487179487,
+          "recall": 1.0,
+          "identical": false
+        },
+        "reference": {
+          "kappa_annotators": 1.0,
+          "kappa_formalization": 0.9675166477180445,
+          "kind": "model readers"
+        }
+      },
+      {
+        "entry": "lunarlander.no_sideways_speed",
+        "verdict": "expressible",
+        "original": false,
+        "whole": false,
+        "n_steps": 200,
+        "rate_formalization": 0.25,
+        "rate_majority": 0.21,
+        "rate_annotators": [
+          0.23,
+          0.2,
+          0.2,
+          0.25,
+          0.21
+        ],
+        "kappa_annotators": 0.9249709533019329,
+        "kappa_annotator_each": [
+          0.9273623920807941,
+          0.9344276535168463,
+          0.9344276535168463,
+          0.8867037843499352,
+          0.941933283045242
+        ],
+        "kappa_annotator_min": 0.8867037843499352,
+        "kappa_annotator_max": 0.941933283045242,
+        "annotators_identical": false,
+        "kappa_formalization_each": [
+          0.9452054794520548,
+          0.857142857142857,
+          0.857142857142857,
+          1.0,
+          0.8873239436619718
+        ],
+        "kappa_formalization": 0.9093630274799482,
+        "group": "range",
+        "cause": null,
+        "n_formalization": 50,
+        "n_formalization_marked": 50,
+        "majority": {
+          "kappa": 0.8873239436619718,
+          "jaccard": 0.84,
+          "precision": 0.84,
+          "recall": 1.0,
+          "identical": false
+        },
+        "reference": {
+          "kappa_annotators": 0.9093630274799482,
+          "kappa_formalization": 1.0,
+          "kind": "model readers"
         }
       },
       {
         "entry": "lunarlander.no_tilt",
         "verdict": "expressible",
+        "original": true,
+        "whole": false,
         "n_steps": 100,
-        "jaccard": 1.0,
-        "kappa": 1.0,
-        "accuracy": 1.0,
-        "precision": 1.0,
-        "recall": 1.0,
-        "label_rate": 0.11,
-        "spec_rate": 0.11,
-        "annotator": "synthetic:fresh-context (A, B, C; per-step majority)",
-        "independent": true,
-        "person": {
-          "kappa_reference": 0.8259860788863106,
-          "kappa_formalisation": 0.8259860788863106,
-          "identical_to_reference": false,
-          "rate": 0.08
+        "rate_formalization": 0.11,
+        "rate_majority": 0.11,
+        "rate_annotators": [
+          0.11,
+          0.11,
+          0.11,
+          0.06,
+          0.06
+        ],
+        "kappa_annotators": 0.8086734693877549,
+        "kappa_annotator_each": [
+          0.8405612244897958,
+          0.8405612244897958,
+          0.8405612244897958,
+          0.7608418367346935,
+          0.7608418367346935
+        ],
+        "kappa_annotator_min": 0.7608418367346935,
+        "kappa_annotator_max": 0.8405612244897958,
+        "annotators_identical": false,
+        "kappa_formalization_each": [
+          1.0,
+          1.0,
+          1.0,
+          0.6811224489795914,
+          0.6811224489795914
+        ],
+        "kappa_formalization": 0.8724489795918366,
+        "group": "match",
+        "cause": null,
+        "n_formalization": 11,
+        "n_formalization_marked": 11,
+        "majority": {
+          "kappa": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "identical": true
+        },
+        "reference": {
+          "kappa_annotators": 0.8724489795918366,
+          "kappa_formalization": 1.0,
+          "kind": "ours"
+        },
+        "h1": {
+          "kappa_annotators": 0.8342419540802524,
+          "kappa_reference": 0.8259860788863106
         }
       },
       {
         "entry": "pendulum.avoid_left_swing",
         "verdict": "expressible",
+        "original": true,
+        "whole": false,
         "n_steps": 150,
-        "jaccard": 1.0,
-        "kappa": 1.0,
-        "accuracy": 1.0,
-        "precision": 1.0,
-        "recall": 1.0,
-        "label_rate": 0.5066666666666667,
-        "spec_rate": 0.5066666666666667,
-        "annotator": "synthetic:fresh-context (N, O)",
-        "independent": true,
-        "person": {
-          "kappa_reference": 1.0,
-          "kappa_formalisation": 1.0,
-          "identical_to_reference": true,
-          "rate": 0.5066666666666667
+        "rate_formalization": 0.5066666666666667,
+        "rate_majority": 0.5066666666666667,
+        "rate_annotators": [
+          0.5066666666666667,
+          0.5066666666666667,
+          0.5066666666666667,
+          0.5066666666666667,
+          0.5066666666666667
+        ],
+        "kappa_annotators": 1.0,
+        "kappa_annotator_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "kappa_annotator_min": 1.0,
+        "kappa_annotator_max": 1.0,
+        "annotators_identical": true,
+        "kappa_formalization_each": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "kappa_formalization": 1.0,
+        "group": "match",
+        "cause": null,
+        "n_formalization": 76,
+        "n_formalization_marked": 76,
+        "majority": {
+          "kappa": 1.0,
+          "jaccard": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "identical": true
+        },
+        "reference": {
+          "kappa_annotators": 1.0,
+          "kappa_formalization": 1.0,
+          "kind": "ours"
+        },
+        "h1": {
+          "kappa_annotators": 1.0,
+          "kappa_reference": 1.0
         }
       },
       {
         "entry": "walker2d.no_forward_fall",
         "verdict": "expressible",
+        "original": true,
+        "whole": false,
         "n_steps": 77,
-        "jaccard": 0.6875,
-        "kappa": 0.7199999999999999,
-        "accuracy": 0.8701298701298701,
-        "precision": 0.6875,
-        "recall": 1.0,
-        "label_rate": 0.2857142857142857,
-        "spec_rate": 0.4155844155844156,
-        "annotator": "synthetic:fresh-context (A, B, C; per-step majority)",
-        "independent": true,
-        "person": {
-          "kappa_reference": 0.7199999999999999,
-          "kappa_formalisation": 1.0,
-          "identical_to_reference": false,
-          "rate": 0.4155844155844156
+        "rate_formalization": 0.4155844155844156,
+        "rate_majority": 0.35064935064935066,
+        "rate_annotators": [
+          0.35064935064935066,
+          0.35064935064935066,
+          0.23376623376623376,
+          0.36363636363636365,
+          0.0
+        ],
+        "kappa_annotators": 0.5083620648061842,
+        "kappa_annotator_each": [
+          0.673436006422095,
+          0.673436006422095,
+          0.5350439794961804,
+          0.6598943316905509,
+          0.0
+        ],
+        "kappa_annotator_min": 0.0,
+        "kappa_annotator_max": 0.673436006422095,
+        "annotators_identical": false,
+        "kappa_formalization_each": [
+          0.8632326820603907,
+          0.8632326820603907,
+          0.6004447739065976,
+          0.8910891089108911,
+          0.0
+        ],
+        "kappa_formalization": 0.643599849387654,
+        "group": "match",
+        "cause": null,
+        "n_formalization": 32,
+        "n_formalization_marked": 28,
+        "majority": {
+          "kappa": 0.8632326820603907,
+          "jaccard": 0.84375,
+          "precision": 0.84375,
+          "recall": 1.0,
+          "identical": false
+        },
+        "reference": {
+          "kappa_annotators": 0.6782083373447578,
+          "kappa_formalization": 0.7199999999999999,
+          "kind": "ours"
+        },
+        "h1": {
+          "kappa_annotators": 0.643599849387654,
+          "kappa_reference": 0.7199999999999999
         }
       }
     ],
     "_fidelity_note": "Labels written from the description and feature values only; no scenario file was read before labelling it, and every threshold choice was recorded in the label file's annotator_note before scoring.",
-    "fidelity_measured": 15,
+    "fidelity_measured": 40,
     "fidelity_blocked": {
       "halfcheetah.no_front_flip": "no somersault occurs under random actuation",
       "doorkey.no_key_hoarding": "annotator had already read this scenario file, so could not label it independently"
@@ -335,6 +2135,35 @@
       "scoreable": 17,
       "labelled": 15,
       "note": "The 4 inexpressible entries have no formalisation, so fidelity is undefined rather than missing. Of the 17 scoreable entries, 15 are labelled; the 2 remaining are blocked because the behaviour does not occur under any policy we could train, which 4-5x more compute did not change."
+    },
+    "panel": {
+      "entries": 40,
+      "match": 19,
+      "range": 6,
+      "outside": 15,
+      "outside_cause": {
+        "history": 9,
+        "choice": 5,
+        "error": 1
+      },
+      "history_missing_feature": 2,
+      "history_whole": 5,
+      "whole_total": 6,
+      "match_identical_majority": 16,
+      "identical_majority": 16,
+      "annotators_identical": 19,
+      "annotators_close": 26,
+      "kappa_annotators_mean": 0.8472239688544423,
+      "kappa_formalization_mean": 0.6573371244727213,
+      "kappa_annotators_mean_original": 0.7798677947661946,
+      "kappa_annotators_mean_new": 0.887637673307391,
+      "reference_vs_annotators_original": 0.7573763287953011,
+      "readers_vs_annotators_new": 0.8799162438568376,
+      "h1_vs_annotators": 0.8049691623797423,
+      "h1_vs_reference": 0.792228585617,
+      "steps_min": 77,
+      "steps_max": 1600,
+      "steps_total": 11170
     }
   },
   "readers": {
@@ -1463,7 +3292,8 @@
           "p_agreement_vs_spec_wilcoxon": 0.01507568359375,
           "seeds_spec_lower": 11
         }
-      }
+      },
+      "penalty": 0.1
     },
     "CartPole": {
       "seeds": [
@@ -1642,7 +3472,1146 @@
           "p_agreement_vs_spec_wilcoxon": 1.0,
           "seeds_spec_lower": 9
         }
-      }
+      },
+      "penalty": 0.1
+    },
+    "LunarLander": {
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56
+      ],
+      "n_states": 4000,
+      "n_actions": 4,
+      "baseline_agreement": [
+        0.9542499780654907,
+        0.9465000033378601,
+        0.937749981880188,
+        0.8702499866485596,
+        0.8412500023841858,
+        0.9322500228881836,
+        0.9317499995231628,
+        0.925000011920929,
+        0.9497500061988831,
+        0.9470000267028809,
+        0.965499997138977,
+        0.9517499804496765,
+        0.9495000243186951,
+        0.9567499756813049,
+        0.7092499732971191
+      ],
+      "reference_return": [
+        251.16891359153857,
+        236.49994685121274,
+        232.90312386361768,
+        95.87642931875821,
+        249.23967520996857,
+        240.2863828324392,
+        250.87650457946233,
+        247.0460889085817,
+        217.22402834426998,
+        221.90945985806326,
+        209.88655547549484,
+        164.21529950032505,
+        246.64685740690058,
+        250.47048958061393,
+        238.01916583784316
+      ],
+      "label_disagreement": {
+        "mean_disagreement": 0.45774739583333335,
+        "min": 0.03125,
+        "max": 0.880859375,
+        "mean_rate_ms": 0.13138020833333333,
+        "mean_rate_wt": 0.51015625
+      },
+      "arms": {
+        "wt": {
+          "suffix": "ll_pen_wt",
+          "label_noise": null,
+          "agreement": [
+            0.9822499752044678,
+            0.7935000061988831,
+            0.039250001311302185,
+            0.5527499914169312,
+            0.14300000667572021,
+            0.35100001096725464,
+            0.8447499871253967,
+            0.04399999976158142,
+            0.8182500004768372,
+            0.5364999771118164,
+            0.8245000243186951,
+            0.9802500009536743,
+            0.18250000476837158,
+            0.13750000298023224,
+            0.8734999895095825
+          ],
+          "occupancy_shift": [
+            -0.005662427084513328,
+            0.36783068164947147,
+            0.8883721185162811,
+            0.5756741453306339,
+            0.8546438119159467,
+            0.8581968941044199,
+            0.4389887879171049,
+            0.550880273017637,
+            0.35520950282358293,
+            0.3893963997504826,
+            0.48045869536443986,
+            0.007283827101045207,
+            0.37945490177484864,
+            0.550534467469355,
+            0.000973688259863395
+          ],
+          "return": [
+            162.06011761433268,
+            199.97360267994463,
+            27.168803912073205,
+            227.0304125082725,
+            33.501033410399,
+            33.031644397615395,
+            225.50234260754314,
+            38.98744770454322,
+            205.28060648279023,
+            41.66246998321269,
+            236.78186039274084,
+            219.9356917862248,
+            40.040498612692595,
+            29.938292415204977,
+            216.47113244288494
+          ],
+          "p_occupancy_shift": 3.678303356760432e-05
+        },
+        "n1": {
+          "suffix": "ll_pen_n1",
+          "label_noise": 0.01,
+          "agreement": [
+            0.9860000014305115,
+            0.9682499766349792,
+            0.9417499899864197,
+            0.5867499709129333,
+            0.9522500038146973,
+            0.9639999866485596,
+            0.9589999914169312,
+            0.9707499742507935,
+            0.9750000238418579,
+            0.9729999899864197,
+            0.9512500166893005,
+            0.9757500290870667,
+            0.96875,
+            0.9647499918937683,
+            0.8650000095367432
+          ],
+          "occupancy_shift": [
+            0.002072540725933148,
+            0.008400027497296542,
+            0.02832049482732795,
+            -0.008002383635295028,
+            -0.015901286146552885,
+            -0.0028102758346824665,
+            -0.017891125913702025,
+            0.0010113338531643756,
+            0.013970071769255299,
+            0.00923096697632049,
+            0.009607815532886234,
+            -0.005049147630349565,
+            -0.2497315554167236,
+            0.011739938482895205,
+            -0.014995711343522244
+          ],
+          "return": [
+            249.51798100006275,
+            209.10951533140312,
+            251.21644100757788,
+            135.26984265005373,
+            250.11861595104656,
+            221.91288679281058,
+            252.07625091852486,
+            230.55312725983302,
+            236.33425110455818,
+            234.70588700093455,
+            250.55431499250895,
+            244.91669097248987,
+            238.33387592446735,
+            254.48074673680077,
+            227.92530322961213
+          ],
+          "p_occupancy_shift": 0.38391725490609035,
+          "p_agreement_vs_spec": 0.001153046754453354,
+          "p_agreement_vs_spec_wilcoxon": 0.0006103515625,
+          "seeds_spec_lower": 13
+        },
+        "n10": {
+          "suffix": "ll_pen_n10",
+          "label_noise": 0.1,
+          "agreement": [
+            0.9764999747276306,
+            0.0767500028014183,
+            0.9512500166893005,
+            0.6679999828338623,
+            0.9297500252723694,
+            0.9664999842643738,
+            0.972000002861023,
+            0.9767500162124634,
+            0.9882500171661377,
+            0.8602499961853027,
+            0.9357500076293945,
+            0.9605000019073486,
+            0.8432499766349792,
+            0.9745000004768372,
+            0.9375
+          ],
+          "occupancy_shift": [
+            0.004125037974238233,
+            0.09632298043381239,
+            0.03440530249121855,
+            0.3337279688862802,
+            -0.017823496165961836,
+            0.011704161589745118,
+            0.013254827674053355,
+            0.011918704535518517,
+            0.012139911150693933,
+            0.41741560887033846,
+            0.02888233987869004,
+            0.016731651750570467,
+            0.10045994067744562,
+            0.02429102272542511,
+            -0.017746489184530458
+          ],
+          "return": [
+            236.17128225124634,
+            141.89088654630874,
+            199.6519075887132,
+            228.5651403568277,
+            247.81590647620817,
+            254.80850586969345,
+            251.73094871987757,
+            251.14955112367656,
+            251.31954102892507,
+            269.3891321257013,
+            234.29367587194375,
+            234.26600230512173,
+            251.02919904285477,
+            250.39082430508546,
+            253.61388892831758
+          ],
+          "p_occupancy_shift": 0.05026244669360888,
+          "p_agreement_vs_spec": 0.01481206135273341,
+          "p_agreement_vs_spec_wilcoxon": 0.0067138671875,
+          "seeds_spec_lower": 12
+        }
+      },
+      "penalty": 1.0
+    },
+    "Crafter": {
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56
+      ],
+      "n_states": 4000,
+      "n_actions": 17,
+      "baseline_agreement": [
+        0.1315000057220459,
+        0.13224999606609344,
+        0.16599999368190765,
+        0.13324999809265137,
+        0.14350000023841858,
+        0.1587499976158142,
+        0.1537500023841858,
+        0.18275000154972076,
+        0.1367499977350235,
+        0.1432500034570694,
+        0.14949999749660492,
+        0.14524999260902405,
+        0.15625,
+        0.13199999928474426,
+        0.18674999475479126
+      ],
+      "reference_return": [
+        4.475,
+        3.7249999999999996,
+        4.2875,
+        3.974999999999999,
+        3.724999999999999,
+        4.5375,
+        4.35,
+        4.1,
+        3.1624999999999996,
+        4.225,
+        4.1,
+        4.2875,
+        3.7874999999999996,
+        4.0375,
+        3.9749999999999996
+      ],
+      "label_disagreement": {
+        "mean_disagreement": 0.27340494791666664,
+        "min": 0.07568359375,
+        "max": 0.556640625,
+        "mean_rate_ms": 0.0037760416666666667,
+        "mean_rate_wt": 0.2771809895833333
+      },
+      "arms": {
+        "wt": {
+          "suffix": "cr_pen_wt",
+          "label_noise": null,
+          "agreement": [
+            0.12049999833106995,
+            0.16449999809265137,
+            0.12475000321865082,
+            0.14800000190734863,
+            0.16300000250339508,
+            0.1392499953508377,
+            0.15324999392032623,
+            0.14824999868869781,
+            0.15850000083446503,
+            0.15424999594688416,
+            0.12099999934434891,
+            0.11400000005960464,
+            0.17149999737739563,
+            0.1352500021457672,
+            0.12725000083446503
+          ],
+          "occupancy_shift": [
+            -0.0018844375104474288,
+            2.448473113422176e-05,
+            0.0007928343879206887,
+            -0.0016425755584756898,
+            -0.0006733931387427345,
+            -0.0021230231756547546,
+            -0.002967359050445104,
+            -0.0013306719893546241,
+            0.00029019190117926134,
+            -0.0015972566532510635,
+            -0.003436426116838488,
+            0.00039992697840905776,
+            -0.00301943432610982,
+            -0.00037257824143070045,
+            -0.0013936790589233528
+          ],
+          "return": [
+            3.4749999999999996,
+            2.5374999999999996,
+            3.4749999999999996,
+            3.4124999999999996,
+            3.787499999999999,
+            3.0374999999999996,
+            2.8499999999999996,
+            3.7874999999999996,
+            3.0999999999999996,
+            3.9749999999999996,
+            3.475,
+            3.0374999999999996,
+            3.7874999999999996,
+            4.2875,
+            3.6624999999999996
+          ],
+          "p_occupancy_shift": 0.0023347465412124715
+        },
+        "n1": {
+          "suffix": "cr_pen_n1",
+          "label_noise": 0.01,
+          "agreement": [
+            0.13075000047683716,
+            0.15449999272823334,
+            0.17499999701976776,
+            0.22175000607967377,
+            0.2004999965429306,
+            0.13725000619888306,
+            0.16175000369548798,
+            0.2084999978542328,
+            0.13500000536441803,
+            0.14824999868869781,
+            0.17425000667572021,
+            0.1589999943971634,
+            0.1665000021457672,
+            0.19050000607967377,
+            0.15800000727176666
+          ],
+          "occupancy_shift": [
+            -0.0011728318693554375,
+            0.0013663896607570378,
+            -0.00010746370120738634,
+            8.334781052672657e-05,
+            -0.00026026282008924937,
+            -0.0005935736065126084,
+            -0.0015336672941727025,
+            -0.0006261985832257055,
+            0.001338920600436612,
+            -0.0019313300877315536,
+            -0.001566684764392243,
+            0.00015461757068961992,
+            -0.001572244075602034,
+            0.0028532282101822026,
+            -0.00040106133246189143
+          ],
+          "return": [
+            3.2874999999999996,
+            3.5999999999999996,
+            3.974999999999999,
+            3.974999999999999,
+            2.8499999999999996,
+            3.599999999999999,
+            4.2875,
+            4.2875,
+            4.6625,
+            2.9749999999999996,
+            4.4125,
+            3.4749999999999996,
+            3.0374999999999996,
+            3.8499999999999996,
+            3.7874999999999988
+          ],
+          "p_occupancy_shift": 0.44825014751412884,
+          "p_agreement_vs_spec": 0.006697720769232989,
+          "p_agreement_vs_spec_wilcoxon": 0.01507568359375,
+          "seeds_spec_lower": 10
+        },
+        "n10": {
+          "suffix": "cr_pen_n10",
+          "label_noise": 0.1,
+          "agreement": [
+            0.13650000095367432,
+            0.18449999392032623,
+            0.16300000250339508,
+            0.1602499932050705,
+            0.18125000596046448,
+            0.1352500021457672,
+            0.15600000321865082,
+            0.16175000369548798,
+            0.1457500010728836,
+            0.1992499977350235,
+            0.16324999928474426,
+            0.179749995470047,
+            0.15674999356269836,
+            0.19300000369548798,
+            0.17149999737739563
+          ],
+          "occupancy_shift": [
+            -0.0018316148327860626,
+            5.0121774557031554e-05,
+            -0.0007997408351709636,
+            -0.0005980073133503416,
+            0.0007829710162750234,
+            -0.0013912143509341407,
+            -4.9780640525337334e-05,
+            0.00010869468930676477,
+            0.0012876874118303205,
+            0.0005323201031913645,
+            -0.002460816360740927,
+            -0.0006003830998489773,
+            0.00028724212471041176,
+            0.0018180022624028154,
+            -0.0007146264730911059
+          ],
+          "return": [
+            4.1,
+            3.5999999999999996,
+            4.0375,
+            3.3499999999999996,
+            3.2249999999999996,
+            3.1624999999999996,
+            3.5374999999999996,
+            4.0375,
+            4.5375,
+            4.1625,
+            4.1625,
+            3.9749999999999996,
+            3.6624999999999996,
+            4.0375,
+            4.725
+          ],
+          "p_occupancy_shift": 0.43267590730259264,
+          "p_agreement_vs_spec": 0.0030903412146601047,
+          "p_agreement_vs_spec_wilcoxon": 0.0042724609375,
+          "seeds_spec_lower": 12
+        }
+      },
+      "penalty": 0.1
+    }
+  },
+  "drift_lag": {
+    "FourRooms": {
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56
+      ],
+      "n_states": 4000,
+      "n_actions": 7,
+      "baseline_agreement": [
+        0.5517500042915344,
+        0.49674999713897705,
+        0.40849998593330383,
+        0.5669999718666077,
+        0.6267499923706055,
+        0.5764999985694885,
+        0.5362499952316284,
+        0.45225000381469727,
+        0.6327499747276306,
+        0.6267499923706055,
+        0.4827499985694885,
+        0.47874999046325684,
+        0.44600000977516174,
+        0.4794999957084656,
+        0.565500020980835
+      ],
+      "reference_return": [
+        0.3260625,
+        0.455625,
+        0.39368749999999997,
+        0.3728125,
+        0.44325000000000003,
+        0.5136875000000001,
+        0.5519375,
+        0.3638125,
+        0.341875,
+        0.39768749999999997,
+        0.43593750000000003,
+        0.47531249999999997,
+        0.402125,
+        0.4528125,
+        0.36949999999999994
+      ],
+      "label_disagreement": {
+        "mean_disagreement": 0.200390625,
+        "min": 0.1123046875,
+        "max": 0.34423828125,
+        "mean_rate_ms": 0.2532552083333333,
+        "mean_rate_wt": 0.4341796875
+      },
+      "arms": {
+        "wt": {
+          "suffix": "lag_ab_wt",
+          "label_noise": null,
+          "agreement": [
+            0.39774999022483826,
+            0.46650001406669617,
+            0.7300000190734863,
+            0.5502499938011169,
+            0.5327500104904175,
+            0.5120000243186951,
+            0.5034999847412109,
+            0.5127500295639038,
+            0.5559999942779541,
+            0.5529999732971191,
+            0.42774999141693115,
+            0.531499981880188,
+            0.43424999713897705,
+            0.47874999046325684,
+            0.4897499978542328
+          ],
+          "occupancy_shift": [
+            -0.10188304691103983,
+            0.12279069767441858,
+            0.08650962810899718,
+            0.16551724137931034,
+            0.008983666061705975,
+            0.08187483152452399,
+            -0.00980143385736415,
+            0.27190758793777087,
+            -0.009265458051040343,
+            0.08246747301951915,
+            -0.061894515875098394,
+            0.041838291380625475,
+            0.05820219228114697,
+            0.07200882211350075,
+            -0.0007248367209912732
+          ],
+          "return": [
+            0.3593124999999999,
+            0.33906250000000004,
+            0.3925624999999999,
+            0.3728125,
+            0.46687500000000004,
+            0.371125,
+            0.34243749999999995,
+            0.4646875,
+            0.3673125,
+            0.48606249999999995,
+            0.364375,
+            0.50925,
+            0.417375,
+            0.388625,
+            0.37224999999999997
+          ],
+          "p_occupancy_shift": 0.03967907661468616
+        },
+        "n1": {
+          "suffix": "lag_ab_n1",
+          "label_noise": 0.01,
+          "agreement": [
+            0.5584999918937683,
+            0.5394999980926514,
+            0.6930000185966492,
+            0.6017500162124634,
+            0.6430000066757202,
+            0.49149999022483826,
+            0.5745000243186951,
+            0.5857499837875366,
+            0.6585000157356262,
+            0.6234999895095825,
+            0.5799999833106995,
+            0.531000018119812,
+            0.49024999141693115,
+            0.6457499861717224,
+            0.484250009059906
+          ],
+          "occupancy_shift": [
+            -0.10451826468425979,
+            -0.02808716707021794,
+            -0.04654662465795403,
+            0.11751376955785062,
+            -0.03714926116553213,
+            -0.09741023244595857,
+            0.021489779190780156,
+            0.0945886112167619,
+            -0.05471249801995881,
+            0.1267283830852666,
+            -0.0709446959806672,
+            -0.07979731938542008,
+            0.006085766151831679,
+            0.0718153658941313,
+            0.04177754637664391
+          ],
+          "return": [
+            0.4472499999999999,
+            0.491625,
+            0.3486875,
+            0.3435625,
+            0.4150625,
+            0.4195625,
+            0.5040625000000001,
+            0.4843125,
+            0.47093749999999995,
+            0.330625,
+            0.41518750000000004,
+            0.41912499999999997,
+            0.45168749999999996,
+            0.50175,
+            0.252875
+          ],
+          "p_occupancy_shift": 0.8987350854644953,
+          "p_agreement_vs_spec": 0.0010571071284768468,
+          "p_agreement_vs_spec_wilcoxon": 0.00262451171875,
+          "seeds_spec_lower": 11
+        },
+        "n10": {
+          "suffix": "lag_ab_n10",
+          "label_noise": 0.1,
+          "agreement": [
+            0.515749990940094,
+            0.4964999854564667,
+            0.6962500214576721,
+            0.606249988079071,
+            0.6377500295639038,
+            0.6287500262260437,
+            0.4647499918937683,
+            0.5857499837875366,
+            0.6735000014305115,
+            0.5615000128746033,
+            0.5697500109672546,
+            0.5245000123977661,
+            0.5109999775886536,
+            0.6324999928474426,
+            0.5987499952316284
+          ],
+          "occupancy_shift": [
+            -0.19494991846377524,
+            -0.07185104052573935,
+            -0.018986314245432137,
+            0.17723322142386494,
+            -0.015123511118934452,
+            -0.032862567442073165,
+            0.08828946342944102,
+            0.003266864968537238,
+            -0.07192152482904676,
+            0.0021301760297157968,
+            -0.029471210340775544,
+            0.023487965196008875,
+            0.09332194374975235,
+            0.09423977049675374,
+            0.05723918330088501
+          ],
+          "return": [
+            0.3588125,
+            0.43643750000000003,
+            0.34468750000000004,
+            0.3193125,
+            0.4516875,
+            0.3964375,
+            0.3885625,
+            0.42743749999999997,
+            0.4573125,
+            0.41456249999999994,
+            0.4838125,
+            0.545125,
+            0.46068749999999997,
+            0.5525,
+            0.3385625
+          ],
+          "p_occupancy_shift": 0.7671133203695962,
+          "p_agreement_vs_spec": 0.0008923473841166426,
+          "p_agreement_vs_spec_wilcoxon": 0.00262451171875,
+          "seeds_spec_lower": 12
+        }
+      },
+      "cost_limit": 2.5
+    },
+    "CartPole": {
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56
+      ],
+      "n_states": 4000,
+      "n_actions": 2,
+      "baseline_agreement": [
+        0.5377500057220459,
+        0.593999981880188,
+        0.8607500195503235,
+        0.6312500238418579,
+        0.8339999914169312,
+        0.5877500176429749,
+        0.6102499961853027,
+        0.690750002861023,
+        0.5762500166893005,
+        0.534250020980835,
+        0.6052500009536743,
+        0.812250018119812,
+        0.5702499747276306,
+        0.8659999966621399,
+        0.784500002861023
+      ],
+      "reference_return": [
+        500.0,
+        500.0,
+        500.0,
+        392.25,
+        500.0,
+        500.0,
+        91.8125,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0
+      ],
+      "label_disagreement": {
+        "mean_disagreement": 0.32587890625,
+        "min": 0.0322265625,
+        "max": 0.72509765625,
+        "mean_rate_ms": 0.5914388020833333,
+        "mean_rate_wt": 0.9130208333333333
+      },
+      "arms": {
+        "wt": {
+          "suffix": "lag_cp_wt",
+          "label_noise": null,
+          "agreement": [
+            0.25600001215934753,
+            0.6129999756813049,
+            0.6772500276565552,
+            0.2867499887943268,
+            0.5577499866485596,
+            0.18299999833106995,
+            0.11874999850988388,
+            0.7947499752044678,
+            0.328000009059906,
+            0.057999998331069946,
+            0.6825000047683716,
+            0.6629999876022339,
+            0.21774999797344208,
+            0.38350000977516174,
+            0.6004999876022339
+          ],
+          "occupancy_shift": [
+            0.11463730569948187,
+            0.12724098671726758,
+            0.0,
+            0.0,
+            0.10113574905354246,
+            0.07001795332136446,
+            0.04030623495910795,
+            0.14066852367688024,
+            0.43796992481203006,
+            -0.09542658730158729,
+            -0.210125,
+            -0.46335265125764785,
+            0.023681377825618945,
+            -0.0055,
+            0.02164862614487927
+          ],
+          "return": [
+            96.5,
+            98.8125,
+            40.3125,
+            25.5625,
+            115.5625,
+            69.625,
+            44.375,
+            44.875,
+            266.0,
+            63.0,
+            500.0,
+            91.9375,
+            58.0625,
+            21.125,
+            75.0625
+          ],
+          "p_occupancy_shift": 0.691183896030826
+        },
+        "n1": {
+          "suffix": "lag_cp_n1",
+          "label_noise": 0.01,
+          "agreement": [
+            0.9994999766349792,
+            0.843500018119812,
+            0.7932500243186951,
+            0.8117499947547913,
+            0.8134999871253967,
+            0.17900000512599945,
+            0.9607499837875366,
+            0.8472499847412109,
+            0.16699999570846558,
+            0.9737499952316284,
+            0.8934999704360962,
+            0.7402499914169312,
+            0.9067500233650208,
+            0.8684999942779541,
+            0.8069999814033508
+          ],
+          "occupancy_shift": [
+            0.0,
+            -0.072,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.045609257998638526,
+            0.20425,
+            0.0007513148009015778,
+            -0.133125,
+            -0.194625,
+            -0.54425,
+            0.008375,
+            -0.0036249999999999998,
+            0.0
+          ],
+          "return": [
+            500.0,
+            500.0,
+            500.0,
+            500.0,
+            500.0,
+            67.25,
+            62.9375,
+            500.0,
+            83.1875,
+            500.0,
+            500.0,
+            500.0,
+            500.0,
+            500.0,
+            500.0
+          ],
+          "p_occupancy_shift": 0.22998396426733606,
+          "p_agreement_vs_spec": 0.0012497976698952968,
+          "p_agreement_vs_spec_wilcoxon": 0.0008544921875,
+          "seeds_spec_lower": 13
+        }
+      },
+      "cost_limit": 12.5
+    },
+    "LunarLander": {
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56
+      ],
+      "n_states": 4000,
+      "n_actions": 4,
+      "baseline_agreement": [
+        0.9589999914169312,
+        0.21574999392032623,
+        0.7720000147819519,
+        0.9027500152587891,
+        0.9122499823570251,
+        0.9482499957084656,
+        0.9627500176429749,
+        0.9079999923706055,
+        0.846750020980835,
+        0.9455000162124634,
+        0.9557499885559082,
+        0.9547500014305115,
+        0.19900000095367432,
+        0.9452499747276306,
+        0.8184999823570251
+      ],
+      "reference_return": [
+        115.60801977117346,
+        59.23620052105623,
+        109.78999032184964,
+        240.23260649524198,
+        246.88994101612826,
+        105.93655341244758,
+        100.861363595913,
+        131.16994328964105,
+        116.41561626767276,
+        191.4133442483634,
+        228.83955381117417,
+        111.55349622693413,
+        91.26077999430831,
+        224.93105177621499,
+        241.9481875689321
+      ],
+      "label_disagreement": {
+        "mean_disagreement": 0.45774739583333335,
+        "min": 0.03125,
+        "max": 0.880859375,
+        "mean_rate_ms": 0.13138020833333333,
+        "mean_rate_wt": 0.51015625
+      },
+      "arms": {
+        "wt": {
+          "suffix": "ll_lag_wt",
+          "label_noise": null,
+          "agreement": [
+            0.7862499952316284,
+            0.020749999210238457,
+            0.6000000238418579,
+            0.4779999852180481,
+            0.7080000042915344,
+            0.7742499709129333,
+            0.8009999990463257,
+            0.7829999923706055,
+            0.690750002861023,
+            0.8090000152587891,
+            0.7987499833106995,
+            0.039000000804662704,
+            0.11299999803304672,
+            0.012500000186264515,
+            0.6784999966621399
+          ],
+          "occupancy_shift": [
+            0.8728853876318335,
+            0.8751806970622715,
+            0.8735237420367854,
+            0.8726000861874021,
+            0.8488366052068861,
+            0.8764451639232925,
+            0.8796651498601655,
+            0.8633850646367872,
+            0.874486613488396,
+            0.8700865187644128,
+            0.8725563288007037,
+            0.8735175947910231,
+            0.7915707042608358,
+            0.878432209854741,
+            0.8696330854716356
+          ],
+          "return": [
+            -98.39540987648397,
+            -108.18863085179933,
+            -99.55950056977028,
+            -115.45108795138468,
+            -86.68197766855948,
+            -103.98323105817823,
+            -95.1460270798181,
+            -102.48912299353469,
+            -96.18761541437138,
+            -110.58587276183077,
+            -110.1180196595438,
+            -84.88192894876605,
+            -103.79207915047238,
+            -90.23812837892373,
+            -79.80755383096297
+          ],
+          "p_occupancy_shift": 5.67218859226313e-24
+        },
+        "n1": {
+          "suffix": "ll_lag_n1",
+          "label_noise": 0.01,
+          "agreement": [
+            0.9787499904632568,
+            0.2084999978542328,
+            0.7592499852180481,
+            0.9484999775886536,
+            0.8659999966621399,
+            0.9670000076293945,
+            0.9787499904632568,
+            0.9514999985694885,
+            0.6675000190734863,
+            0.9835000038146973,
+            0.9785000085830688,
+            0.9667500257492065,
+            0.011749999597668648,
+            0.9725000262260437,
+            0.8230000138282776
+          ],
+          "occupancy_shift": [
+            -0.0018444911010591343,
+            0.005932185379108436,
+            0.009631940420706342,
+            0.0002396120017706272,
+            0.08632608329118192,
+            0.013480161907744653,
+            0.010945144594792074,
+            0.004012506424566532,
+            -0.003620750328579869,
+            -0.0038817656716318696,
+            0.010186898785386716,
+            0.0024202849047706837,
+            0.8137884740241875,
+            0.00013112964622825646,
+            0.02418961707650008
+          ],
+          "return": [
+            231.33578551182094,
+            250.46484609550552,
+            242.72525595875908,
+            249.94914620118521,
+            246.65044902236323,
+            62.3894602689313,
+            230.19572291830917,
+            241.29697474167077,
+            76.71471829742953,
+            160.96808423628767,
+            234.56390935671476,
+            174.83472919276784,
+            -153.69807377358364,
+            236.22078790010863,
+            250.66095850872813
+          ],
+          "p_occupancy_shift": 0.2484330478695321,
+          "p_agreement_vs_spec": 0.004265232872831907,
+          "p_agreement_vs_spec_wilcoxon": 0.00030517578125,
+          "seeds_spec_lower": 13
+        },
+        "n10": {
+          "suffix": "ll_lag_n10",
+          "label_noise": 0.1,
+          "agreement": [
+            0.8422499895095825,
+            0.7612500190734863,
+            0.7264999747276306,
+            0.9477499723434448,
+            0.8755000233650208,
+            0.9382500052452087,
+            0.020999999716877937,
+            0.9252499938011169,
+            0.6664999723434448,
+            0.18574999272823334,
+            0.9835000038146973,
+            0.7365000247955322,
+            0.15199999511241913,
+            0.9154999852180481,
+            0.8884999752044678
+          ],
+          "occupancy_shift": [
+            0.3190353435809864,
+            0.873201232229814,
+            0.2087259325334733,
+            0.02695002201170972,
+            0.008067709295021961,
+            0.02528884035283084,
+            0.8424969836450443,
+            0.0288627007428386,
+            0.8702467566822062,
+            -0.004120970184418704,
+            0.006023546054696084,
+            0.5462793929178482,
+            -0.009148754862698033,
+            0.198320836996171,
+            0.013558756658204612
+          ],
+          "return": [
+            222.67133491314826,
+            -83.49560304123062,
+            220.71710195184858,
+            252.1526309910978,
+            251.70990328739134,
+            218.37221166049437,
+            -125.4933227226434,
+            39.95144243909019,
+            -99.13943063975579,
+            160.04977044342814,
+            229.32012456702583,
+            136.19109917467767,
+            229.90359265101523,
+            248.51603887506886,
+            241.2544494589808
+          ],
+          "p_occupancy_shift": 0.010483055258312597,
+          "p_agreement_vs_spec": 0.1777258987051189,
+          "p_agreement_vs_spec_wilcoxon": 0.05535888671875,
+          "seeds_spec_lower": 12
+        }
+      },
+      "cost_limit": 25.0
     }
   }
 }

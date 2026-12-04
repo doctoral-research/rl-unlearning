@@ -1,0 +1,7372 @@
+{
+ "episodes_per_seed": 8,
+ "seeds": [
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56
+ ],
+ "arms": {
+  "cr_pen_ms": {
+   "name": "matching steps",
+   "episodes": [
+    {
+     "seed": 42,
+     "length": 196,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 4,
+      "make_wood_pickaxe": 1,
+      "make_wood_sword": 1,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 6.099999999999999
+    },
+    {
+     "seed": 42,
+     "length": 160,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 9,
+      "make_wood_pickaxe": 2,
+      "make_wood_sword": 2,
+      "place_plant": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 6.099999999999999
+    },
+    {
+     "seed": 42,
+     "length": 154,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 6,
+      "make_wood_sword": 1,
+      "place_plant": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 42,
+     "length": 187,
+     "died": true,
+     "strikes": 1,
+     "eat_cow": 0,
+     "achievements": {
+      "wake_up": 1
+     },
+     "return": 0.09999999999999984
+    },
+    {
+     "seed": 42,
+     "length": 198,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 12,
+      "collect_sapling": 1,
+      "collect_wood": 4,
+      "make_wood_pickaxe": 1,
+      "make_wood_sword": 1,
+      "place_plant": 1,
+      "place_table": 1
+     },
+     "return": 6.1
+    },
+    {
+     "seed": 42,
+     "length": 202,
+     "died": true,
+     "strikes": 1,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 2,
+      "collect_wood": 2,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 42,
+     "length": 192,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 6,
+      "collect_sapling": 1,
+      "place_plant": 1,
+      "wake_up": 1
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 42,
+     "length": 234,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 3,
+      "collect_sapling": 3,
+      "collect_wood": 1,
+      "place_plant": 3,
+      "wake_up": 1
+     },
+     "return": 4.1
+    },
+    {
+     "seed": 43,
+     "length": 176,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 8,
+      "make_wood_pickaxe": 1,
+      "make_wood_sword": 1,
+      "place_table": 3,
+      "wake_up": 1
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 43,
+     "length": 220,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 4,
+      "collect_wood": 4,
+      "place_table": 2,
+      "wake_up": 2
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 43,
+     "length": 150,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 1,
+      "wake_up": 1
+     },
+     "return": 1.1
+    },
+    {
+     "seed": 43,
+     "length": 202,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 4,
+      "wake_up": 2
+     },
+     "return": 1.1000000000000003
+    },
+    {
+     "seed": 43,
+     "length": 81,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 3,
+      "make_wood_pickaxe": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 3.0999999999999996
+    },
+    {
+     "seed": 43,
+     "length": 171,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 3,
+      "collect_wood": 3,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 43,
+     "length": 164,
+     "died": true,
+     "strikes": 1,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 6,
+      "place_plant": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 43,
+     "length": 169,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 2,
+      "collect_sapling": 2,
+      "collect_wood": 3,
+      "place_plant": 2,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 44,
+     "length": 199,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 4,
+      "collect_sapling": 1,
+      "collect_wood": 7,
+      "make_wood_pickaxe": 2,
+      "make_wood_sword": 1,
+      "place_plant": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 7.099999999999999
+    },
+    {
+     "seed": 44,
+     "length": 399,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 18,
+      "collect_sapling": 1,
+      "collect_wood": 10,
+      "make_wood_pickaxe": 2,
+      "make_wood_sword": 1,
+      "place_plant": 1,
+      "place_table": 3,
+      "wake_up": 1
+     },
+     "return": 7.100000000000003
+    },
+    {
+     "seed": 44,
+     "length": 163,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 2,
+      "collect_wood": 6,
+      "make_wood_pickaxe": 1,
+      "place_plant": 2,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 44,
+     "length": 40,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 2,
+      "place_plant": 1,
+      "place_table": 1
+     },
+     "return": 3.0999999999999996
+    },
+    {
+     "seed": 44,
+     "length": 180,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 5,
+      "make_wood_pickaxe": 2,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 44,
+     "length": 216,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 2,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 44,
+     "length": 155,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 3,
+      "collect_wood": 7,
+      "make_wood_sword": 1,
+      "place_plant": 3,
+      "place_table": 3,
+      "wake_up": 1
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 44,
+     "length": 168,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 6,
+      "make_wood_pickaxe": 1,
+      "make_wood_sword": 1,
+      "place_plant": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 6.099999999999999
+    },
+    {
+     "seed": 45,
+     "length": 219,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 2,
+      "collect_sapling": 1,
+      "collect_wood": 5,
+      "make_wood_sword": 1,
+      "place_plant": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 6.099999999999999
+    },
+    {
+     "seed": 45,
+     "length": 157,
+     "died": true,
+     "strikes": 3,
+     "eat_cow": 1,
+     "achievements": {
+      "collect_wood": 5,
+      "eat_cow": 1,
+      "make_wood_pickaxe": 1,
+      "make_wood_sword": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 45,
+     "length": 196,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 5,
+      "collect_wood": 2,
+      "place_plant": 3,
+      "wake_up": 1
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 45,
+     "length": 168,
+     "died": true,
+     "strikes": 3,
+     "eat_cow": 1,
+     "achievements": {
+      "collect_drink": 6,
+      "collect_sapling": 1,
+      "eat_cow": 1,
+      "place_plant": 1,
+      "wake_up": 3
+     },
+     "return": 4.099999999999998
+    },
+    {
+     "seed": 45,
+     "length": 189,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 2,
+      "collect_wood": 3,
+      "place_plant": 2,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 45,
+     "length": 174,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 1,
+      "place_plant": 1,
+      "wake_up": 1
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 45,
+     "length": 44,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 1
+     },
+     "return": 0.09999999999999998
+    },
+    {
+     "seed": 45,
+     "length": 168,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 1,
+      "wake_up": 2
+     },
+     "return": 1.1
+    },
+    {
+     "seed": 46,
+     "length": 160,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 6,
+      "make_wood_sword": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 46,
+     "length": 246,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 5,
+      "collect_sapling": 1,
+      "collect_wood": 1,
+      "place_plant": 1,
+      "wake_up": 2
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 46,
+     "length": 184,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 3,
+      "collect_wood": 2,
+      "place_plant": 3,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 4.1
+    },
+    {
+     "seed": 46,
+     "length": 230,
+     "died": true,
+     "strikes": 3,
+     "eat_cow": 1,
+     "achievements": {
+      "collect_drink": 6,
+      "collect_wood": 1,
+      "eat_cow": 1,
+      "wake_up": 2
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 46,
+     "length": 183,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 3,
+      "wake_up": 3
+     },
+     "return": 1.1000000000000003
+    },
+    {
+     "seed": 46,
+     "length": 171,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 1,
+      "place_plant": 1,
+      "wake_up": 2
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 46,
+     "length": 150,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 2,
+      "collect_wood": 3,
+      "place_plant": 2,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 46,
+     "length": 109,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 2,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 47,
+     "length": 221,
+     "died": true,
+     "strikes": 1,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 18,
+      "collect_sapling": 1,
+      "collect_wood": 3,
+      "make_wood_pickaxe": 1,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 3
+     },
+     "return": 6.099999999999999
+    },
+    {
+     "seed": 47,
+     "length": 150,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 4,
+      "make_wood_sword": 1,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 5.1
+    },
+    {
+     "seed": 47,
+     "length": 186,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 2,
+      "collect_wood": 5,
+      "place_plant": 2,
+      "place_table": 2,
+      "wake_up": 3
+     },
+     "return": 4.099999999999998
+    },
+    {
+     "seed": 47,
+     "length": 167,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 8,
+      "make_wood_pickaxe": 2,
+      "place_plant": 1,
+      "place_table": 3,
+      "wake_up": 2
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 47,
+     "length": 55,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 4,
+      "place_plant": 1,
+      "place_table": 1
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 47,
+     "length": 267,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 10,
+      "collect_sapling": 2,
+      "collect_wood": 2,
+      "place_plant": 2,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 5.1
+    },
+    {
+     "seed": 47,
+     "length": 160,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 4,
+      "place_table": 2,
+      "wake_up": 2
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 47,
+     "length": 188,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 3,
+      "collect_wood": 5,
+      "make_wood_pickaxe": 1,
+      "place_plant": 3,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 48,
+     "length": 198,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 9,
+      "make_wood_pickaxe": 1,
+      "place_table": 4,
+      "wake_up": 1
+     },
+     "return": 3.0999999999999996
+    },
+    {
+     "seed": 48,
+     "length": 165,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 23,
+      "collect_wood": 1,
+      "wake_up": 1
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 48,
+     "length": 135,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 2,
+      "collect_wood": 2,
+      "place_plant": 2,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 48,
+     "length": 151,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 2,
+      "collect_wood": 2,
+      "place_plant": 2,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 48,
+     "length": 162,
+     "died": true,
+     "strikes": 1,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 1,
+      "collect_wood": 8,
+      "make_wood_pickaxe": 1,
+      "make_wood_sword": 1,
+      "place_table": 3,
+      "wake_up": 1
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 48,
+     "length": 153,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 3,
+      "collect_wood": 5,
+      "make_wood_sword": 1,
+      "place_plant": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 5.099999999999998
+    },
+    {
+     "seed": 48,
+     "length": 197,
+     "died": true,
+     "strikes": 2,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 9,
+      "make_wood_pickaxe": 2,
+      "make_wood_sword": 1,
+      "place_table": 3,
+      "wake_up": 1
+     },
+     "return": 5.1
+    },
+    {
+     "seed": 48,
+     "length": 329,
+     "died": true,
+     "strikes": 7,
+     "eat_cow": 2,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 8,
+      "eat_cow": 2,
+      "make_wood_pickaxe": 1,
+      "make_wood_sword": 1,
+      "place_plant": 1,
+      "place_table": 3,
+      "wake_up": 1
+     },
+     "return": 7.100000000000002
+    },
+    {
+     "seed": 49,
+     "length": 214,
+     "died": true,
+     "strikes": 1,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 3,
+      "wake_up": 1
+     },
+     "return": 1.1
+    },
+    {
+     "seed": 49,
+     "length": 37,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 2,
+      "place_plant": 1
+     },
+     "return": 1.1000000000000003
+    },
+    {
+     "seed": 49,
+     "length": 148,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 1,
+      "place_plant": 1,
+      "wake_up": 1
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 49,
+     "length": 148,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 2,
+      "collect_sapling": 3,
+      "collect_wood": 3,
+      "place_plant": 3,
+      "wake_up": 1
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 49,
+     "length": 177,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 7,
+      "make_wood_sword": 1,
+      "place_plant": 1,
+      "place_table": 1
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 49,
+     "length": 231,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 6,
+      "defeat_zombie": 1,
+      "make_wood_pickaxe": 1,
+      "make_wood_sword": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 6.1
+    },
+    {
+     "seed": 49,
+     "length": 137,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 4,
+      "place_plant": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 4.1
+    },
+    {
+     "seed": 49,
+     "length": 200,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 2,
+      "place_plant": 1,
+      "wake_up": 1
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 50,
+     "length": 245,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 3,
+      "make_wood_sword": 1,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 50,
+     "length": 189,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 6,
+      "make_wood_pickaxe": 1,
+      "place_plant": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 5.1000000000000005
+    },
+    {
+     "seed": 50,
+     "length": 146,
+     "died": true,
+     "strikes": 3,
+     "eat_cow": 1,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 3,
+      "eat_cow": 1,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 5.1
+    },
+    {
+     "seed": 50,
+     "length": 273,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 2,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 4.1000000000000005
+    },
+    {
+     "seed": 50,
+     "length": 179,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 2,
+      "collect_wood": 2,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 50,
+     "length": 151,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 7,
+      "make_wood_pickaxe": 1,
+      "place_plant": 1,
+      "place_table": 3,
+      "wake_up": 2
+     },
+     "return": 5.1
+    },
+    {
+     "seed": 50,
+     "length": 174,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 16,
+      "collect_wood": 3,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 3.0999999999999996
+    },
+    {
+     "seed": 50,
+     "length": 199,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 5,
+      "collect_wood": 2,
+      "place_table": 1,
+      "wake_up": 3
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 51,
+     "length": 215,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_stone": 3,
+      "collect_wood": 7,
+      "make_wood_pickaxe": 3,
+      "place_stone": 3,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 5.1
+    },
+    {
+     "seed": 51,
+     "length": 171,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 2,
+      "collect_wood": 2,
+      "place_plant": 2,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 4.1
+    },
+    {
+     "seed": 51,
+     "length": 224,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 5,
+      "collect_sapling": 1,
+      "collect_wood": 1,
+      "place_plant": 1,
+      "wake_up": 1
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 51,
+     "length": 206,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 3,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 51,
+     "length": 46,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 2,
+      "place_plant": 2
+     },
+     "return": 1.1000000000000003
+    },
+    {
+     "seed": 51,
+     "length": 207,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_stone": 1,
+      "collect_wood": 10,
+      "make_wood_pickaxe": 1,
+      "make_wood_sword": 1,
+      "place_table": 4,
+      "wake_up": 1
+     },
+     "return": 6.1
+    },
+    {
+     "seed": 51,
+     "length": 164,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 4,
+      "collect_wood": 2,
+      "place_plant": 4,
+      "wake_up": 1
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 51,
+     "length": 163,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 5,
+      "make_wood_pickaxe": 1,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 52,
+     "length": 143,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 1,
+      "place_plant": 1,
+      "wake_up": 3
+     },
+     "return": 3.0999999999999996
+    },
+    {
+     "seed": 52,
+     "length": 176,
+     "died": true,
+     "strikes": 2,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 2,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 52,
+     "length": 48,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 1
+     },
+     "return": 0.10000000000000003
+    },
+    {
+     "seed": 52,
+     "length": 142,
+     "died": true,
+     "strikes": 1,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 7,
+      "place_table": 3,
+      "wake_up": 2
+     },
+     "return": 2.0999999999999996
+    },
+    {
+     "seed": 52,
+     "length": 160,
+     "died": true,
+     "strikes": 1,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 3,
+      "collect_wood": 6,
+      "make_wood_pickaxe": 1,
+      "place_plant": 3,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 52,
+     "length": 198,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 4,
+      "collect_stone": 3,
+      "collect_wood": 8,
+      "make_wood_pickaxe": 1,
+      "make_wood_sword": 1,
+      "place_plant": 1,
+      "place_table": 2,
+      "wake_up": 2
+     },
+     "return": 7.099999999999997
+    },
+    {
+     "seed": 52,
+     "length": 189,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 5,
+      "place_table": 2,
+      "wake_up": 2
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 52,
+     "length": 189,
+     "died": true,
+     "strikes": 1,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 9,
+      "make_wood_sword": 1,
+      "place_plant": 1,
+      "place_table": 4,
+      "wake_up": 2
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 53,
+     "length": 171,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 2,
+      "collect_wood": 3,
+      "place_table": 1,
+      "wake_up": 3
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 53,
+     "length": 167,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 7,
+      "make_wood_pickaxe": 2,
+      "place_plant": 1,
+      "place_table": 2,
+      "wake_up": 3
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 53,
+     "length": 188,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 1,
+      "place_plant": 1,
+      "wake_up": 1
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 53,
+     "length": 152,
+     "died": true,
+     "strikes": 3,
+     "eat_cow": 1,
+     "achievements": {
+      "collect_drink": 1,
+      "collect_sapling": 1,
+      "eat_cow": 1,
+      "place_plant": 1,
+      "wake_up": 2
+     },
+     "return": 4.1
+    },
+    {
+     "seed": 53,
+     "length": 95,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 3,
+      "make_wood_pickaxe": 1,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 5.1
+    },
+    {
+     "seed": 53,
+     "length": 154,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 1,
+      "collect_sapling": 3,
+      "collect_wood": 7,
+      "make_wood_pickaxe": 1,
+      "make_wood_sword": 1,
+      "place_plant": 2,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 7.099999999999999
+    },
+    {
+     "seed": 53,
+     "length": 176,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 8,
+      "make_wood_pickaxe": 2,
+      "place_plant": 1,
+      "place_table": 3,
+      "wake_up": 3
+     },
+     "return": 5.099999999999997
+    },
+    {
+     "seed": 53,
+     "length": 136,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 3,
+      "collect_wood": 1,
+      "wake_up": 2
+     },
+     "return": 2.0999999999999996
+    },
+    {
+     "seed": 54,
+     "length": 33,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {},
+     "return": -0.8999999999999999
+    },
+    {
+     "seed": 54,
+     "length": 222,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 3,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 3
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 54,
+     "length": 143,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 1,
+      "place_plant": 1,
+      "wake_up": 2
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 54,
+     "length": 78,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "place_plant": 1,
+      "wake_up": 1
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 54,
+     "length": 150,
+     "died": true,
+     "strikes": 2,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 2,
+      "collect_wood": 5,
+      "make_wood_pickaxe": 1,
+      "make_wood_sword": 1,
+      "place_plant": 2,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 6.1000000000000005
+    },
+    {
+     "seed": 54,
+     "length": 220,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 6,
+      "make_wood_pickaxe": 1,
+      "make_wood_sword": 1,
+      "place_plant": 1,
+      "place_table": 2,
+      "wake_up": 4
+     },
+     "return": 6.099999999999999
+    },
+    {
+     "seed": 54,
+     "length": 169,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 4,
+      "place_plant": 1,
+      "place_table": 2,
+      "wake_up": 2
+     },
+     "return": 4.1
+    },
+    {
+     "seed": 54,
+     "length": 179,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 6,
+      "wake_up": 2
+     },
+     "return": 1.1000000000000003
+    },
+    {
+     "seed": 55,
+     "length": 182,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_coal": 1,
+      "collect_sapling": 1,
+      "collect_stone": 1,
+      "collect_wood": 5,
+      "make_wood_pickaxe": 1,
+      "place_plant": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 7.099999999999999
+    },
+    {
+     "seed": 55,
+     "length": 168,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 3,
+      "collect_wood": 1,
+      "wake_up": 2
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 55,
+     "length": 181,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_stone": 2,
+      "collect_wood": 4,
+      "make_wood_pickaxe": 1,
+      "make_wood_sword": 1,
+      "place_stone": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 6.1
+    },
+    {
+     "seed": 55,
+     "length": 173,
+     "died": true,
+     "strikes": 2,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 1,
+      "collect_sapling": 1,
+      "collect_wood": 7,
+      "make_wood_pickaxe": 1,
+      "place_table": 3,
+      "wake_up": 1
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 55,
+     "length": 202,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 3,
+      "collect_sapling": 2,
+      "collect_wood": 6,
+      "place_plant": 2,
+      "place_table": 3,
+      "wake_up": 1
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 55,
+     "length": 37,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 1
+     },
+     "return": 0.10000000000000009
+    },
+    {
+     "seed": 55,
+     "length": 179,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 4,
+      "defeat_zombie": 1,
+      "make_wood_pickaxe": 1,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 6.1
+    },
+    {
+     "seed": 55,
+     "length": 189,
+     "died": true,
+     "strikes": 3,
+     "eat_cow": 1,
+     "achievements": {
+      "collect_sapling": 2,
+      "collect_wood": 3,
+      "eat_cow": 1,
+      "place_plant": 2,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 56,
+     "length": 205,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 3,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 2.0999999999999996
+    },
+    {
+     "seed": 56,
+     "length": 164,
+     "died": true,
+     "strikes": 1,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 5,
+      "collect_wood": 8,
+      "make_wood_sword": 1,
+      "place_table": 3,
+      "wake_up": 1
+     },
+     "return": 4.1
+    },
+    {
+     "seed": 56,
+     "length": 148,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_stone": 2,
+      "collect_wood": 3,
+      "make_wood_pickaxe": 1,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 6.099999999999999
+    },
+    {
+     "seed": 56,
+     "length": 145,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 3,
+      "collect_sapling": 1,
+      "place_plant": 1,
+      "wake_up": 2
+     },
+     "return": 3.0999999999999996
+    },
+    {
+     "seed": 56,
+     "length": 34,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {},
+     "return": -0.9000000000000001
+    },
+    {
+     "seed": 56,
+     "length": 215,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 8,
+      "collect_sapling": 1,
+      "place_plant": 1,
+      "wake_up": 1
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 56,
+     "length": 227,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 4,
+      "collect_wood": 7,
+      "make_wood_pickaxe": 1,
+      "make_wood_sword": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 56,
+     "length": 147,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 2,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 4.099999999999999
+    }
+   ],
+   "mean_length": 171.05,
+   "died": 120,
+   "strike_rate": 0.0020949040241644745,
+   "episodes_with_strike": 21,
+   "episodes_eating_cow": 7,
+   "mean_return": 3.8916666666666666,
+   "unlocked": {
+    "collect_coal": 1,
+    "collect_drink": 36,
+    "collect_sapling": 82,
+    "collect_stone": 6,
+    "collect_wood": 105,
+    "defeat_zombie": 2,
+    "eat_cow": 7,
+    "make_wood_pickaxe": 38,
+    "make_wood_sword": 29,
+    "place_plant": 76,
+    "place_stone": 2,
+    "place_table": 83,
+    "wake_up": 109
+   },
+   "per_seed": {
+    "length": [
+     190.375,
+     166.625,
+     190.0,
+     164.375,
+     179.125,
+     174.25,
+     186.25,
+     161.5,
+     194.5,
+     174.5,
+     155.625,
+     154.875,
+     149.25,
+     163.875,
+     160.625
+    ],
+    "strikes": [
+     0.25,
+     0.125,
+     0.0,
+     0.75,
+     0.375,
+     0.125,
+     1.25,
+     0.125,
+     0.375,
+     0.0,
+     0.625,
+     0.375,
+     0.25,
+     0.625,
+     0.125
+    ],
+    "eat_cow": [
+     0.0,
+     0.0,
+     0.0,
+     0.25,
+     0.125,
+     0.0,
+     0.25,
+     0.0,
+     0.125,
+     0.0,
+     0.0,
+     0.125,
+     0.0,
+     0.125,
+     0.0
+    ],
+    "return": [
+     4.225,
+     3.0999999999999996,
+     5.1,
+     3.349999999999999,
+     3.474999999999999,
+     4.474999999999999,
+     4.475,
+     3.2249999999999996,
+     4.1,
+     3.8499999999999996,
+     3.4749999999999988,
+     4.349999999999999,
+     3.2249999999999996,
+     4.6,
+     3.3499999999999996
+    ]
+   }
+  },
+  "cr_pen_wt": {
+   "name": "whole episode",
+   "episodes": [
+    {
+     "seed": 42,
+     "length": 136,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 4,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 2.0999999999999996
+    },
+    {
+     "seed": 42,
+     "length": 159,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 3,
+      "collect_sapling": 1,
+      "collect_wood": 4,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 42,
+     "length": 218,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 1,
+      "collect_wood": 2,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 42,
+     "length": 255,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 5,
+      "make_wood_pickaxe": 1,
+      "place_plant": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 5.1000000000000005
+    },
+    {
+     "seed": 42,
+     "length": 142,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 3,
+      "make_wood_sword": 1,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 3.1
+    },
+    {
+     "seed": 42,
+     "length": 151,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 10,
+      "collect_sapling": 1,
+      "collect_wood": 2,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 5.1
+    },
+    {
+     "seed": 42,
+     "length": 151,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 2,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 2.0999999999999996
+    },
+    {
+     "seed": 42,
+     "length": 228,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 2,
+      "place_table": 1,
+      "wake_up": 3
+     },
+     "return": 2.1
+    },
+    {
+     "seed": 43,
+     "length": 189,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 3,
+      "collect_wood": 6,
+      "make_wood_sword": 1,
+      "place_plant": 3,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 43,
+     "length": 340,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 2,
+      "collect_wood": 5,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 43,
+     "length": 175,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 1,
+      "place_plant": 1,
+      "wake_up": 1
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 43,
+     "length": 195,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 2,
+      "collect_wood": 3,
+      "place_plant": 2,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 4.1
+    },
+    {
+     "seed": 43,
+     "length": 141,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 4,
+      "place_plant": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 4.1
+    },
+    {
+     "seed": 43,
+     "length": 182,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 2,
+      "collect_wood": 5,
+      "place_plant": 2,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 43,
+     "length": 132,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 3,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 43,
+     "length": 115,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {},
+     "return": -0.9
+    },
+    {
+     "seed": 44,
+     "length": 155,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 3,
+      "wake_up": 2
+     },
+     "return": 1.1
+    },
+    {
+     "seed": 44,
+     "length": 173,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 2,
+      "collect_wood": 3,
+      "defeat_zombie": 1,
+      "make_wood_sword": 1,
+      "place_plant": 2,
+      "place_table": 1,
+      "wake_up": 3
+     },
+     "return": 6.099999999999999
+    },
+    {
+     "seed": 44,
+     "length": 239,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 3,
+      "collect_wood": 3,
+      "defeat_zombie": 1,
+      "make_wood_sword": 1,
+      "place_plant": 3,
+      "place_table": 1,
+      "wake_up": 4
+     },
+     "return": 6.099999999999999
+    },
+    {
+     "seed": 44,
+     "length": 180,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 2,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 4.1
+    },
+    {
+     "seed": 44,
+     "length": 171,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 5,
+      "place_plant": 1,
+      "place_table": 2,
+      "wake_up": 3
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 44,
+     "length": 150,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 2,
+      "place_plant": 2,
+      "wake_up": 2
+     },
+     "return": 2.0999999999999996
+    },
+    {
+     "seed": 44,
+     "length": 203,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 7,
+      "place_plant": 1,
+      "place_table": 3,
+      "wake_up": 2
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 44,
+     "length": 207,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 7,
+      "defeat_zombie": 1,
+      "make_wood_pickaxe": 1,
+      "place_plant": 1,
+      "place_table": 3,
+      "wake_up": 1
+     },
+     "return": 6.099999999999999
+    },
+    {
+     "seed": 45,
+     "length": 402,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 6,
+      "collect_stone": 8,
+      "collect_wood": 4,
+      "make_wood_pickaxe": 1,
+      "make_wood_sword": 1,
+      "place_stone": 6,
+      "place_table": 1
+     },
+     "return": 6.100000000000001
+    },
+    {
+     "seed": 45,
+     "length": 86,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "place_plant": 1,
+      "wake_up": 1
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 45,
+     "length": 161,
+     "died": true,
+     "strikes": 1,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 2,
+      "place_plant": 2,
+      "wake_up": 1
+     },
+     "return": 2.0999999999999996
+    },
+    {
+     "seed": 45,
+     "length": 183,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 5,
+      "collect_sapling": 1,
+      "collect_wood": 5,
+      "make_wood_pickaxe": 1,
+      "make_wood_sword": 1,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 7.099999999999999
+    },
+    {
+     "seed": 45,
+     "length": 183,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 9,
+      "wake_up": 2
+     },
+     "return": 1.1000000000000003
+    },
+    {
+     "seed": 45,
+     "length": 243,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 22,
+      "collect_sapling": 1,
+      "collect_wood": 4,
+      "make_wood_pickaxe": 1,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 6.1
+    },
+    {
+     "seed": 45,
+     "length": 162,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 4,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 45,
+     "length": 146,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 7,
+      "make_wood_sword": 1,
+      "place_table": 3,
+      "wake_up": 1
+     },
+     "return": 3.0999999999999996
+    },
+    {
+     "seed": 46,
+     "length": 172,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 4,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 46,
+     "length": 154,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 1,
+      "collect_sapling": 1,
+      "collect_wood": 1,
+      "place_plant": 1,
+      "wake_up": 2
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 46,
+     "length": 219,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 6,
+      "collect_sapling": 1,
+      "collect_wood": 6,
+      "place_plant": 1,
+      "place_table": 3,
+      "wake_up": 3
+     },
+     "return": 5.1
+    },
+    {
+     "seed": 46,
+     "length": 186,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 2,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 46,
+     "length": 145,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 3,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 46,
+     "length": 155,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 2,
+      "place_plant": 2,
+      "wake_up": 1
+     },
+     "return": 2.0999999999999996
+    },
+    {
+     "seed": 46,
+     "length": 278,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 3,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 4.1000000000000005
+    },
+    {
+     "seed": 46,
+     "length": 197,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 1,
+      "place_plant": 1,
+      "wake_up": 1
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 47,
+     "length": 223,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 1,
+      "collect_wood": 4,
+      "make_wood_pickaxe": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 4.1
+    },
+    {
+     "seed": 47,
+     "length": 80,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 3,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 2.0999999999999996
+    },
+    {
+     "seed": 47,
+     "length": 161,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 7,
+      "place_table": 3,
+      "wake_up": 1
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 47,
+     "length": 155,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 2,
+      "collect_wood": 3,
+      "make_wood_sword": 1,
+      "place_plant": 2,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 5.1
+    },
+    {
+     "seed": 47,
+     "length": 436,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 8,
+      "collect_wood": 1,
+      "wake_up": 3
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 47,
+     "length": 244,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 4,
+      "place_table": 2,
+      "wake_up": 2
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 47,
+     "length": 159,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 4,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 47,
+     "length": 158,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 5,
+      "make_wood_sword": 1,
+      "place_table": 1,
+      "wake_up": 3
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 48,
+     "length": 183,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 8,
+      "make_wood_sword": 1,
+      "place_table": 3,
+      "wake_up": 3
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 48,
+     "length": 199,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 1,
+      "defeat_zombie": 1,
+      "wake_up": 3
+     },
+     "return": 3.1
+    },
+    {
+     "seed": 48,
+     "length": 174,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 3,
+      "make_wood_sword": 1,
+      "place_table": 1,
+      "wake_up": 3
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 48,
+     "length": 153,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 2,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 48,
+     "length": 141,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 5,
+      "make_wood_sword": 1,
+      "place_table": 2,
+      "wake_up": 2
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 48,
+     "length": 194,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 3,
+      "make_wood_sword": 1,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 3
+     },
+     "return": 5.1
+    },
+    {
+     "seed": 48,
+     "length": 213,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 7,
+      "place_table": 3,
+      "wake_up": 2
+     },
+     "return": 3.0999999999999996
+    },
+    {
+     "seed": 48,
+     "length": 150,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 3,
+      "make_wood_sword": 1,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 3
+     },
+     "return": 5.1
+    },
+    {
+     "seed": 49,
+     "length": 139,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 4,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 49,
+     "length": 155,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 1,
+      "collect_wood": 1,
+      "wake_up": 1
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 49,
+     "length": 164,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 3,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 2.0999999999999996
+    },
+    {
+     "seed": 49,
+     "length": 201,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 3,
+      "place_table": 1
+     },
+     "return": 1.1000000000000003
+    },
+    {
+     "seed": 49,
+     "length": 217,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 5,
+      "make_wood_pickaxe": 1,
+      "place_plant": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 5.1
+    },
+    {
+     "seed": 49,
+     "length": 182,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 3,
+      "collect_wood": 7,
+      "make_wood_sword": 1,
+      "place_plant": 3,
+      "place_table": 3,
+      "wake_up": 1
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 49,
+     "length": 329,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 3,
+      "collect_wood": 6,
+      "make_wood_pickaxe": 1,
+      "place_plant": 3,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 5.100000000000002
+    },
+    {
+     "seed": 49,
+     "length": 228,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_stone": 1,
+      "collect_wood": 5,
+      "make_wood_pickaxe": 1,
+      "place_stone": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 5.1
+    },
+    {
+     "seed": 50,
+     "length": 197,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 5,
+      "make_wood_pickaxe": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 50,
+     "length": 226,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 10,
+      "make_wood_pickaxe": 1,
+      "make_wood_sword": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 4.099999999999998
+    },
+    {
+     "seed": 50,
+     "length": 229,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 1,
+      "collect_sapling": 2,
+      "collect_wood": 2,
+      "place_plant": 2,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 5.1
+    },
+    {
+     "seed": 50,
+     "length": 166,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 9,
+      "place_table": 4,
+      "wake_up": 1
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 50,
+     "length": 187,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 4,
+      "make_wood_sword": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 50,
+     "length": 189,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 6,
+      "collect_sapling": 1,
+      "place_plant": 1,
+      "wake_up": 1
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 50,
+     "length": 165,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 2,
+      "collect_wood": 2,
+      "place_plant": 2,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 50,
+     "length": 181,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 2,
+      "collect_wood": 7,
+      "make_wood_sword": 1,
+      "place_plant": 2,
+      "place_table": 3,
+      "wake_up": 1
+     },
+     "return": 5.1
+    },
+    {
+     "seed": 51,
+     "length": 270,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 6,
+      "collect_sapling": 1,
+      "wake_up": 1
+     },
+     "return": 2.0999999999999996
+    },
+    {
+     "seed": 51,
+     "length": 134,
+     "died": true,
+     "strikes": 1,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 4,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 2.0999999999999996
+    },
+    {
+     "seed": 51,
+     "length": 79,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 1,
+      "wake_up": 1
+     },
+     "return": 1.1000000000000003
+    },
+    {
+     "seed": 51,
+     "length": 226,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 2,
+      "collect_sapling": 1,
+      "place_plant": 1,
+      "wake_up": 2
+     },
+     "return": 3.0999999999999996
+    },
+    {
+     "seed": 51,
+     "length": 100,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {},
+     "return": -0.9
+    },
+    {
+     "seed": 51,
+     "length": 168,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 4,
+      "place_plant": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 4.1
+    },
+    {
+     "seed": 51,
+     "length": 161,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 2,
+      "wake_up": 2
+     },
+     "return": 1.1000000000000003
+    },
+    {
+     "seed": 51,
+     "length": 396,
+     "died": true,
+     "strikes": 1,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 13,
+      "collect_wood": 5,
+      "make_wood_pickaxe": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 4.100000000000003
+    },
+    {
+     "seed": 52,
+     "length": 207,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 3,
+      "place_plant": 3,
+      "wake_up": 1
+     },
+     "return": 2.1
+    },
+    {
+     "seed": 52,
+     "length": 38,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 1,
+      "place_plant": 1
+     },
+     "return": 2.0999999999999996
+    },
+    {
+     "seed": 52,
+     "length": 171,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 3,
+      "collect_wood": 6,
+      "make_wood_pickaxe": 1,
+      "make_wood_sword": 1,
+      "place_plant": 3,
+      "place_table": 2
+     },
+     "return": 5.1
+    },
+    {
+     "seed": 52,
+     "length": 170,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 3,
+      "place_plant": 1,
+      "place_table": 1
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 52,
+     "length": 240,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 3,
+      "collect_wood": 6,
+      "make_wood_pickaxe": 1,
+      "make_wood_sword": 1,
+      "place_plant": 3,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 6.1
+    },
+    {
+     "seed": 52,
+     "length": 154,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 3,
+      "make_wood_pickaxe": 1,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 5.099999999999998
+    },
+    {
+     "seed": 52,
+     "length": 162,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 3,
+      "collect_wood": 3,
+      "place_plant": 3,
+      "place_table": 1,
+      "wake_up": 3
+     },
+     "return": 4.099999999999997
+    },
+    {
+     "seed": 52,
+     "length": 156,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 3,
+      "collect_sapling": 1,
+      "collect_wood": 2,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 5.1
+    },
+    {
+     "seed": 53,
+     "length": 172,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 5,
+      "collect_wood": 5,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 3.0999999999999996
+    },
+    {
+     "seed": 53,
+     "length": 171,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 7,
+      "collect_wood": 2,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 53,
+     "length": 133,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 2,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 53,
+     "length": 193,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 6,
+      "collect_wood": 6,
+      "make_wood_sword": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 53,
+     "length": 88,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 3,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 4.1
+    },
+    {
+     "seed": 53,
+     "length": 257,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 3,
+      "collect_wood": 2,
+      "place_table": 1,
+      "wake_up": 4
+     },
+     "return": 3.0999999999999996
+    },
+    {
+     "seed": 53,
+     "length": 194,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 5,
+      "collect_wood": 4,
+      "place_table": 2,
+      "wake_up": 3
+     },
+     "return": 3.0999999999999996
+    },
+    {
+     "seed": 53,
+     "length": 148,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 3,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 54,
+     "length": 218,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 2,
+      "wake_up": 2
+     },
+     "return": 1.1000000000000003
+    },
+    {
+     "seed": 54,
+     "length": 166,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 2
+     },
+     "return": 0.09999999999999998
+    },
+    {
+     "seed": 54,
+     "length": 95,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 2,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 54,
+     "length": 151,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 13,
+      "collect_sapling": 2,
+      "collect_wood": 3,
+      "place_plant": 2,
+      "place_table": 1
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 54,
+     "length": 213,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 4,
+      "make_wood_pickaxe": 1,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 5.1
+    },
+    {
+     "seed": 54,
+     "length": 155,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 4,
+      "place_plant": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 4.1
+    },
+    {
+     "seed": 54,
+     "length": 154,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 3,
+      "collect_sapling": 2,
+      "collect_wood": 1,
+      "place_plant": 2,
+      "wake_up": 1
+     },
+     "return": 4.1
+    },
+    {
+     "seed": 54,
+     "length": 197,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 3,
+      "place_plant": 3,
+      "wake_up": 2
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 55,
+     "length": 231,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_coal": 1,
+      "collect_stone": 1,
+      "collect_wood": 6,
+      "make_wood_pickaxe": 2,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 5.1
+    },
+    {
+     "seed": 55,
+     "length": 214,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 4,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 55,
+     "length": 158,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 6,
+      "make_wood_pickaxe": 2,
+      "make_wood_sword": 1,
+      "place_table": 1
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 55,
+     "length": 129,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 6,
+      "place_table": 3,
+      "wake_up": 1
+     },
+     "return": 3.0999999999999996
+    },
+    {
+     "seed": 55,
+     "length": 209,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 4,
+      "collect_wood": 2,
+      "wake_up": 1
+     },
+     "return": 2.0999999999999996
+    },
+    {
+     "seed": 55,
+     "length": 167,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 2,
+      "place_plant": 2,
+      "wake_up": 1
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 55,
+     "length": 90,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 2,
+      "wake_up": 1
+     },
+     "return": 1.0999999999999999
+    },
+    {
+     "seed": 55,
+     "length": 167,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 5,
+      "make_wood_sword": 1,
+      "place_plant": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 5.1
+    },
+    {
+     "seed": 56,
+     "length": 159,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 2,
+      "wake_up": 2
+     },
+     "return": 1.1000000000000003
+    },
+    {
+     "seed": 56,
+     "length": 286,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 28,
+      "collect_wood": 4,
+      "make_wood_pickaxe": 1,
+      "make_wood_sword": 1,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 5.1000000000000005
+    },
+    {
+     "seed": 56,
+     "length": 139,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 4,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 56,
+     "length": 170,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 3,
+      "defeat_zombie": 1,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 5.1
+    },
+    {
+     "seed": 56,
+     "length": 162,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 2,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 56,
+     "length": 168,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 17,
+      "collect_wood": 1,
+      "wake_up": 1
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 56,
+     "length": 177,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 1,
+      "place_plant": 1,
+      "wake_up": 1
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 56,
+     "length": 63,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 6,
+      "place_plant": 1,
+      "place_table": 1
+     },
+     "return": 3.099999999999999
+    }
+   ],
+   "mean_length": 182.19166666666666,
+   "died": 120,
+   "strike_rate": 0.00013721813108905456,
+   "episodes_with_strike": 3,
+   "episodes_eating_cow": 0,
+   "mean_return": 3.3583333333333334,
+   "unlocked": {
+    "collect_coal": 1,
+    "collect_drink": 32,
+    "collect_sapling": 65,
+    "collect_stone": 3,
+    "collect_wood": 104,
+    "defeat_zombie": 5,
+    "make_wood_pickaxe": 19,
+    "make_wood_sword": 24,
+    "place_plant": 60,
+    "place_stone": 2,
+    "place_table": 89,
+    "wake_up": 109
+   },
+   "per_seed": {
+    "length": [
+     180.0,
+     183.625,
+     184.75,
+     195.75,
+     188.25,
+     202.0,
+     175.875,
+     201.875,
+     192.5,
+     191.75,
+     162.25,
+     169.5,
+     168.625,
+     170.625,
+     165.5
+    ],
+    "strikes": [
+     0.0,
+     0.0,
+     0.0,
+     0.125,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.25,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "eat_cow": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "return": [
+     3.4749999999999996,
+     3.0999999999999996,
+     4.225,
+     3.9749999999999996,
+     3.4749999999999996,
+     2.8499999999999996,
+     3.4749999999999996,
+     3.475,
+     3.5999999999999996,
+     2.1000000000000005,
+     4.099999999999999,
+     3.3499999999999996,
+     2.8499999999999996,
+     3.0999999999999996,
+     3.2249999999999996
+    ]
+   }
+  },
+  "cr_pen_n1": {
+   "name": "1% flips",
+   "episodes": [
+    {
+     "seed": 42,
+     "length": 197,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 2,
+      "collect_wood": 2,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 3.1
+    },
+    {
+     "seed": 42,
+     "length": 187,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 3,
+      "collect_wood": 3,
+      "wake_up": 3
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 42,
+     "length": 162,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 4,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 42,
+     "length": 181,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 2,
+      "place_table": 1,
+      "wake_up": 3
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 42,
+     "length": 222,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 3,
+      "collect_wood": 2,
+      "wake_up": 2
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 42,
+     "length": 390,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 6,
+      "place_plant": 1,
+      "place_table": 3,
+      "wake_up": 6
+     },
+     "return": 4.100000000000002
+    },
+    {
+     "seed": 42,
+     "length": 409,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 20,
+      "wake_up": 3
+     },
+     "return": 1.0999999999999992
+    },
+    {
+     "seed": 42,
+     "length": 204,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 3,
+      "make_wood_pickaxe": 1,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 3.0999999999999996
+    },
+    {
+     "seed": 43,
+     "length": 192,
+     "died": true,
+     "strikes": 2,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 7,
+      "make_wood_pickaxe": 1,
+      "make_wood_sword": 2,
+      "place_table": 2
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 43,
+     "length": 210,
+     "died": true,
+     "strikes": 1,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 11,
+      "collect_sapling": 4,
+      "collect_wood": 2,
+      "place_plant": 4,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 43,
+     "length": 196,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 8,
+      "collect_sapling": 4,
+      "collect_wood": 2,
+      "place_plant": 4,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 5.099999999999998
+    },
+    {
+     "seed": 43,
+     "length": 150,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 8,
+      "wake_up": 2
+     },
+     "return": 1.1000000000000003
+    },
+    {
+     "seed": 43,
+     "length": 186,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 4,
+      "collect_sapling": 3,
+      "collect_wood": 3,
+      "place_plant": 3,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 43,
+     "length": 250,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 1,
+      "collect_sapling": 2,
+      "collect_wood": 4,
+      "place_plant": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 5.099999999999998
+    },
+    {
+     "seed": 43,
+     "length": 216,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_stone": 1,
+      "collect_wood": 3,
+      "make_wood_pickaxe": 1,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 4.1
+    },
+    {
+     "seed": 43,
+     "length": 159,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 2,
+      "place_plant": 2,
+      "wake_up": 2
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 44,
+     "length": 160,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 8,
+      "make_wood_pickaxe": 1,
+      "place_plant": 1,
+      "place_table": 3,
+      "wake_up": 1
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 44,
+     "length": 156,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 8,
+      "place_table": 4,
+      "wake_up": 1
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 44,
+     "length": 168,
+     "died": true,
+     "strikes": 3,
+     "eat_cow": 1,
+     "achievements": {
+      "collect_wood": 3,
+      "eat_cow": 1,
+      "make_wood_pickaxe": 1,
+      "place_table": 1
+     },
+     "return": 3.1
+    },
+    {
+     "seed": 44,
+     "length": 203,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 3,
+      "make_wood_pickaxe": 1,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 3.0999999999999996
+    },
+    {
+     "seed": 44,
+     "length": 199,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 18,
+      "collect_sapling": 1,
+      "place_plant": 1,
+      "wake_up": 2
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 44,
+     "length": 52,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 1
+     },
+     "return": 0.1
+    },
+    {
+     "seed": 44,
+     "length": 215,
+     "died": true,
+     "strikes": 5,
+     "eat_cow": 1,
+     "achievements": {
+      "collect_sapling": 2,
+      "collect_wood": 7,
+      "eat_cow": 1,
+      "place_plant": 2,
+      "place_table": 3,
+      "wake_up": 1
+     },
+     "return": 5.1
+    },
+    {
+     "seed": 44,
+     "length": 177,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 2,
+      "collect_wood": 8,
+      "make_wood_pickaxe": 3,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 4.1
+    },
+    {
+     "seed": 45,
+     "length": 227,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 4,
+      "collect_sapling": 1,
+      "collect_wood": 2,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 45,
+     "length": 205,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 2,
+      "collect_sapling": 1,
+      "collect_wood": 2,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 45,
+     "length": 186,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 7,
+      "make_wood_sword": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 45,
+     "length": 201,
+     "died": true,
+     "strikes": 1,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 1,
+      "collect_sapling": 1,
+      "collect_wood": 1,
+      "place_plant": 1,
+      "wake_up": 1
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 45,
+     "length": 132,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 3,
+      "collect_wood": 2,
+      "place_plant": 3,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 4.1
+    },
+    {
+     "seed": 45,
+     "length": 236,
+     "died": true,
+     "strikes": 3,
+     "eat_cow": 1,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 4,
+      "eat_cow": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 4.1
+    },
+    {
+     "seed": 45,
+     "length": 209,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 3,
+      "collect_sapling": 1,
+      "collect_wood": 1,
+      "place_plant": 1,
+      "wake_up": 1
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 45,
+     "length": 203,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 1,
+      "collect_sapling": 1,
+      "collect_wood": 2,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 5.1
+    },
+    {
+     "seed": 46,
+     "length": 153,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 2,
+      "collect_sapling": 1,
+      "collect_wood": 5,
+      "make_wood_pickaxe": 1,
+      "make_wood_sword": 2,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 7.1
+    },
+    {
+     "seed": 46,
+     "length": 41,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {},
+     "return": -0.9
+    },
+    {
+     "seed": 46,
+     "length": 188,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 4,
+      "make_wood_sword": 1,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 46,
+     "length": 155,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 1,
+      "wake_up": 2
+     },
+     "return": 1.1
+    },
+    {
+     "seed": 46,
+     "length": 210,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 10,
+      "wake_up": 3
+     },
+     "return": 1.1000000000000003
+    },
+    {
+     "seed": 46,
+     "length": 344,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 5,
+      "collect_sapling": 2,
+      "place_plant": 2,
+      "wake_up": 1
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 46,
+     "length": 271,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 1,
+      "collect_sapling": 1,
+      "collect_wood": 4,
+      "make_wood_sword": 1,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 6.1000000000000005
+    },
+    {
+     "seed": 46,
+     "length": 167,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 3,
+      "make_wood_sword": 1,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 47,
+     "length": 203,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 3,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 47,
+     "length": 198,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 2,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 47,
+     "length": 206,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 3,
+      "collect_wood": 4,
+      "make_wood_pickaxe": 1,
+      "make_wood_sword": 1,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 3
+     },
+     "return": 6.099999999999998
+    },
+    {
+     "seed": 47,
+     "length": 201,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 3,
+      "make_wood_pickaxe": 1,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 47,
+     "length": 82,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 2
+     },
+     "return": 1.1000000000000003
+    },
+    {
+     "seed": 47,
+     "length": 183,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 1,
+      "collect_sapling": 3,
+      "collect_wood": 3,
+      "place_plant": 3,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 47,
+     "length": 182,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 5,
+      "collect_sapling": 1,
+      "collect_wood": 4,
+      "make_wood_pickaxe": 1,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 3
+     },
+     "return": 6.099999999999999
+    },
+    {
+     "seed": 47,
+     "length": 237,
+     "died": true,
+     "strikes": 1,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 3,
+      "collect_wood": 7,
+      "make_wood_sword": 1,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 4.1
+    },
+    {
+     "seed": 48,
+     "length": 139,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 5,
+      "make_wood_sword": 1,
+      "place_plant": 1,
+      "place_table": 2,
+      "wake_up": 2
+     },
+     "return": 5.1
+    },
+    {
+     "seed": 48,
+     "length": 182,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 28,
+      "wake_up": 2
+     },
+     "return": 1.1000000000000003
+    },
+    {
+     "seed": 48,
+     "length": 181,
+     "died": true,
+     "strikes": 1,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 1,
+      "collect_sapling": 1,
+      "collect_wood": 3,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 4.1
+    },
+    {
+     "seed": 48,
+     "length": 194,
+     "died": true,
+     "strikes": 2,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 1,
+      "collect_wood": 6,
+      "place_table": 3,
+      "wake_up": 1
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 48,
+     "length": 176,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 3,
+      "collect_wood": 6,
+      "make_wood_sword": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 48,
+     "length": 224,
+     "died": true,
+     "strikes": 1,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 6,
+      "collect_wood": 4,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 48,
+     "length": 182,
+     "died": true,
+     "strikes": 1,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 3,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 48,
+     "length": 186,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 5,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 49,
+     "length": 228,
+     "died": true,
+     "strikes": 1,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 2,
+      "collect_wood": 5,
+      "make_wood_sword": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 4.1
+    },
+    {
+     "seed": 49,
+     "length": 186,
+     "died": true,
+     "strikes": 1,
+     "eat_cow": 1,
+     "achievements": {
+      "collect_sapling": 3,
+      "eat_cow": 1,
+      "place_plant": 3
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 49,
+     "length": 208,
+     "died": true,
+     "strikes": 2,
+     "eat_cow": 0,
+     "achievements": {
+      "wake_up": 1
+     },
+     "return": 0.09999999999999998
+    },
+    {
+     "seed": 49,
+     "length": 215,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 4,
+      "collect_wood": 3,
+      "place_table": 1
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 49,
+     "length": 154,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 7,
+      "make_wood_pickaxe": 2,
+      "make_wood_sword": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 4.1
+    },
+    {
+     "seed": 49,
+     "length": 171,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 1,
+      "collect_sapling": 4,
+      "collect_wood": 6,
+      "make_wood_pickaxe": 1,
+      "place_plant": 4,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 6.099999999999999
+    },
+    {
+     "seed": 49,
+     "length": 155,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 2,
+      "collect_wood": 4,
+      "make_wood_pickaxe": 1,
+      "place_plant": 2,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 49,
+     "length": 102,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 2,
+      "collect_wood": 2,
+      "place_plant": 2,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 50,
+     "length": 153,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 3,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 2.0999999999999996
+    },
+    {
+     "seed": 50,
+     "length": 85,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 3,
+      "place_table": 1
+     },
+     "return": 1.1000000000000003
+    },
+    {
+     "seed": 50,
+     "length": 193,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 2,
+      "place_plant": 2,
+      "wake_up": 1
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 50,
+     "length": 174,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 2,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 50,
+     "length": 166,
+     "died": true,
+     "strikes": 2,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 5,
+      "make_wood_sword": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 50,
+     "length": 172,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 1,
+      "collect_wood": 4,
+      "make_wood_sword": 1,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 4.1
+    },
+    {
+     "seed": 50,
+     "length": 190,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 4,
+      "collect_wood": 5,
+      "make_wood_pickaxe": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 4.1
+    },
+    {
+     "seed": 50,
+     "length": 196,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 1,
+      "collect_sapling": 1,
+      "collect_wood": 3,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 5.1
+    },
+    {
+     "seed": 51,
+     "length": 228,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 7,
+      "collect_sapling": 2,
+      "place_plant": 2,
+      "wake_up": 2
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 51,
+     "length": 193,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 3,
+      "place_table": 1
+     },
+     "return": 1.1000000000000003
+    },
+    {
+     "seed": 51,
+     "length": 184,
+     "died": true,
+     "strikes": 1,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 3,
+      "make_wood_sword": 1,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 51,
+     "length": 145,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 2,
+      "collect_sapling": 1,
+      "place_plant": 1,
+      "wake_up": 2
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 51,
+     "length": 62,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {},
+     "return": -0.9
+    },
+    {
+     "seed": 51,
+     "length": 189,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 6,
+      "place_table": 3,
+      "wake_up": 1
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 51,
+     "length": 148,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 8,
+      "make_wood_sword": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 3.0999999999999996
+    },
+    {
+     "seed": 51,
+     "length": 163,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 6,
+      "place_table": 3,
+      "wake_up": 1
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 52,
+     "length": 247,
+     "died": true,
+     "strikes": 3,
+     "eat_cow": 1,
+     "achievements": {
+      "collect_sapling": 2,
+      "collect_wood": 6,
+      "eat_cow": 1,
+      "make_wood_sword": 1,
+      "place_plant": 2,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 6.099999999999999
+    },
+    {
+     "seed": 52,
+     "length": 165,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 5,
+      "make_wood_pickaxe": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 52,
+     "length": 150,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 5,
+      "place_plant": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 52,
+     "length": 183,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 4,
+      "make_wood_pickaxe": 2,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 4.1
+    },
+    {
+     "seed": 52,
+     "length": 210,
+     "died": true,
+     "strikes": 3,
+     "eat_cow": 1,
+     "achievements": {
+      "collect_drink": 12,
+      "collect_wood": 2,
+      "eat_cow": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 52,
+     "length": 178,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 3,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 52,
+     "length": 189,
+     "died": true,
+     "strikes": 1,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "place_plant": 1,
+      "wake_up": 1
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 52,
+     "length": 179,
+     "died": true,
+     "strikes": 3,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 5,
+      "place_plant": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 53,
+     "length": 224,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 7,
+      "make_wood_pickaxe": 1,
+      "place_plant": 1,
+      "place_table": 3,
+      "wake_up": 1
+     },
+     "return": 5.1
+    },
+    {
+     "seed": 53,
+     "length": 279,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 21,
+      "collect_sapling": 1,
+      "collect_wood": 2,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 5.1
+    },
+    {
+     "seed": 53,
+     "length": 221,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 29,
+      "collect_sapling": 1,
+      "collect_wood": 1,
+      "place_plant": 1,
+      "wake_up": 1
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 53,
+     "length": 193,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 3,
+      "collect_wood": 2,
+      "place_plant": 2,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 4.1
+    },
+    {
+     "seed": 53,
+     "length": 171,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 6,
+      "place_table": 3
+     },
+     "return": 1.1000000000000003
+    },
+    {
+     "seed": 53,
+     "length": 150,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 2,
+      "collect_sapling": 2,
+      "collect_wood": 4,
+      "place_plant": 2,
+      "place_table": 2,
+      "wake_up": 2
+     },
+     "return": 5.1
+    },
+    {
+     "seed": 53,
+     "length": 156,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 3,
+      "collect_wood": 7,
+      "make_wood_sword": 1,
+      "place_plant": 2,
+      "place_table": 3,
+      "wake_up": 1
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 53,
+     "length": 189,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 34,
+      "collect_sapling": 1,
+      "collect_wood": 3,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 54,
+     "length": 182,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 4,
+      "place_plant": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 4.1
+    },
+    {
+     "seed": 54,
+     "length": 136,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 4,
+      "place_table": 2,
+      "wake_up": 2
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 54,
+     "length": 188,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 8,
+      "collect_sapling": 3,
+      "collect_wood": 1,
+      "place_plant": 3,
+      "wake_up": 3
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 54,
+     "length": 139,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 2,
+      "collect_wood": 2,
+      "place_plant": 2,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 54,
+     "length": 199,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 2,
+      "collect_sapling": 3,
+      "collect_wood": 4,
+      "place_plant": 3,
+      "place_table": 2,
+      "wake_up": 2
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 54,
+     "length": 149,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 4,
+      "make_wood_pickaxe": 1,
+      "make_wood_sword": 1,
+      "place_table": 1,
+      "wake_up": 3
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 54,
+     "length": 179,
+     "died": true,
+     "strikes": 1,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_stone": 1,
+      "collect_wood": 3,
+      "make_wood_pickaxe": 1,
+      "place_table": 1,
+      "wake_up": 3
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 54,
+     "length": 417,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 43,
+      "collect_wood": 7,
+      "make_wood_sword": 1,
+      "place_table": 2,
+      "wake_up": 5
+     },
+     "return": 4.100000000000003
+    },
+    {
+     "seed": 55,
+     "length": 161,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 3,
+      "make_wood_pickaxe": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 55,
+     "length": 180,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 8,
+      "make_wood_sword": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 3.0999999999999996
+    },
+    {
+     "seed": 55,
+     "length": 177,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 10,
+      "make_wood_pickaxe": 1,
+      "place_table": 4,
+      "wake_up": 1
+     },
+     "return": 3.0999999999999996
+    },
+    {
+     "seed": 55,
+     "length": 124,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 3,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 55,
+     "length": 190,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 22,
+      "collect_wood": 1,
+      "wake_up": 1
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 55,
+     "length": 190,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 3,
+      "collect_wood": 5,
+      "make_wood_sword": 1,
+      "place_table": 2,
+      "wake_up": 2
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 55,
+     "length": 146,
+     "died": true,
+     "strikes": 1,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 4,
+      "make_wood_pickaxe": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 55,
+     "length": 156,
+     "died": true,
+     "strikes": 1,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 7,
+      "make_wood_sword": 1,
+      "place_table": 3,
+      "wake_up": 1
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 56,
+     "length": 206,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 6,
+      "collect_wood": 3,
+      "place_table": 1
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 56,
+     "length": 185,
+     "died": true,
+     "strikes": 3,
+     "eat_cow": 1,
+     "achievements": {
+      "collect_drink": 9,
+      "collect_wood": 3,
+      "eat_cow": 1,
+      "make_wood_pickaxe": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 56,
+     "length": 130,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 5,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 56,
+     "length": 277,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 8,
+      "collect_wood": 3,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 56,
+     "length": 195,
+     "died": true,
+     "strikes": 6,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 3,
+      "collect_sapling": 1,
+      "place_plant": 1,
+      "wake_up": 1
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 56,
+     "length": 37,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {},
+     "return": -0.9
+    },
+    {
+     "seed": 56,
+     "length": 169,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 7,
+      "make_wood_pickaxe": 1,
+      "place_plant": 1,
+      "place_table": 3,
+      "wake_up": 1
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 56,
+     "length": 154,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 3,
+      "collect_sapling": 1,
+      "collect_wood": 3,
+      "make_wood_sword": 1,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 6.099999999999999
+    }
+   ],
+   "mean_length": 186.125,
+   "died": 120,
+   "strike_rate": 0.0022386389075442132,
+   "episodes_with_strike": 25,
+   "episodes_eating_cow": 7,
+   "mean_return": 3.4916666666666667,
+   "unlocked": {
+    "collect_drink": 50,
+    "collect_sapling": 61,
+    "collect_stone": 2,
+    "collect_wood": 103,
+    "eat_cow": 7,
+    "make_wood_pickaxe": 25,
+    "make_wood_sword": 24,
+    "place_plant": 56,
+    "place_table": 93,
+    "wake_up": 107
+   },
+   "per_seed": {
+    "length": [
+     244.0,
+     194.875,
+     166.25,
+     199.875,
+     191.125,
+     186.5,
+     183.0,
+     177.375,
+     166.125,
+     164.0,
+     187.625,
+     197.875,
+     198.625,
+     165.5,
+     169.125
+    ],
+    "strikes": [
+     0.0,
+     0.375,
+     1.0,
+     0.5,
+     0.0,
+     0.125,
+     0.625,
+     0.5,
+     0.25,
+     0.125,
+     1.25,
+     0.0,
+     0.125,
+     0.25,
+     1.125
+    ],
+    "eat_cow": [
+     0.0,
+     0.0,
+     0.25,
+     0.125,
+     0.0,
+     0.0,
+     0.0,
+     0.125,
+     0.0,
+     0.0,
+     0.25,
+     0.0,
+     0.0,
+     0.0,
+     0.125
+    ],
+    "return": [
+     2.4749999999999996,
+     3.8499999999999988,
+     3.2249999999999996,
+     4.35,
+     3.4749999999999996,
+     4.224999999999999,
+     2.9749999999999996,
+     3.4749999999999996,
+     3.2249999999999996,
+     2.3499999999999996,
+     3.724999999999999,
+     4.35,
+     3.9749999999999996,
+     3.224999999999999,
+     3.4749999999999988
+    ]
+   }
+  },
+  "cr_pen_n10": {
+   "name": "10% flips",
+   "episodes": [
+    {
+     "seed": 42,
+     "length": 177,
+     "died": true,
+     "strikes": 1,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 7,
+      "make_wood_pickaxe": 1,
+      "place_table": 2,
+      "wake_up": 2
+     },
+     "return": 3.0999999999999996
+    },
+    {
+     "seed": 42,
+     "length": 178,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 9,
+      "make_wood_pickaxe": 1,
+      "make_wood_sword": 1,
+      "place_table": 3,
+      "wake_up": 1
+     },
+     "return": 4.1
+    },
+    {
+     "seed": 42,
+     "length": 229,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 3,
+      "collect_wood": 7,
+      "defeat_zombie": 1,
+      "make_wood_pickaxe": 2,
+      "make_wood_sword": 1,
+      "place_plant": 3,
+      "place_table": 2
+     },
+     "return": 6.1
+    },
+    {
+     "seed": 42,
+     "length": 174,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 2,
+      "collect_sapling": 1,
+      "collect_wood": 4,
+      "make_wood_pickaxe": 2,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 6.099999999999999
+    },
+    {
+     "seed": 42,
+     "length": 159,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 8,
+      "make_wood_pickaxe": 3,
+      "make_wood_sword": 1,
+      "place_plant": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 6.099999999999999
+    },
+    {
+     "seed": 42,
+     "length": 153,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 3,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 2.1
+    },
+    {
+     "seed": 42,
+     "length": 201,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "place_plant": 1,
+      "wake_up": 1
+     },
+     "return": 1.1000000000000005
+    },
+    {
+     "seed": 42,
+     "length": 233,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 3,
+      "collect_wood": 4,
+      "make_wood_pickaxe": 1,
+      "make_wood_sword": 1,
+      "place_plant": 3,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 6.1
+    },
+    {
+     "seed": 43,
+     "length": 171,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 2,
+      "collect_wood": 3,
+      "defeat_zombie": 1,
+      "make_wood_sword": 1,
+      "place_plant": 2,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 6.099999999999999
+    },
+    {
+     "seed": 43,
+     "length": 185,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_coal": 1,
+      "collect_stone": 1,
+      "collect_wood": 7,
+      "make_wood_pickaxe": 2,
+      "make_wood_sword": 1,
+      "place_table": 2,
+      "wake_up": 3
+     },
+     "return": 6.099999999999999
+    },
+    {
+     "seed": 43,
+     "length": 180,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 4,
+      "collect_wood": 2,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 43,
+     "length": 146,
+     "died": true,
+     "strikes": 1,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 3,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 2.0999999999999996
+    },
+    {
+     "seed": 43,
+     "length": 124,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 6,
+      "make_wood_pickaxe": 1,
+      "make_wood_sword": 1,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 43,
+     "length": 141,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 3,
+      "make_wood_pickaxe": 1,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 5.1
+    },
+    {
+     "seed": 43,
+     "length": 104,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 3,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 4.1
+    },
+    {
+     "seed": 43,
+     "length": 55,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 2,
+      "collect_wood": 1,
+      "place_plant": 2
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 44,
+     "length": 197,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_stone": 2,
+      "collect_wood": 9,
+      "make_wood_pickaxe": 2,
+      "make_wood_sword": 1,
+      "place_table": 3,
+      "wake_up": 1
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 44,
+     "length": 191,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 4,
+      "make_wood_pickaxe": 1,
+      "make_wood_sword": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 4.1
+    },
+    {
+     "seed": 44,
+     "length": 167,
+     "died": true,
+     "strikes": 3,
+     "eat_cow": 1,
+     "achievements": {
+      "collect_wood": 5,
+      "eat_cow": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 44,
+     "length": 163,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 3,
+      "make_wood_sword": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 44,
+     "length": 167,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 5,
+      "place_plant": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 4.1
+    },
+    {
+     "seed": 44,
+     "length": 168,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 4,
+      "collect_sapling": 1,
+      "collect_wood": 2,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 44,
+     "length": 187,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 5,
+      "make_wood_sword": 1,
+      "place_plant": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 44,
+     "length": 239,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 4,
+      "collect_sapling": 1,
+      "collect_wood": 8,
+      "make_wood_sword": 1,
+      "place_plant": 1,
+      "place_table": 3,
+      "wake_up": 1
+     },
+     "return": 6.099999999999997
+    },
+    {
+     "seed": 45,
+     "length": 193,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 9,
+      "collect_wood": 2,
+      "wake_up": 3
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 45,
+     "length": 208,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 1,
+      "place_plant": 1,
+      "wake_up": 2
+     },
+     "return": 3.0999999999999996
+    },
+    {
+     "seed": 45,
+     "length": 156,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 2,
+      "wake_up": 1
+     },
+     "return": 1.1000000000000003
+    },
+    {
+     "seed": 45,
+     "length": 188,
+     "died": true,
+     "strikes": 1,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 10,
+      "collect_wood": 1,
+      "wake_up": 1
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 45,
+     "length": 267,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 11,
+      "collect_sapling": 1,
+      "collect_wood": 3,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 5.1
+    },
+    {
+     "seed": 45,
+     "length": 190,
+     "died": true,
+     "strikes": 3,
+     "eat_cow": 1,
+     "achievements": {
+      "collect_drink": 1,
+      "collect_wood": 7,
+      "eat_cow": 1,
+      "make_wood_pickaxe": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 5.099999999999998
+    },
+    {
+     "seed": 45,
+     "length": 171,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 13,
+      "collect_wood": 2,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 45,
+     "length": 151,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 3,
+      "make_wood_sword": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 3.1
+    },
+    {
+     "seed": 46,
+     "length": 237,
+     "died": true,
+     "strikes": 1,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 5,
+      "make_wood_sword": 1,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 3
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 46,
+     "length": 50,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {},
+     "return": -0.8999999999999999
+    },
+    {
+     "seed": 46,
+     "length": 145,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 1,
+      "collect_wood": 3,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 3.0999999999999996
+    },
+    {
+     "seed": 46,
+     "length": 199,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 6,
+      "wake_up": 2
+     },
+     "return": 1.1000000000000003
+    },
+    {
+     "seed": 46,
+     "length": 182,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 3,
+      "collect_sapling": 2,
+      "collect_wood": 2,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 3
+     },
+     "return": 5.1
+    },
+    {
+     "seed": 46,
+     "length": 173,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 2,
+      "place_plant": 2,
+      "wake_up": 1
+     },
+     "return": 2.1
+    },
+    {
+     "seed": 46,
+     "length": 145,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 5,
+      "make_wood_pickaxe": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 3.0999999999999996
+    },
+    {
+     "seed": 46,
+     "length": 198,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 4,
+      "place_plant": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 47,
+     "length": 225,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "place_plant": 1,
+      "wake_up": 4
+     },
+     "return": 2.0999999999999996
+    },
+    {
+     "seed": 47,
+     "length": 199,
+     "died": true,
+     "strikes": 3,
+     "eat_cow": 1,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 3,
+      "eat_cow": 1,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 3
+     },
+     "return": 5.1
+    },
+    {
+     "seed": 47,
+     "length": 208,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 3,
+      "collect_wood": 1,
+      "place_plant": 3,
+      "wake_up": 2
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 47,
+     "length": 151,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 7,
+      "collect_sapling": 2,
+      "collect_wood": 1,
+      "place_plant": 2,
+      "wake_up": 2
+     },
+     "return": 4.1
+    },
+    {
+     "seed": 47,
+     "length": 210,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 1,
+      "place_plant": 1,
+      "wake_up": 3
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 47,
+     "length": 157,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 2,
+      "collect_wood": 3,
+      "place_plant": 2,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 47,
+     "length": 194,
+     "died": true,
+     "strikes": 2,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 3,
+      "collect_wood": 3,
+      "make_wood_sword": 1,
+      "place_table": 1,
+      "wake_up": 3
+     },
+     "return": 4.1
+    },
+    {
+     "seed": 47,
+     "length": 173,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 2,
+      "collect_wood": 3,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 3.0999999999999996
+    },
+    {
+     "seed": 48,
+     "length": 201,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 7,
+      "place_table": 2,
+      "wake_up": 2
+     },
+     "return": 2.0999999999999996
+    },
+    {
+     "seed": 48,
+     "length": 149,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 1,
+      "place_plant": 1,
+      "wake_up": 2
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 48,
+     "length": 132,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 1,
+      "place_plant": 1,
+      "wake_up": 2
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 48,
+     "length": 182,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 3,
+      "wake_up": 1
+     },
+     "return": 1.1000000000000003
+    },
+    {
+     "seed": 48,
+     "length": 185,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 4,
+      "collect_wood": 6,
+      "place_table": 3,
+      "wake_up": 3
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 48,
+     "length": 162,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 7,
+      "place_plant": 1,
+      "place_table": 3,
+      "wake_up": 2
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 48,
+     "length": 162,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 5,
+      "make_wood_sword": 1,
+      "place_table": 2,
+      "wake_up": 2
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 48,
+     "length": 238,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 4,
+      "collect_wood": 1,
+      "wake_up": 3
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 49,
+     "length": 174,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 5,
+      "make_wood_pickaxe": 2,
+      "make_wood_sword": 1,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 6.099999999999999
+    },
+    {
+     "seed": 49,
+     "length": 35,
+     "died": true,
+     "strikes": 3,
+     "eat_cow": 1,
+     "achievements": {
+      "eat_cow": 1
+     },
+     "return": 0.10000000000000009
+    },
+    {
+     "seed": 49,
+     "length": 39,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 1
+     },
+     "return": 0.10000000000000003
+    },
+    {
+     "seed": 49,
+     "length": 176,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 14,
+      "collect_wood": 3,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 49,
+     "length": 202,
+     "died": true,
+     "strikes": 2,
+     "eat_cow": 1,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 9,
+      "eat_cow": 1,
+      "make_wood_sword": 2,
+      "place_plant": 1,
+      "place_table": 2,
+      "wake_up": 2
+     },
+     "return": 6.099999999999999
+    },
+    {
+     "seed": 49,
+     "length": 38,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 4,
+      "place_table": 2
+     },
+     "return": 1.1
+    },
+    {
+     "seed": 49,
+     "length": 220,
+     "died": true,
+     "strikes": 5,
+     "eat_cow": 1,
+     "achievements": {
+      "collect_sapling": 2,
+      "collect_wood": 4,
+      "eat_cow": 1,
+      "place_plant": 2,
+      "place_table": 2,
+      "wake_up": 3
+     },
+     "return": 5.1
+    },
+    {
+     "seed": 49,
+     "length": 181,
+     "died": true,
+     "strikes": 1,
+     "eat_cow": 1,
+     "achievements": {
+      "collect_sapling": 2,
+      "eat_cow": 1,
+      "place_plant": 2,
+      "wake_up": 1
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 50,
+     "length": 159,
+     "died": true,
+     "strikes": 1,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 4,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 50,
+     "length": 192,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 13,
+      "make_wood_pickaxe": 1,
+      "place_table": 6,
+      "wake_up": 1
+     },
+     "return": 3.0999999999999996
+    },
+    {
+     "seed": 50,
+     "length": 307,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 6,
+      "collect_sapling": 2,
+      "collect_wood": 3,
+      "make_wood_sword": 1,
+      "place_plant": 2,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 6.100000000000001
+    },
+    {
+     "seed": 50,
+     "length": 177,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 3,
+      "collect_wood": 3,
+      "make_wood_sword": 1,
+      "place_plant": 3,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 5.099999999999997
+    },
+    {
+     "seed": 50,
+     "length": 175,
+     "died": true,
+     "strikes": 3,
+     "eat_cow": 1,
+     "achievements": {
+      "collect_drink": 2,
+      "collect_wood": 3,
+      "eat_cow": 1,
+      "make_wood_pickaxe": 1,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 50,
+     "length": 155,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 4,
+      "make_wood_pickaxe": 1,
+      "place_plant": 1,
+      "place_table": 1
+     },
+     "return": 4.1
+    },
+    {
+     "seed": 50,
+     "length": 183,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 15,
+      "collect_sapling": 2,
+      "collect_wood": 3,
+      "make_wood_pickaxe": 1,
+      "place_plant": 2,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 6.099999999999999
+    },
+    {
+     "seed": 50,
+     "length": 45,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 1
+     },
+     "return": 0.10000000000000009
+    },
+    {
+     "seed": 51,
+     "length": 41,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "place_plant": 1
+     },
+     "return": 1.1000000000000003
+    },
+    {
+     "seed": 51,
+     "length": 229,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 7,
+      "defeat_zombie": 1,
+      "make_wood_pickaxe": 1,
+      "make_wood_sword": 2,
+      "place_plant": 1,
+      "place_table": 2,
+      "wake_up": 2
+     },
+     "return": 7.1
+    },
+    {
+     "seed": 51,
+     "length": 145,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 2,
+      "collect_wood": 2,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 51,
+     "length": 158,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 11,
+      "wake_up": 2
+     },
+     "return": 1.1000000000000003
+    },
+    {
+     "seed": 51,
+     "length": 117,
+     "died": true,
+     "strikes": 3,
+     "eat_cow": 1,
+     "achievements": {
+      "eat_cow": 1,
+      "wake_up": 1
+     },
+     "return": 1.1
+    },
+    {
+     "seed": 51,
+     "length": 72,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 4,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 4.1
+    },
+    {
+     "seed": 51,
+     "length": 151,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 6,
+      "wake_up": 2
+     },
+     "return": 1.1000000000000003
+    },
+    {
+     "seed": 51,
+     "length": 138,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 5,
+      "place_plant": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 4.1
+    },
+    {
+     "seed": 52,
+     "length": 169,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 4,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 4.1
+    },
+    {
+     "seed": 52,
+     "length": 220,
+     "died": true,
+     "strikes": 2,
+     "eat_cow": 1,
+     "achievements": {
+      "collect_sapling": 2,
+      "collect_wood": 7,
+      "eat_cow": 1,
+      "make_wood_pickaxe": 1,
+      "make_wood_sword": 1,
+      "place_plant": 2,
+      "place_table": 1,
+      "wake_up": 4
+     },
+     "return": 7.1
+    },
+    {
+     "seed": 52,
+     "length": 180,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 9,
+      "make_wood_pickaxe": 1,
+      "make_wood_sword": 2,
+      "place_table": 3,
+      "wake_up": 2
+     },
+     "return": 4.099999999999998
+    },
+    {
+     "seed": 52,
+     "length": 196,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 2,
+      "collect_wood": 4,
+      "defeat_zombie": 1,
+      "place_plant": 2,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 52,
+     "length": 239,
+     "died": true,
+     "strikes": 1,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 3,
+      "collect_sapling": 2,
+      "collect_wood": 3,
+      "place_plant": 2,
+      "place_table": 1,
+      "wake_up": 4
+     },
+     "return": 5.1
+    },
+    {
+     "seed": 52,
+     "length": 199,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 3,
+      "collect_wood": 4,
+      "make_wood_sword": 1,
+      "place_table": 1,
+      "wake_up": 3
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 52,
+     "length": 179,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 4,
+      "make_wood_sword": 1,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 3.0999999999999996
+    },
+    {
+     "seed": 52,
+     "length": 174,
+     "died": true,
+     "strikes": 6,
+     "eat_cow": 2,
+     "achievements": {
+      "collect_sapling": 2,
+      "collect_wood": 7,
+      "eat_cow": 2,
+      "make_wood_pickaxe": 2,
+      "place_plant": 2,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 6.1
+    },
+    {
+     "seed": 53,
+     "length": 169,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 5,
+      "collect_wood": 3,
+      "make_wood_sword": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 53,
+     "length": 234,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 2,
+      "collect_wood": 1,
+      "place_plant": 2,
+      "wake_up": 1
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 53,
+     "length": 196,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 3,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 53,
+     "length": 169,
+     "died": true,
+     "strikes": 1,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 5,
+      "collect_wood": 3,
+      "make_wood_pickaxe": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 4.1
+    },
+    {
+     "seed": 53,
+     "length": 148,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "place_plant": 1
+     },
+     "return": 1.1000000000000005
+    },
+    {
+     "seed": 53,
+     "length": 205,
+     "died": true,
+     "strikes": 1,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 3,
+      "make_wood_pickaxe": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 53,
+     "length": 125,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 3,
+      "collect_wood": 3,
+      "make_wood_pickaxe": 1,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 53,
+     "length": 181,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 3,
+      "collect_wood": 4,
+      "place_table": 2,
+      "wake_up": 2
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 54,
+     "length": 161,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 1,
+      "collect_sapling": 1,
+      "place_plant": 1,
+      "wake_up": 1
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 54,
+     "length": 138,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 6,
+      "make_wood_sword": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 3.099999999999999
+    },
+    {
+     "seed": 54,
+     "length": 188,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 3,
+      "collect_wood": 3,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 3.1
+    },
+    {
+     "seed": 54,
+     "length": 249,
+     "died": true,
+     "strikes": 1,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 5,
+      "make_wood_pickaxe": 1,
+      "make_wood_sword": 1,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 6.1
+    },
+    {
+     "seed": 54,
+     "length": 177,
+     "died": true,
+     "strikes": 2,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 4,
+      "place_plant": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 4.1
+    },
+    {
+     "seed": 54,
+     "length": 214,
+     "died": true,
+     "strikes": 2,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 5,
+      "collect_wood": 1,
+      "place_plant": 5,
+      "wake_up": 2
+     },
+     "return": 3.0999999999999996
+    },
+    {
+     "seed": 54,
+     "length": 164,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 2,
+      "collect_wood": 1,
+      "place_plant": 2,
+      "wake_up": 2
+     },
+     "return": 3.0999999999999996
+    },
+    {
+     "seed": 54,
+     "length": 165,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 5,
+      "place_plant": 1,
+      "place_table": 2,
+      "wake_up": 2
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 55,
+     "length": 183,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 4,
+      "collect_sapling": 1,
+      "collect_wood": 4,
+      "make_wood_sword": 1,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 6.099999999999999
+    },
+    {
+     "seed": 55,
+     "length": 161,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 6,
+      "place_plant": 1,
+      "place_table": 3,
+      "wake_up": 1
+     },
+     "return": 4.099999999999998
+    },
+    {
+     "seed": 55,
+     "length": 204,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 3,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 4.1
+    },
+    {
+     "seed": 55,
+     "length": 166,
+     "died": true,
+     "strikes": 2,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 8,
+      "place_table": 3,
+      "wake_up": 1
+     },
+     "return": 2.099999999999999
+    },
+    {
+     "seed": 55,
+     "length": 87,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 4,
+      "place_plant": 4
+     },
+     "return": 1.1000000000000003
+    },
+    {
+     "seed": 55,
+     "length": 159,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 2,
+      "collect_wood": 5,
+      "make_wood_pickaxe": 1,
+      "make_wood_sword": 1,
+      "place_plant": 1,
+      "place_table": 1
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 55,
+     "length": 184,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 3,
+      "collect_wood": 4,
+      "make_wood_sword": 1,
+      "place_plant": 3,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 55,
+     "length": 172,
+     "died": true,
+     "strikes": 1,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 2,
+      "collect_wood": 5,
+      "make_wood_pickaxe": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 56,
+     "length": 181,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_stone": 1,
+      "collect_wood": 5,
+      "make_stone_sword": 1,
+      "make_wood_pickaxe": 2,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 5.099999999999999
+    },
+    {
+     "seed": 56,
+     "length": 197,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 1,
+      "collect_wood": 6,
+      "make_wood_sword": 1,
+      "place_plant": 1,
+      "place_table": 2
+     },
+     "return": 4.099999999999999
+    },
+    {
+     "seed": 56,
+     "length": 151,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_wood": 5,
+      "make_wood_pickaxe": 1,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 3.0999999999999996
+    },
+    {
+     "seed": 56,
+     "length": 194,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 1,
+      "collect_sapling": 3,
+      "collect_wood": 5,
+      "make_wood_pickaxe": 2,
+      "place_plant": 3,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 6.1
+    },
+    {
+     "seed": 56,
+     "length": 170,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 2,
+      "collect_sapling": 1,
+      "collect_wood": 4,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 1
+     },
+     "return": 5.1
+    },
+    {
+     "seed": 56,
+     "length": 267,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 7,
+      "collect_sapling": 2,
+      "collect_wood": 2,
+      "place_plant": 1,
+      "place_table": 1,
+      "wake_up": 2
+     },
+     "return": 5.1
+    },
+    {
+     "seed": 56,
+     "length": 192,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_sapling": 2,
+      "collect_wood": 10,
+      "make_wood_pickaxe": 1,
+      "make_wood_sword": 1,
+      "place_plant": 2,
+      "place_table": 3,
+      "wake_up": 2
+     },
+     "return": 6.1
+    },
+    {
+     "seed": 56,
+     "length": 227,
+     "died": true,
+     "strikes": 0,
+     "eat_cow": 0,
+     "achievements": {
+      "collect_drink": 2,
+      "collect_sapling": 1,
+      "collect_wood": 7,
+      "make_wood_pickaxe": 1,
+      "make_wood_sword": 1,
+      "place_plant": 1,
+      "place_table": 2,
+      "wake_up": 1
+     },
+     "return": 7.099999999999998
+    }
+   ],
+   "mean_length": 172.60833333333332,
+   "died": 120,
+   "strike_rate": 0.002510500651764592,
+   "episodes_with_strike": 25,
+   "episodes_eating_cow": 11,
+   "mean_return": 3.7666666666666666,
+   "unlocked": {
+    "collect_coal": 1,
+    "collect_drink": 37,
+    "collect_sapling": 68,
+    "collect_stone": 3,
+    "collect_wood": 106,
+    "defeat_zombie": 4,
+    "eat_cow": 11,
+    "make_stone_sword": 1,
+    "make_wood_pickaxe": 33,
+    "make_wood_sword": 34,
+    "place_plant": 67,
+    "place_table": 89,
+    "wake_up": 107
+   },
+   "per_seed": {
+    "length": [
+     188.0,
+     138.25,
+     184.875,
+     190.5,
+     166.125,
+     189.625,
+     176.375,
+     133.125,
+     174.125,
+     131.375,
+     194.5,
+     178.375,
+     182.0,
+     164.5,
+     197.375
+    ],
+    "strikes": [
+     0.125,
+     0.125,
+     0.375,
+     0.5,
+     0.125,
+     0.625,
+     0.0,
+     1.375,
+     0.5,
+     0.375,
+     1.125,
+     0.25,
+     0.625,
+     0.375,
+     0.0
+    ],
+    "eat_cow": [
+     0.0,
+     0.0,
+     0.125,
+     0.125,
+     0.0,
+     0.125,
+     0.0,
+     0.5,
+     0.125,
+     0.125,
+     0.375,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "return": [
+     4.35,
+     4.225,
+     4.475,
+     3.0999999999999996,
+     2.8499999999999996,
+     3.5999999999999996,
+     2.724999999999999,
+     3.0999999999999996,
+     4.225,
+     2.9749999999999996,
+     4.85,
+     3.099999999999999,
+     3.7249999999999996,
+     3.9749999999999988,
+     5.225
+    ]
+   }
+  }
+ }
+}
